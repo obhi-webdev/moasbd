@@ -11,6 +11,7 @@ import PriceChart from '../components/PriceChart';
 import { DOLLAR_RATE, priceGroups } from '../data/pricing';
 import { Icon, WhatsAppIcon } from '../components/Icons';
 import ContactForm from '../components/ContactForm';
+import { cities, localPages, getLocalPage, localPagesFor } from '../data/local-pages';
 
 const L = (lang, bn, en) => (lang === 'en' ? en : bn);
 const posts = (lang) => (lang === 'en' ? postsEn : postsBn);
@@ -91,6 +92,14 @@ export function ServiceView({ lang, slug }) {
         </div>
       </section>
 
+      {lang === 'bn' && localPagesFor({ service: slug }).length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <SecHead eyebrow="এলাকা অনুযায়ী" title={`${d.name} — আপনার এলাকায়`} />
+            <LocalLinks pages={localPagesFor({ service: slug })} label="city" />
+          </div>
+        </section>
+      )}
       <section className="section section-soft">
         <div className="container">
           <SecHead eyebrow="FAQ" title={L(lang, `${d.name} নিয়ে সাধারণ প্রশ্ন`, `${d.name} — FAQs`)} />
@@ -403,6 +412,34 @@ export function LocationView({ lang, slug }) {
           <img src={slug === 'mymensingh' ? '/office/office-front.webp' : '/office/team-moment.webp'} alt={L(lang, `MOAS BD — ${d.name}`, `MOAS BD — ${d.name}`)} width="800" height="800" loading="lazy" style={{ borderRadius: 28, aspectRatio: '1', objectFit: 'cover', width: '100%' }} />
         </div>
       </section>
+      {lang === 'bn' && localPagesFor({ city: slug }).length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <SecHead eyebrow={d.name} title={`${cities[slug].inName} আমাদের সার্ভিস`} lead="প্রতিটা সার্ভিসের বিস্তারিত, দাম আর প্রশ্নোত্তর আলাদা পেজে।" />
+            <LocalLinks pages={localPagesFor({ city: slug })} label="service" />
+          </div>
+        </section>
+      )}
+      {slug === 'mymensingh' && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <SecHead eyebrow={L(lang, 'অফিস', 'Office')} title={L(lang, 'ময়মনসিংহে আমাদের অফিস', 'Our office in Mymensingh')} lead={L(lang, `${site.address.streetBn}, ${site.address.cityBn} ২২০০ — Google Maps-এ "MOAS BD" লিখে খুঁজলেই পাবেন।`, `${site.address.street}, ${site.address.city} 2200 — search "MOAS BD" on Google Maps.`)} />
+            <div className="loc-office">
+              <iframe className="loc-map" src={site.mapEmbed} title={L(lang, 'MOAS BD অফিসের ম্যাপ', 'MOAS BD office map')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <div className="loc-photos">
+                {['office-front', 'signboard', 'at-work', 'team-moment'].map((f) => (
+                  <img key={f} src={`/office/${f}.webp`} alt={L(lang, 'MOAS BD অফিস, ময়মনসিংহ', 'MOAS BD office, Mymensingh')} width="600" height="600" loading="lazy" />
+                ))}
+              </div>
+            </div>
+            <div className="loc-visit">
+              <a className="btn btn-primary" href={site.social.googleBusiness} target="_blank" rel="noopener"><Icon name="pin" size={18} /> {L(lang, 'Google Maps-এ দেখুন', 'Open in Google Maps')}</a>
+              <a className="btn btn-ghost" href={waLink(L(lang, 'আসসালামু আলাইকুম, আমি অফিসে এসে কথা বলতে চাই।', 'Hi, I would like to visit your office.'))} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {L(lang, 'আসার আগে WhatsApp করুন', 'WhatsApp before visiting')}</a>
+              <span className="loc-hours">{site.hours[lang]}</span>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="section section-soft">
         <div className="container">
           <SecHead eyebrow={ui[lang].nav.services} title={L(lang, `${d.name} — ব্যবসার জন্য আমাদের সার্ভিস`, `Our services for businesses in ${d.name}`)} />
@@ -411,6 +448,130 @@ export function LocationView({ lang, slug }) {
       </section>
       <section className="section">
         <div className="container"><SecHead eyebrow="FAQ" title={ui[lang].faqTitle} /><Faq items={d.faqs} /></div>
+      </section>
+      <CtaBand lang={lang} />
+    </Shell>
+  );
+}
+
+/* =========================== SERVICE × CITY (Bangla only) =========================== */
+function LocalLinks({ pages, label }) {
+  return (
+    <div className="local-links">
+      {pages.map((p) => {
+        const sv = services.find((x) => x.slug === p.service);
+        const text = label === 'city' ? `${cities[p.city].inName} ${sv.bn.name}` : sv.bn.name;
+        return (
+          <a key={p.service + p.city} href={href('bn', `/services/${p.service}/${p.city}`)}>
+            <span>{text}</span><Icon name="arrow" size={16} />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+export function LocalServiceView({ service, city }) {
+  const lang = 'bn';
+  const pg = getLocalPage(service, city);
+  const sv = services.find((x) => x.slug === service);
+  const d = sv.bn;
+  const c = cities[city];
+  const path = `/services/${service}/${city}`;
+  const crumbs = [
+    { name: ui.bn.nav.services, path: '/services' },
+    { name: d.name, path: `/services/${service}` },
+    { name: c.name, path },
+  ];
+  const waText = `আসসালামু আলাইকুম, আমি ${c.inName} "${d.name}" সার্ভিস সম্পর্কে জানতে চাই।`;
+  const otherCities = localPagesFor({ service }).filter((p) => p.city !== city);
+  const otherServices = localPagesFor({ city }).filter((p) => p.service !== service);
+  const area = city === 'bangladesh' ? { '@type': 'Country', name: 'Bangladesh' } : { '@type': 'City', name: city === 'dhaka' ? 'Dhaka' : 'Mymensingh' };
+  const reviews = city === 'mymensingh' ? [testimonials[6], testimonials[1]] : [testimonials[1], testimonials[0]];
+  return (
+    <Shell lang={lang} path={path} hasAlt={false}>
+      <JsonLd data={crumbLd(lang, crumbs)} />
+      <JsonLd data={serviceSchema({ name: `${d.name} — ${c.name}`, description: pg.metaDesc, url: href(lang, path), area })} />
+      <JsonLd data={faqSchema(pg.faqs)} />
+      <PageHero lang={lang} crumbs={crumbs} eyebrow={`${d.name} · ${c.name}`} title={pg.h1} lead={pg.metaDesc}>
+        <div className="hero-ctas" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <a className="btn btn-primary" href={waLink(waText)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {ui.bn.cta}</a>
+          <a className="btn btn-ghost" href={href(lang, '/pricing')}>{ui.bn.nav.pricing} <Icon name="arrow" size={16} /></a>
+        </div>
+      </PageHero>
+
+      <section className="section" style={{ paddingTop: 32 }}>
+        <div className="container two-col">
+          <div style={{ display: 'grid', gap: 48 }}>
+            <div className="prose-intro">{pg.intro.map((p, i) => <p key={i}>{p}</p>)}</div>
+            <div>
+              <h2 className="h-section" style={{ fontSize: 'clamp(24px,3vw,34px)', marginBottom: 24 }}>{`${c.inName} কেন MOAS BD`}</h2>
+              <div className="benefit-grid">
+                {c.why.map((b) => <div className="benefit" key={b.t}><span className="ic"><Icon name="check" size={18} stroke={2.4} /></span><h3>{b.t}</h3><p>{b.d}</p></div>)}
+              </div>
+            </div>
+            <div>
+              <h2 className="h-section" style={{ fontSize: 'clamp(24px,3vw,34px)', marginBottom: 24 }}>{ui.bn.deliverables}</h2>
+              <ul className="deliv">{d.deliverables.map((x) => <li key={x}><Icon name="check" size={18} stroke={2.4} />{x}</li>)}</ul>
+            </div>
+            <div>
+              <h2 style={{ fontSize: 20, marginBottom: 14 }}>যেসব এলাকায় সার্ভিস দিই</h2>
+              <div className="chips">{c.nearby.map((a) => <span key={a}>{a}</span>)}</div>
+            </div>
+          </div>
+          <aside className="aside-card">
+            <img src="/logo/moas-bd-bn-white.webp" alt="" width="150" height="35" style={{ height: 32, width: 'auto' }} />
+            <h3 style={{ fontSize: 22 }}>ফ্রি পরামর্শ নিন</h3>
+            <p>আপনার পেজ বা ব্যবসার কথা জানালে সঠিক প্ল্যান আর খরচ জানাবো।</p>
+            <a className="btn btn-brand" href={waLink(waText)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {site.phoneOfficeDisplay}</a>
+            <a className="btn" style={{ background: 'rgba(255,255,255,.08)', color: '#fff' }} href={`tel:${site.phoneOffice}`}><Icon name="phone" size={18} /> কল করুন</a>
+            <p style={{ fontSize: 13 }}>{site.hours.bn}</p>
+          </aside>
+        </div>
+      </section>
+
+      {pg.showResults && (
+        <section className="section section-soft">
+          <div className="container">
+            <SecHead eyebrow="প্রমাণসহ ফলাফল" title="মেটা অ্যাডস থেকে সরাসরি" lead="কার্ডে ক্লিক করলে Ads Manager-এর আসল স্ক্রিনশট দেখবেন।" />
+            <div className="res-grid">{results.slice(2, 5).map((r, i) => <ResultCard key={i} r={r} lang={lang} name={clientName(r, lang)} />)}</div>
+          </div>
+        </section>
+      )}
+
+      <section className="section">
+        <div className="container">
+          <SecHead eyebrow={ui.bn.nav.reviews} title="ক্লায়েন্টরা যা বলছেন" />
+          <div className="reviews">{reviews.map((r) => <ReviewCard key={r.name} r={r} lang={lang} />)}</div>
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="container">
+          <SecHead eyebrow="FAQ" title={`${c.inName} ${d.name} — সাধারণ প্রশ্ন`} />
+          <Faq items={pg.faqs} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container" style={{ display: 'grid', gap: 40 }}>
+          {otherServices.length > 0 && (
+            <div>
+              <h2 style={{ fontSize: 22, marginBottom: 16 }}>{`${c.inName} আরও সার্ভিস`}</h2>
+              <LocalLinks pages={otherServices} label="service" />
+            </div>
+          )}
+          {otherCities.length > 0 && (
+            <div>
+              <h2 style={{ fontSize: 22, marginBottom: 16 }}>{`${d.name} — অন্য এলাকায়`}</h2>
+              <LocalLinks pages={otherCities} label="city" />
+            </div>
+          )}
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <a className="btn btn-ghost" href={href(lang, `/services/${service}`)}>{`${d.name} — পূর্ণ বিবরণ`} <Icon name="arrow" size={16} /></a>
+            <a className="btn btn-ghost" href={href(lang, `/locations/${city}`)}>{`${c.name} — লোকেশন পেজ`} <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
       </section>
       <CtaBand lang={lang} />
     </Shell>

@@ -4,6 +4,7 @@ import { locations } from '../data/content';
 import { postsBn } from '../data/blog-bn';
 import { postsEn } from '../data/blog-en';
 import { href } from '../lib/i18n';
+import { localPages } from '../data/local-pages';
 
 export const dynamic = 'force-static';
 
@@ -23,6 +24,7 @@ export default function sitemap() {
     ...pair('/services', 0.9),
     ...services.flatMap((s) => pair(`/services/${s.slug}`, 0.9)),
     ...locations.flatMap((l) => pair(`/locations/${l.slug}`, 0.8)),
+    ...localPages.map((p) => ({ url: SITE_URL + href('bn', `/services/${p.service}/${p.city}`), lastModified: now, changeFrequency: 'monthly', priority: 0.8 })),
     ...pair('/pricing', 0.8),
     ...pair('/portfolio', 0.7),
     ...pair('/testimonials', 0.6),

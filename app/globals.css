@@ -795,3 +795,18 @@ button.res:hover { transform: translateY(-4px); border-color: rgba(255, 138, 61,
 }
 @media (max-width: 899px) { .float-panel { min-height: 0 !important; } .svc { gap: 10px; padding: 22px; } }
 @media (min-width: 560px) and (max-width: 899px) { .mini-row { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- service × city links + Mymensingh office block ---------- */
+.local-links { display: grid; gap: 10px; }
+@media (min-width: 640px) { .local-links { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .local-links { grid-template-columns: repeat(3, 1fr); } }
+.local-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 16px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.local-links a:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.local-links a svg { flex: none; color: var(--brand); }
+.loc-office { display: grid; gap: 14px; }
+@media (min-width: 900px) { .loc-office { grid-template-columns: 1.2fr 1fr; } }
+.loc-map { width: 100%; min-height: 320px; height: 100%; border: 0; border-radius: 22px; background: var(--soft, #f3f2f0); }
+.loc-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.loc-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+.loc-visit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.loc-hours { font-size: 14.5px; color: var(--muted, #6b6b6b); }
