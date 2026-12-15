@@ -33,6 +33,14 @@ Node.js 18.18+ (20 or 22 recommended).
 
 **New blog post:** copy one object in `data/blog-bn.js`, change `slug`, `title`, `metaDesc`, `body`. It appears on the blog page and in the sitemap automatically.
 
+## Common updates
+
+- **Add a team member:** put a square photo in `public/team/` (e.g. `riju.webp`), then in `data/content.js` → `members` add
+  `{ name: 'Riju', img: '/team/riju.webp', role: { bn: 'গ্রাফিক ডিজাইনার', en: 'Graphic Designer' } },`
+- **Add a client logo:** put the logo in `public/clients/` and add `logo: '/clients/name.webp'` to that client in `work` (or `results`) in `data/content.js`.
+- **Add a result with proof:** save the Ads Manager screenshot in `public/proof/`, then add a row to `results` with `proof: '/proof/file.webp'`. Clicking the card opens the screenshot.
+- **Change package prices:** `data/pricing.js` (campaign price = dollar budget × `DOLLAR_RATE`).
+
 ## Before launch — checklist
 
 1. Check the Facebook page URL in `data/site.js` (`social.facebook`).

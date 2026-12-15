@@ -1,12 +1,13 @@
 import { site, waLink, stats, brands } from '../data/site';
 import { services } from '../data/services';
-import { testimonials, team, work, results, process, homeFaqs } from '../data/content';
+import { testimonials, team, members, work, results, clientName, process, homeFaqs } from '../data/content';
 import { postsBn } from '../data/blog-bn';
 import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { faqSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand } from '../components/ui';
+import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, ClientChip, Stats, ResultCard, TeamSection } from '../components/ui';
+import PriceChart from '../components/PriceChart';
 import { Icon, WhatsAppIcon, FacebookIcon, InstagramIcon, GoogleIcon } from '../components/Icons';
 
 const copy = {
@@ -14,41 +15,48 @@ const copy = {
     h1a: 'ব্যবসা বাড়ানোর',
     h1b: 'ডিজিটাল মার্কেটিং',
     h1c: 'এজেন্সি',
-    since: <>২০১৭ থেকে<br /><b>ময়মনসিংহ, বাংলাদেশ</b></>,
+    since: <><b>২০১৭ থেকে</b><br />ঢাকা ও সারা বাংলাদেশে</>,
     chip: '৩৫০০+ ক্লায়েন্টের আস্থা',
-    lead: 'ফেসবুক অ্যাড, ব্র্যান্ডিং, ওয়েবসাইট, SEO আর কনটেন্ট — এক টিমে, এক জায়গায়। MOAS BD আপনার ব্যবসাকে অনলাইনে বড় করে, প্রমাণসহ।',
+    lead: 'ফেসবুক অ্যাড, ব্র্যান্ডিং, ওয়েবসাইট আর SEO — একই টিম, এক জায়গায়। কাজের প্রতিটা ফলাফল আমরা স্ক্রিনশটসহ দেখাই।',
     panelBig: '৩৫০০+',
-    panelBigTxt: 'ক্লায়েন্ট আমাদের সাথে অনলাইনে ব্যবসা বড় করেছেন',
+    panelBigTxt: 'ব্যবসা আমাদের সাথে অনলাইনে বড় হয়েছে',
     panelPill: 'রেজাল্ট-ড্রিভেন',
-    panelRight: 'ফেসবুক, ইনস্টাগ্রাম ও গুগল — সব প্ল্যাটফর্মে',
+    panelRight: 'ফেসবুক, ইনস্টাগ্রাম আর গুগল — যেখানে আপনার কাস্টমার',
     panelRightPill: 'মাল্টি-প্ল্যাটফর্ম মার্কেটিং',
-    ok: '৯ বছর',
-    fpTitle: 'প্রতিটি ব্যবসার জন্য সঠিক মার্কেটিং',
-    fpSub: 'ফ্যাশন থেকে কলেজ, ফুড থেকে গিফট শপ — যেসব পেজের সাথে আমরা কাজ করেছি তাদের কয়েকটি।',
-    marquee: 'যেসব ব্র্যান্ড MOAS BD-র ওপর আস্থা রেখেছে',
-    svcEyebrow: 'আমাদের সার্ভিস',
-    svcTitle: <>অনলাইনে বড় হতে যা লাগে, <span className="muted">সব এক ছাদের নিচে</span></>,
+    ok: 'আমাদের অফিস',
+    moreTeam: 'বাকি টিম',
+    moreTeamSub: '১৭ জনের টিম দেখুন',
+    fpTitle: 'প্রতিটি ব্যবসার জন্য আলাদা প্ল্যান',
+    fpSub: 'ফ্যাশন, কলেজ, ফুড, বিউটি, গিফট শপ — যেসব ব্যবসার পেজ আমরা সামলেছি তার কয়েকটি।',
+    marquee: 'যেসব ব্র্যান্ড MOAS BD-র সাথে কাজ করছে',
+    svcEyebrow: 'সার্ভিস',
+    svcTitle: <>ফেসবুক অ্যাড থেকে ওয়েবসাইট, <span className="muted">পুরো মার্কেটিং এক টিমে</span></>,
+    svcLead: 'পেজ সাজানো, কনটেন্ট, অ্যাড, ওয়েবসাইট আর গুগল র‍্যাংকিং — আলাদা আলাদা লোকের কাছে যেতে হয় না। একই টিম কাজ করে, তাই প্ল্যান আর রিপোর্টও থাকে এক জায়গায়।',
     resEyebrow: 'আসল রেজাল্ট',
-    resTitle: <>সংখ্যায় কথা বলি, <span className="muted">গল্পে নয়</span></>,
-    resLead: 'আমাদের Meta Ads Manager থেকে নেওয়া সাম্প্রতিক ক্যাম্পেইনের ডেটা (নভেম্বর–ডিসেম্বর ২০২৬)।',
+    resTitle: <>যা বলি, <span className="muted">তার প্রমাণ দেখাই</span></>,
+    resLead: 'নভেম্বর–ডিসেম্বর ২০২৬-এ আমাদের Meta Ads Manager থেকে নেওয়া ডেটা। যেকোনো কার্ডে ক্লিক করলে আসল স্ক্রিনশট খুলবে।',
     resNote: 'ফলাফল প্রোডাক্ট, অফার, বাজেট ও সময়ের ওপর নির্ভর করে; প্রতিটি ব্যবসার রেজাল্ট আলাদা হতে পারে।',
-    live: 'Active',
-    hp: 'High performing',
+    pkgEyebrow: 'প্যাকেজ ও দাম',
+    pkgTitle: 'আপনার বাজেটে কোন প্যাকেজ',
+    pkgLead: 'ক্যাটাগরি বেছে নিন, দাম দেখুন, এক ক্লিকে WhatsApp-এ অর্ডার করুন।',
+    officeEyebrow: 'আমাদের অফিস',
+    officeTitle: <>অনলাইনে কাজ, <span className="muted">কিন্তু অফিসটা আসল</span></>,
+    officeLead: 'নিজস্ব অফিস, স্টুডিও আর ফুল-টাইম টিম। যেকোনো দিন এসে চা খেতে খেতে আপনার ব্যবসা নিয়ে কথা বলতে পারেন।',
     whyEyebrow: 'কেন MOAS BD',
     whyTitle: <>শুধু অ্যাড চালাই না, <span className="muted">ব্যবসা বুঝে কাজ করি</span></>,
     why: [
-      { ic: 'building', t: 'নিজস্ব অফিস ও টিম', d: 'ময়মনসিংহের আর.কে মিশন রোডে আমাদের অফিস, ১৭ জনের ফুল-টাইম টিম। যেকোনো সময় এসে দেখা করুন।' },
-      { ic: 'chart', t: 'প্রতি মাসে ২০০–৩০০ অ্যাড', d: 'বিভিন্ন ইন্ডাস্ট্রির ডেটা থেকে জানি কোন অফার, অডিয়েন্স আর ক্রিয়েটিভ কাজ করে।' },
-      { ic: 'camera', t: 'ইন-হাউস প্রোডাকশন', d: 'MOAS Creative স্টুডিওতে কনটেন্ট, রিলস আর ভিডিও — বাইরের কারো ওপর নির্ভর না করে।' },
-      { ic: 'shield', t: 'স্বচ্ছ হিসাব', d: 'ডলার রেট, খরচ আর রেজাল্ট — সব পরিষ্কার রিপোর্টে। আপনার পেজ ও অ্যাকাউন্ট আপনারই থাকে।' },
+      { ic: 'building', t: 'নিজস্ব অফিস ও টিম', d: 'নিজস্ব অফিস আর ১৭ জনের ফুল-টাইম টিম। ফ্রিল্যান্সারের ওপর নির্ভর করি না।' },
+      { ic: 'chart', t: 'প্রতি মাসে ২০০–৩০০ অ্যাড', d: 'অনেক ইন্ডাস্ট্রির ডেটা দেখে জানি কোন অফার, অডিয়েন্স আর ক্রিয়েটিভ কাজ করে।' },
+      { ic: 'camera', t: 'ইন-হাউস প্রোডাকশন', d: 'MOAS Creative স্টুডিওতে কনটেন্ট, রিলস আর ভিডিও — সময়মতো, নিজেদের হাতে।' },
+      { ic: 'shield', t: 'স্বচ্ছ হিসাব', d: 'ডলার রেট, খরচ আর রেজাল্ট পরিষ্কার রিপোর্টে। পেজ আর অ্যাকাউন্টের মালিক আপনিই।' },
     ],
     procEyebrow: 'প্রসেস',
     procTitle: 'চার ধাপে কাজ শুরু',
     revEyebrow: 'ক্লায়েন্টদের কথা',
     revTitle: <>যাদের সাথে কাজ করেছি, <span className="muted">তারাই বলছেন</span></>,
     revBadge: 'ফেসবুকে ১০০% রেকমেন্ড · ৪২+ রিভিউ',
-    teamEyebrow: 'লিডারশিপ',
-    teamTitle: 'যারা আপনার ব্র্যান্ড নিয়ে ভাবেন',
+    teamEyebrow: 'লিডারশিপ টিম',
+    teamTitle: 'MOAS BD-র নেতৃত্বে',
     brandsEyebrow: 'MOAS গ্রুপ',
     brandsTitle: 'একটি এজেন্সি, পাঁচটি ব্র্যান্ড',
     blogEyebrow: 'ব্লগ',
@@ -62,30 +70,37 @@ const copy = {
     h1a: 'Growth-focused',
     h1b: 'Digital Marketing',
     h1c: 'Agency',
-    since: <>Since 2017<br /><b>Mymensingh, Bangladesh</b></>,
+    since: <><b>Since 2017</b><br />Dhaka & all of Bangladesh</>,
     chip: 'Trusted by 3500+ clients',
-    lead: 'Facebook ads, branding, websites, SEO and content — one team, one place. MOAS BD grows your business online, with proof.',
+    lead: 'Facebook ads, branding, websites and SEO — one team, one place. Every result we claim comes with a screenshot.',
     panelBig: '3500+',
-    panelBigTxt: 'clients have grown their business online with us',
+    panelBigTxt: 'businesses have grown online with us',
     panelPill: 'Results driven',
-    panelRight: 'Facebook, Instagram and Google — every platform',
+    panelRight: 'Facebook, Instagram and Google — wherever your customers are',
     panelRightPill: 'Multi-platform marketing',
-    ok: '9 years',
-    fpTitle: 'The right marketing for every business',
-    fpSub: 'Fashion to colleges, food to gift shops — a few of the pages we have worked with.',
-    marquee: 'Brands that trust MOAS BD',
+    ok: 'Our office',
+    moreTeam: 'Full team',
+    moreTeamSub: 'Meet all 17 people',
+    fpTitle: 'A different plan for every business',
+    fpSub: 'Fashion, colleges, food, beauty, gift shops — a few of the pages we have handled.',
+    marquee: 'Brands working with MOAS BD',
     svcEyebrow: 'Services',
-    svcTitle: <>Everything you need to grow online, <span className="muted">under one roof</span></>,
+    svcTitle: <>From Facebook ads to websites, <span className="muted">all your marketing in one team</span></>,
+    svcLead: 'Page setup, content, ads, websites and Google rankings — no juggling freelancers. One team does the work, so the plan and the reporting stay in one place.',
     resEyebrow: 'Real results',
-    resTitle: <>We talk in numbers, <span className="muted">not stories</span></>,
-    resLead: 'Recent campaign data straight from our Meta Ads Manager (Nov–Dec 2026).',
+    resTitle: <>We don’t just claim it, <span className="muted">we show the proof</span></>,
+    resLead: 'Data from our Meta Ads Manager, Nov–Dec 2026. Click any card to see the original screenshot.',
     resNote: 'Results depend on product, offer, budget and timing; every business is different.',
-    live: 'Active',
-    hp: 'High performing',
+    pkgEyebrow: 'Packages & pricing',
+    pkgTitle: 'Which package fits your budget',
+    pkgLead: 'Pick a category, see the price, order on WhatsApp in one click.',
+    officeEyebrow: 'Our office',
+    officeTitle: <>We work online, <span className="muted">but the office is real</span></>,
+    officeLead: 'Our own office, studio and full-time team. Drop by any day and talk business over tea.',
     whyEyebrow: 'Why MOAS BD',
     whyTitle: <>We don’t just run ads, <span className="muted">we understand businesses</span></>,
     why: [
-      { ic: 'building', t: 'Real office & team', d: 'A 17-person full-time team at our office on R.K Mission Road, Mymensingh.' },
+      { ic: 'building', t: 'Real office & team', d: 'Our own office and a 17-person full-time team — no outsourcing to freelancers.' },
       { ic: 'chart', t: '200–300 ads every month', d: 'Cross-industry data tells us which offers, audiences and creatives work.' },
       { ic: 'camera', t: 'In-house production', d: 'Content, reels and video from our own studio, MOAS Creative.' },
       { ic: 'shield', t: 'Transparent reporting', d: 'Clear dollar rate, spend and results. Your page and accounts stay yours.' },
@@ -95,7 +110,7 @@ const copy = {
     revEyebrow: 'Client voices',
     revTitle: <>Don’t take our word for it, <span className="muted">take theirs</span></>,
     revBadge: '100% recommend on Facebook · 42+ reviews',
-    teamEyebrow: 'Leadership',
+    teamEyebrow: 'Team',
     teamTitle: 'The people behind your brand',
     brandsEyebrow: 'MOAS Group',
     brandsTitle: 'One agency, five brands',
@@ -108,21 +123,25 @@ const copy = {
   },
 };
 
-// Desktop positions for the floating client cards
+// Desktop positions + scroll speed for the floating client cards
 const floatPos = [
-  { slug: 'hodo', left: '5%', top: '6%', r: '-6deg', tag: 0 },
-  { slug: 'cbst', left: '3%', top: '52%', r: '5deg', tag: 1 },
-  { slug: 'gofood-mymensingh', left: '22%', top: '64%', r: '-3deg', tag: 2 },
-  { slug: 'glow-wellness', left: '79%', top: '7%', r: '6deg', tag: 3 },
-  { slug: 'signature-lifestyle', left: '81%', top: '50%', r: '-5deg', tag: 4 },
-  { slug: 'gift-city', left: '61%', top: '64%', r: '4deg', tag: 5 },
+  { slug: 'hodo', left: '5%', top: '6%', r: '-6deg', tag: 0, sp: 1.2 },
+  { slug: 'cbst', left: '3%', top: '52%', r: '5deg', tag: 1, sp: 0.6 },
+  { slug: 'gofood-mymensingh', left: '22%', top: '64%', r: '-3deg', tag: 2, sp: 1.5 },
+  { slug: 'glow-wellness', left: '79%', top: '7%', r: '6deg', tag: 3, sp: 0.9 },
+  { slug: 'signature-lifestyle', left: '81%', top: '50%', r: '-5deg', tag: 4, sp: 1.3 },
+  { slug: 'gift-city', left: '61%', top: '64%', r: '4deg', tag: 5, sp: 0.7 },
 ];
 
 export default function HomeView({ lang }) {
   const c = copy[lang];
   const t = ui[lang];
   const posts = (lang === 'en' ? postsEn : postsBn).slice(0, 3);
-  const clientNames = [...new Set([...results.map((r) => r.client).filter((n) => !n.includes('অগ্রিম')), ...work.map((w) => w.name)])];
+  const clients = [];
+  const seen = new Set();
+  [...results.filter((r) => typeof r.client === 'string').map((r) => ({ name: r.client, logo: r.logo })), ...work.map((w) => ({ name: w.name, logo: w.logo }))].forEach((x) => {
+    if (!seen.has(x.name)) { seen.add(x.name); clients.push(x); }
+  });
   const workBySlug = Object.fromEntries(work.map((w) => [w.slug, w]));
 
   return (
@@ -137,13 +156,13 @@ export default function HomeView({ lang }) {
           <i style={{ width: 60, height: 60, right: '16%', top: 240 }} />
         </div>
         <div className="container">
-          <h1>
-            <span className="row">{c.h1a} <span className="since">{c.since}</span></span>
-            <span className="row">{c.h1b}</span>
-            <span className="row"><span className="pill-word">{c.h1c}</span><span className="tagchip"><span style={{ color: '#ffb020' }}>★</span>{c.chip}</span></span>
+          <h1 className="hero-title">
+            <span className="row w1">{c.h1a} <span className="since">{c.since}</span></span>
+            <span className="row w2">{c.h1b}</span>
+            <span className="row w3"><span className="pill-word">{c.h1c}</span><span className="tagchip"><span style={{ color: '#ffb020' }}>★</span>{c.chip}</span></span>
           </h1>
-          <p className="lead">{c.lead}</p>
-          <div className="hero-ctas">
+          <p className="lead hero-lead">{c.lead}</p>
+          <div className="hero-ctas hero-lead">
             <a className="btn btn-primary" href={waLink(t.waText)} target="_blank" rel="noopener">{t.cta}<span className="bubble"><WhatsAppIcon size={16} /></span></a>
             <a className="btn btn-ghost" href={href(lang, '/services')}>{t.viewServices}<span className="bubble"><Icon name="arrow" size={16} /></span></a>
           </div>
@@ -151,13 +170,17 @@ export default function HomeView({ lang }) {
           {/* showcase panel */}
           <div className="showcase">
             <div className="portrait">
-              <img src="/office/at-work.webp" alt={lang === 'en' ? 'MOAS BD strategist planning a client campaign' : 'ক্লায়েন্টের ক্যাম্পেইন প্ল্যান করছেন MOAS BD টিম'} width="260" height="260" style={{ objectPosition: '40% 35%' }} />
-              <span className="ok"><span style={{ color: 'var(--brand)' }}>●</span>{c.ok}</span>
+              <span className="ring" aria-hidden="true" />
+              <img src="/office/signboard.webp" alt={lang === 'en' ? 'MOAS BD office signboard' : 'MOAS BD অফিসের সাইনবোর্ড'} width="260" height="260" style={{ objectPosition: '28% 30%' }} />
+              <span className="ok"><span className="live" />{c.ok}</span>
+              <span className="orb o1" aria-hidden="true"><FacebookIcon size={16} /></span>
+              <span className="orb o2" aria-hidden="true"><InstagramIcon size={16} /></span>
+              <span className="orb o3" aria-hidden="true"><GoogleIcon size={16} /></span>
             </div>
-            <div className="panel">
+            <div className="panel reveal">
               <div className="panel-top">
                 <div>
-                  <div className="big"><b>{c.panelBig}</b><span>{c.panelBigTxt}</span></div>
+                  <div className="big"><b data-count="3500" data-suffix="+" data-bn={lang === 'bn' ? '1' : '0'}>{c.panelBig}</b><span>{c.panelBigTxt}</span></div>
                   <span className="soft-pill">{c.panelPill}</span>
                 </div>
                 <div aria-hidden="true" />
@@ -167,36 +190,41 @@ export default function HomeView({ lang }) {
                     <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram" style={{ background: 'linear-gradient(45deg,#f9a825,#e1306c,#833ab4)' }}><InstagramIcon /></a>
                     <a href={site.social.googleBusiness} target="_blank" rel="noopener" aria-label="Google" style={{ background: '#fff', color: '#4285f4', border: '1px solid var(--line)' }}><GoogleIcon /></a>
                   </div>
-                  <span style={{ fontSize: 13.5, color: 'var(--ink-2)', maxWidth: 220 }}>{c.panelRight}</span>
+                  <span style={{ fontSize: 13.5, color: 'var(--ink-2)', maxWidth: 230 }}>{c.panelRight}</span>
                   <span className="soft-pill" style={{ marginTop: 0 }}>{c.panelRightPill}</span>
                 </div>
               </div>
               <div className="mini-row">
                 {team.map((m) => (
-                  <a key={m.name} className="mini" href={href(lang, '/about')}>
+                  <a key={m.name} className="mini" href="#team-section">
                     <img src={m.img} alt={m.name} width="44" height="44" loading="lazy" />
                     <span><b>{m.name}</b><small>{m.role[lang]}</small></span>
                     <span className="go"><Icon name="arrow" size={16} /></span>
                   </a>
                 ))}
+                <a className="mini mini-more" href="#team">
+                  <span className="plus"><Icon name="users" size={18} /></span>
+                  <span><b>{c.moreTeam}</b><small>{c.moreTeamSub}</small></span>
+                  <span className="go"><Icon name="plus" size={16} /></span>
+                </a>
               </div>
             </div>
 
             {/* floating client work */}
-            <div className="float-panel">
+            <div className="float-panel reveal">
               <i className="ghost" style={{ width: 120, height: 120, left: '38%', top: 30 }} aria-hidden="true" />
               <i className="ghost" style={{ width: 180, height: 90, right: '30%', bottom: 40 }} aria-hidden="true" />
               <i className="ghost" style={{ width: 90, height: 90, left: '30%', bottom: 90 }} aria-hidden="true" />
-              <div>
+              <div className="fp-copy reveal">
                 <h2>{c.fpTitle}</h2>
                 <p className="sub">{c.fpSub}</p>
                 <a className="btn btn-ghost btn-sm" style={{ marginTop: 20, position: 'relative', zIndex: 2 }} href={href(lang, '/portfolio')}>{c.allWork} <Icon name="arrow" size={16} /></a>
               </div>
               <div className="fc-scroll">
-                {floatPos.map((f) => {
+                {floatPos.map((f, i) => {
                   const w = workBySlug[f.slug];
                   return (
-                    <figure key={f.slug} className="fcard" style={{ left: f.left, top: f.top, '--r': f.r, margin: 0 }}>
+                    <figure key={f.slug} className="fcard pop" data-parallax={f.sp} style={{ left: f.left, top: f.top, '--r': f.r, '--i': i, margin: 0 }}>
                       <span className="lbl">#{c.tags[f.tag]}</span>
                       <img src={`/work/${f.slug}.webp`} alt={`${w.name} — MOAS BD client`} width="170" height="170" loading="lazy" />
                       <figcaption>{w.name}</figcaption>
@@ -213,24 +241,20 @@ export default function HomeView({ lang }) {
       <div className="marquee" aria-label={c.marquee}>
         <p className="marquee-label">{c.marquee}</p>
         <div className="marquee-track">
-          {[...clientNames, ...clientNames].map((n, i) => <span className="marquee-item" key={i} aria-hidden={i >= clientNames.length}>{n}</span>)}
+          {[...clients, ...clients].map((x, i) => <span key={i} aria-hidden={i >= clients.length}><ClientChip name={x.name} logo={x.logo} /></span>)}
         </div>
       </div>
 
       {/* ---------------- STATS ---------------- */}
-      <section className="section" style={{ paddingBottom: 0 }}>
-        <div className="container">
-          <div className="stats reveal">
-            {stats.map((s, i) => <div className="stat" key={i}><b>{s.value[lang]}</b><span>{s.label[lang]}</span></div>)}
-          </div>
-        </div>
+      <section className="section tight">
+        <div className="container"><Stats items={stats} lang={lang} /></div>
       </section>
 
       {/* ---------------- SERVICES ---------------- */}
       <section className="section" id="services">
         <div className="container">
-          <SecHead eyebrow={c.svcEyebrow} title={c.svcTitle} />
-          <div className="svc-grid">{services.map((s) => <ServiceCard key={s.slug} s={s} lang={lang} />)}</div>
+          <SecHead eyebrow={c.svcEyebrow} title={c.svcTitle} lead={c.svcLead} />
+          <div className="svc-grid" data-stagger>{services.map((s) => <ServiceCard key={s.slug} s={s} lang={lang} />)}</div>
         </div>
       </section>
 
@@ -238,35 +262,34 @@ export default function HomeView({ lang }) {
       <section className="section dark-sec">
         <div className="container" style={{ position: 'relative' }}>
           <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} />
-          <div className="res-grid">
-            {results.map((r, i) => (
-              <article className="res reveal" key={i}>
-                <div className="res-top">
-                  <div><div className="res-client">{r.client}</div><div className="res-ind">{r.ind[lang]}</div></div>
-                  <span className="chip chip-hp">{c.hp}</span>
-                </div>
-                <div><div className="res-val">{r.value[lang]}</div><div className="res-metric">{r.metric[lang]}</div></div>
-                <div className="res-foot"><span className="chip chip-green">{r.cost[lang]}</span><span className="chip chip-soft">{r.extra[lang]}</span></div>
-              </article>
-            ))}
+          <div className="res-grid" data-stagger>
+            {results.map((r, i) => <ResultCard key={i} r={r} lang={lang} name={clientName(r, lang)} />)}
           </div>
           <p className="res-note">{c.resNote}</p>
         </div>
       </section>
 
-      {/* ---------------- WHY US ---------------- */}
-      <section className="section">
+      {/* ---------------- PACKAGES ---------------- */}
+      <section className="section" id="packages">
+        <div className="container">
+          <SecHead eyebrow={c.pkgEyebrow} title={c.pkgTitle} lead={c.pkgLead} />
+          <div className="reveal"><PriceChart lang={lang} /></div>
+        </div>
+      </section>
+
+      {/* ---------------- WHY US + OFFICE ---------------- */}
+      <section className="section section-soft">
         <div className="container split">
           <div className="photo-stack reveal">
-            <img className="tall" src="/office/office-front.webp" alt={lang === 'en' ? 'MOAS BD office, R.K Mission Road, Mymensingh' : 'MOAS BD অফিস, আর.কে মিশন রোড, ময়মনসিংহ'} width="600" height="800" loading="lazy" />
+            <img className="tall" src="/office/signboard.webp" alt={lang === 'en' ? 'MOAS BD office signboard' : 'MOAS BD অফিসের সাইনবোর্ড'} width="600" height="800" loading="lazy" />
             <img className="short" src="/office/team-moment.webp" alt={lang === 'en' ? 'MOAS BD team' : 'MOAS BD টিম'} width="400" height="400" loading="lazy" />
-            <div className="badge-card"><b>{lang === 'en' ? '17+' : '১৭+'}</b><span>{lang === 'en' ? 'full-time team members' : 'জনের ফুল-টাইম টিম'}</span></div>
+            <div className="badge-card"><b data-count="17" data-suffix="+" data-bn={lang === 'bn' ? '1' : '0'}>{lang === 'en' ? '17+' : '১৭+'}</b><span>{lang === 'en' ? 'full-time team members' : 'জনের ফুল-টাইম টিম'}</span></div>
           </div>
           <div>
             <SecHead left eyebrow={c.whyEyebrow} title={c.whyTitle} />
-            <div className="feat-list">
+            <div className="feat-list" data-stagger>
               {c.why.map((w) => (
-                <div className="feat" key={w.t}><span className="ic"><Icon name={w.ic} /></span><div><h3>{w.t}</h3><p>{w.d}</p></div></div>
+                <div className="feat reveal" key={w.t}><span className="ic"><Icon name={w.ic} /></span><div><h3>{w.t}</h3><p>{w.d}</p></div></div>
               ))}
             </div>
           </div>
@@ -274,36 +297,47 @@ export default function HomeView({ lang }) {
       </section>
 
       {/* ---------------- PROCESS ---------------- */}
-      <section className="section section-soft">
+      <section className="section">
         <div className="container">
           <SecHead eyebrow={c.procEyebrow} title={c.procTitle} />
-          <div className="steps">{process[lang].map((s) => <div className="step reveal" key={s.t}><h3>{s.t}</h3><p>{s.d}</p></div>)}</div>
+          <div className="steps" data-stagger>{process[lang].map((s) => <div className="step reveal" key={s.t}><h3>{s.t}</h3><p>{s.d}</p></div>)}</div>
         </div>
       </section>
 
       {/* ---------------- REVIEWS ---------------- */}
-      <section className="section">
+      <section className="section section-soft">
         <div className="container">
           <SecHead eyebrow={c.revEyebrow} title={c.revTitle} />
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: -24, marginBottom: 32 }}>
-            <span className="review-badge"><span className="stars">★★★★★</span>{c.revBadge}</span>
+          <div className="badge-row reveal">
+            <a className="review-badge" href={href(lang, '/testimonials')}><span className="stars">★★★★★</span>{c.revBadge}</a>
           </div>
           <div className="reviews">{testimonials.slice(0, 6).map((r) => <ReviewCard key={r.name} r={r} lang={lang} />)}</div>
-          <div style={{ textAlign: 'center', marginTop: 16 }}><a className="btn btn-ghost" href={href(lang, '/testimonials')}>{c.allReviews} <Icon name="arrow" size={16} /></a></div>
+          <div style={{ textAlign: 'center', marginTop: 8 }}><a className="btn btn-ghost" href={href(lang, '/testimonials')}>{c.allReviews} <Icon name="arrow" size={16} /></a></div>
         </div>
       </section>
 
       {/* ---------------- TEAM ---------------- */}
-      <section className="section section-soft">
+      <section className="section" id="team-section">
         <div className="container">
           <SecHead eyebrow={c.teamEyebrow} title={c.teamTitle} />
-          <div className="team-grid">
-            {team.map((m) => (
-              <figure className="member reveal" key={m.name} style={{ margin: 0 }}>
-                <img src={m.img} alt={`${m.name} — ${m.role[lang]}, MOAS BD`} width="600" height="800" loading="lazy" />
-                <figcaption className="member-info"><span className="role">{m.role[lang]}</span><b>{m.name}</b><q>{m.quote}</q></figcaption>
-              </figure>
-            ))}
+          <TeamSection team={team} members={members} lang={lang} />
+        </div>
+      </section>
+
+      {/* ---------------- OFFICE GALLERY ---------------- */}
+      <section className="section section-soft">
+        <div className="container">
+          <SecHead eyebrow={c.officeEyebrow} title={c.officeTitle} lead={c.officeLead} />
+          <div className="gallery" data-stagger>
+            <img className="reveal g1" src="/office/office-front.webp" alt={lang === 'en' ? 'MOAS BD office from the street' : 'রাস্তা থেকে MOAS BD অফিস'} width="600" height="800" loading="lazy" />
+            <img className="reveal g2" src="/office/team-moment.webp" alt={lang === 'en' ? 'Team discussion at MOAS BD' : 'MOAS BD টিমের আলোচনা'} width="800" height="600" loading="lazy" />
+            <img className="reveal g3" src="/office/at-work.webp" alt={lang === 'en' ? 'Planning a client campaign' : 'ক্লায়েন্টের ক্যাম্পেইন প্ল্যান'} width="600" height="800" loading="lazy" />
+            <div className="reveal g4 office-card">
+              <Icon name="pin" size={22} />
+              <b>{lang === 'en' ? `${site.address.street}, ${site.address.city}` : `${site.address.streetBn}, ${site.address.cityBn}`}</b>
+              <span>{site.hours[lang]}</span>
+              <a className="btn btn-primary btn-sm" href={site.social.googleBusiness} target="_blank" rel="noopener">{lang === 'en' ? 'Get directions' : 'ম্যাপে দেখুন'} <Icon name="arrow" size={14} /></a>
+            </div>
           </div>
         </div>
       </section>
@@ -312,7 +346,7 @@ export default function HomeView({ lang }) {
       <section className="section">
         <div className="container">
           <SecHead eyebrow={c.brandsEyebrow} title={c.brandsTitle} />
-          <div className="brands">
+          <div className="brands" data-stagger>
             {brands.map((b) => (
               <div className="brand reveal" key={b.name}>
                 <div className="bimg">{b.img ? <img src={b.img} alt={`${b.name} logo`} loading="lazy" /> : <span className="btxt">{b.name}</span>}</div>
@@ -327,8 +361,8 @@ export default function HomeView({ lang }) {
       <section className="section section-soft">
         <div className="container">
           <SecHead eyebrow={c.blogEyebrow} title={c.blogTitle} />
-          <div className="post-grid">{posts.map((p) => <PostCard key={p.slug} p={p} lang={lang} />)}</div>
-          <div style={{ textAlign: 'center', marginTop: 32 }}><a className="btn btn-ghost" href={href(lang, '/blog')}>{t.allPosts} <Icon name="arrow" size={16} /></a></div>
+          <div className="post-grid" data-stagger>{posts.map((p) => <PostCard key={p.slug} p={p} lang={lang} />)}</div>
+          <div style={{ textAlign: 'center', marginTop: 24 }}><a className="btn btn-ghost" href={href(lang, '/blog')}>{t.allPosts} <Icon name="arrow" size={16} /></a></div>
         </div>
       </section>
 

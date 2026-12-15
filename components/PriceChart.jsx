@@ -1,0 +1,75 @@
+'use client';
+import { useState } from 'react';
+import { priceGroups, otherGroups, TIERS, DOLLAR_RATE, priceNote } from '../data/pricing';
+import { site } from '../data/site';
+
+const bnDigits = (s) => String(s).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+const money = (n) => n.toLocaleString('en-IN');
+
+// One chart for every package. Campaign tabs show 8 dollar tiers; the rest show fixed-price cards.
+export default function PriceChart({ lang = 'bn', initial = 'message' }) {
+  const en = lang === 'en';
+  const tabs = [...priceGroups.map((g) => ({ ...g, kind: 'campaign' })), ...otherGroups.map((g) => ({ ...g, kind: 'cards' }))];
+  const [tab, setTab] = useState(initial);
+  const g = tabs.find((x) => x.id === tab) || tabs[0];
+  const wa = (text) => `https://wa.me/${site.phoneOffice.replace('+', '')}?text=${encodeURIComponent(text)}`;
+  const ask = (name, price) =>
+    en ? `Hi MOAS BD, I'd like the ${name} (৳${money(price)}).` : `আসসালামু আলাইকুম, আমি ${name} (৳${money(price)}) প্যাকেজটি নিতে চাই।`;
+
+  return (
+    <div className="pc-wrap">
+      <div className="pc-tabs" role="tablist" aria-label={en ? 'Package type' : 'প্যাকেজের ধরন'}>
+        {tabs.map((x) => (
+          <button key={x.id} type="button" role="tab" aria-selected={x.id === g.id} className={x.id === g.id ? 'on' : ''} onClick={() => setTab(x.id)}>
+            {x.title[lang]}
+          </button>
+        ))}
+      </div>
+      <div className="pc-head">
+        <h3>{g.title[lang]}</h3>
+        <p>{g.desc[lang]}</p>
+      </div>
+
+      <div className="pc-row" role="tabpanel" key={g.id}>
+        {g.kind === 'campaign'
+          ? g.rows.map((r, i) => {
+              const [usd, days, reach, res, bfBn, bfEn] = r;
+              const price = usd * DOLLAR_RATE;
+              const hot = i === g.hot;
+              const tier = TIERS[i];
+              return (
+                <article key={i} className={`pc-card${hot ? ' hot' : ''}`} style={{ animationDelay: `${i * 50}ms` }}>
+                  <div className="pc-top">
+                    <div><b>{tier[0]}</b><small>{tier[1]}</small></div>
+                    {hot ? <span className="pc-badge">Main Package</span> : usd >= 200 ? <span className="pc-mon">{en ? '1 month' : '১ মাস'}</span> : null}
+                  </div>
+                  <div className="pc-dots" aria-hidden="true">{[0, 1, 2, 3, 4].map((d) => <i key={d} className={d <= Math.min(i, 4) ? 'f' : ''} />)}</div>
+                  <div className="pc-price">৳{money(price)}</div>
+                  <p className="pc-bud"><span>${usd}</span> ad budget · {en ? `${days} days` : `${bnDigits(days)} দিন`}</p>
+                  <ul>
+                    <li><span>Reach</span><b>{reach}</b></li>
+                    {g.result && <li><span>{g.result[lang]}</span><b>{res}</b></li>}
+                    <li><span>{en ? 'Best for' : 'যাদের জন্য'}</span><b>{en ? bfEn : bfBn}</b></li>
+                  </ul>
+                  <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${tier[0]} ($${usd})`, price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+                </article>
+              );
+            })
+          : g.items.map((it, i) => (
+              <article key={i} className={`pc-card${it.hot ? ' hot' : ''}`} style={{ animationDelay: `${i * 50}ms` }}>
+                <div className="pc-top">
+                  <div><b>{it.name[lang]}</b><small>{it.sub[lang]}</small></div>
+                  {it.hot && it.badge ? <span className="pc-badge">{it.badge[lang]}</span> : null}
+                </div>
+                <div className="pc-price">৳{money(it.price)}</div>
+                <ul className="pc-feats">{it.features[lang].map((f) => <li key={f}><i aria-hidden="true">✓</i>{f}</li>)}</ul>
+                <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${it.name[lang]}`, it.price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+              </article>
+            ))}
+      </div>
+      <p className="pc-note">
+        {g.kind === 'campaign' ? priceNote[lang] : g.note ? g.note[lang] : en ? 'All prices in Bangladeshi Taka. Work starts after advance payment.' : 'সব দাম টাকায়। অগ্রিম পেমেন্টের পর কাজ শুরু হয়।'}
+      </p>
+    </div>
+  );
+}

@@ -56,7 +56,7 @@ export const postsEn = [
       { p: 'Read the conditions behind any sales guarantee.' },
       { h: '8. Will I get a plan before we start?' },
       { p: 'Good agencies understand your business first, then propose a plan.' },
-      { tip: 'Ask MOAS BD all eight — on WhatsApp or at our Mymensingh office.' },
+      { tip: 'Ask MOAS BD all eight — on WhatsApp or at our office.' },
     ],
   },
   {

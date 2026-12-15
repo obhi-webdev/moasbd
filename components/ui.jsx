@@ -113,3 +113,97 @@ export function CtaBand({ lang }) {
     </section>
   );
 }
+
+// ---------- Client chip: logo if available, otherwise a coloured monogram ----------
+const hues = [18, 200, 145, 280, 340, 45, 230, 170];
+export function ClientChip({ name, logo }) {
+  const h = hues[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % hues.length];
+  return (
+    <span className="cchip">
+      {logo ? (
+        <img src={logo} alt="" width="34" height="34" loading="lazy" />
+      ) : (
+        <span className="mono" style={{ background: `hsl(${h} 85% 94%)`, color: `hsl(${h} 70% 38%)` }}>{[...name][0]}</span>
+      )}
+      <span className="cname">{name}</span>
+    </span>
+  );
+}
+
+// ---------- Stats with icon, count-up and optional proof ----------
+export function Stats({ items, lang }) {
+  return (
+    <div className="stat-grid" data-stagger>
+      {items.map((s, i) => {
+        const Tag = s.proof ? 'a' : 'div';
+        const props = s.proof ? { href: s.proof, target: '_blank', rel: 'noopener' } : {};
+        return (
+          <Tag key={i} className="stat2 reveal" {...props}>
+            <span className="si"><Icon name={s.icon} size={20} /></span>
+            <b data-count={s.count} data-suffix={s.suffix} data-bn={lang === 'bn' ? '1' : '0'}>{s.value[lang]}</b>
+            <span className="sl">{s.label[lang]}</span>
+            <span className="sn">{s.note[lang]}</span>
+          </Tag>
+        );
+      })}
+    </div>
+  );
+}
+
+// ---------- Result card (click = Ads Manager screenshot) ----------
+export function ResultCard({ r, lang, name }) {
+  const title = `${name} — ${r.value[lang]} ${r.metric[lang]} (${r.cost[lang]})`;
+  return (
+    <button type="button" className="res reveal" data-proof={r.proof} data-proof-title={title}>
+      <div className="res-top">
+        <div><div className="res-client">{name}</div><div className="res-ind">{r.ind[lang]}</div></div>
+        <span className="chip chip-hp">High performing</span>
+      </div>
+      <div><div className="res-val">{r.value[lang]}</div><div className="res-metric">{r.metric[lang]}</div></div>
+      <div className="res-foot"><span className="chip chip-green">{r.cost[lang]}</span><span className="chip chip-soft">{r.extra[lang]}</span></div>
+      <span className="res-proof"><Icon name="camera" size={15} />{lang === 'en' ? 'View Ads Manager proof' : 'Ads Manager-এর প্রমাণ দেখুন'}</span>
+    </button>
+  );
+}
+
+// ---------- Leaders + rest of the team ----------
+export function TeamSection({ team, members, lang }) {
+  const en = lang === 'en';
+  return (
+    <>
+      <div className="team-grid" data-stagger>
+        {team.map((m, i) => (
+          <figure className={`member reveal${i === 1 ? ' mid' : ''}`} key={m.name} style={{ margin: 0 }}>
+            <img src={m.img} alt={`${m.name} — ${m.role[lang]}, MOAS BD`} width="600" height="800" loading="lazy" />
+            <figcaption className="member-info"><span className="role">{m.role[lang]}</span><b>{m.name}</b><q>{m.quote}</q></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="crew reveal" id="team">
+        <div className="crew-head">
+          <h3>{en ? 'The rest of the team' : 'আমাদের বাকি টিম'}</h3>
+          <span>{en ? '17 full-time people across ads, design, video, web and support' : 'অ্যাড, ডিজাইন, ভিডিও, ওয়েব আর সাপোর্টে ১৭ জনের ফুল-টাইম টিম'}</span>
+        </div>
+        {members.length === 0 ? (
+          <div className="crew-banner">
+            <img src="/office/team-moment.webp" alt={en ? 'MOAS BD team at the office' : 'অফিসে MOAS BD টিম'} width="1400" height="1050" loading="lazy" />
+            <div>
+              <b>{en ? 'Team MOAS BD' : 'টিম MOAS BD'}</b>
+              <p>{en ? 'Strategists, designers, video editors, developers and support — the people who run your campaigns every day.' : 'স্ট্র্যাটেজিস্ট, ডিজাইনার, ভিডিও এডিটর, ডেভেলপার আর সাপোর্ট টিম — যারা প্রতিদিন আপনার ক্যাম্পেইন সামলান।'}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="crew-row">
+            {members.map((m) => (
+              <div className="crew-card" key={m.name}>
+                {m.img ? <img src={m.img} alt={m.name} width="88" height="88" loading="lazy" /> : <span className="crew-mono">{[...m.name][0]}</span>}
+                <b>{m.name}</b>
+                <small>{m.role[lang]}</small>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

@@ -1,12 +1,14 @@
 import { site, waLink, stats, brands } from '../data/site';
 import { services } from '../data/services';
-import { testimonials, team, work, results, packages, process, locations } from '../data/content';
+import { testimonials, team, members, work, results, clientName, packages, process, locations } from '../data/content';
 import { postsBn } from '../data/blog-bn';
 import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, num } from '../components/ui';
+import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, num, ResultCard, TeamSection, Stats } from '../components/ui';
+import PriceChart from '../components/PriceChart';
+import { DOLLAR_RATE, priceGroups } from '../data/pricing';
 import { Icon, WhatsAppIcon } from '../components/Icons';
 import ContactForm from '../components/ContactForm';
 
@@ -21,9 +23,9 @@ export function ServicesView({ lang }) {
   return (
     <Shell lang={lang} path="/services">
       <JsonLd data={crumbLd(lang, crumbs)} />
-      <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, '৮টি সার্ভিস, এক টিম', '8 services, one team')}
-        title={L(lang, 'ডিজিটাল মার্কেটিং সার্ভিস — ফেসবুক অ্যাড থেকে ওয়েবসাইট', 'Digital marketing services — from Facebook ads to websites')}
-        lead={L(lang, 'আপনার ব্যবসার যে ধাপেই থাকুন — নতুন পেজ, সেল বাড়ানো, ব্র্যান্ড তৈরি বা গুগলে র‍্যাংক — প্রতিটির জন্য আলাদা বিশেষজ্ঞ টিম আছে।', 'Wherever your business is — a new page, scaling sales, building a brand or ranking on Google — we have a specialist team for it.')} />
+      <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'সার্ভিসসমূহ', 'Services')}
+        title={L(lang, 'ডিজিটাল মার্কেটিং সার্ভিস — অ্যাড, ব্র্যান্ডিং, ওয়েবসাইট ও SEO', 'Digital marketing services — ads, branding, websites and SEO')}
+        lead={L(lang, 'নতুন পেজ চালু করা, সেল বাড়ানো, ব্র্যান্ড দাঁড় করানো কিংবা গুগলে র‍্যাংক — ব্যবসার যে ধাপেই থাকুন, প্রতিটি কাজের জন্য আমাদের আলাদা বিশেষজ্ঞ আছেন।', 'Wherever your business is — a new page, scaling sales, building a brand or ranking on Google — we have a specialist team for it.')} />
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container"><div className="svc-grid">{services.map((s) => <ServiceCard key={s.slug} s={s} lang={lang} />)}</div></div>
       </section>
@@ -121,24 +123,24 @@ export function AboutView({ lang }) {
   const crumbs = [{ name: ui[lang].nav.about, path: '/about' }];
   const story = L(lang,
     [
-      'MOAS BD-র শুরু ২০১৭ সালে, ময়মনসিংহে একটি ছোট রুম আর একটা বড় স্বপ্ন নিয়ে: বাংলাদেশের ছোট ও মাঝারি ব্যবসাগুলো যেন ঢাকার বড় ব্র্যান্ডের মতোই প্রফেশনাল মার্কেটিং পায়।',
-      'আজ আমাদের নিজস্ব অফিস আর.কে মিশন রোডে, ১৭ জনের ফুল-টাইম টিম, আর ৩৫০০+ ক্লায়েন্টের অভিজ্ঞতা। আমরা ২০০+ ব্র্যান্ড গড়ে তুলতে সাহায্য করেছি এবং প্রতি মাসে ২০০–৩০০টি ফেসবুক অ্যাড চালাই।',
-      'আমাদের বিশ্বাস সহজ: আগে ব্যবসা বুঝবো, তারপর কাজ করবো। তাই প্রতিটি ক্লায়েন্টের সাথে আমরা প্রথমে তার প্রোডাক্ট, কাস্টমার আর প্রতিযোগী নিয়ে কথা বলি, তারপর প্ল্যান করি।',
+      'MOAS BD-র শুরু ২০১৭ সালে, একটি ছোট রুম আর একটা বড় স্বপ্ন নিয়ে: বাংলাদেশের ছোট ও মাঝারি ব্যবসাগুলো যেন ঢাকার বড় ব্র্যান্ডের মতোই প্রফেশনাল মার্কেটিং পায়।',
+      'আজ আমাদের আছে নিজস্ব অফিস, ১৭ জনের ফুল-টাইম টিম আর ৩৫০০+ ক্লায়েন্টের সাথে কাজের অভিজ্ঞতা। আমরা ২০০+ ব্র্যান্ড গড়ে তুলতে সাহায্য করেছি এবং প্রতি মাসে ২০০–৩০০টি ফেসবুক অ্যাড চালাই।',
+      'আমাদের কাজের নিয়ম একটাই: আগে ব্যবসাটা বুঝি, তারপর বিজ্ঞাপন। তাই প্রতিটি প্রজেক্ট শুরু হয় আপনার প্রোডাক্ট, কাস্টমার আর প্রতিযোগীদের নিয়ে আলোচনা দিয়ে — তারপর প্ল্যান, তারপর ক্যাম্পেইন। আর প্রতিটা ফলাফল আমরা স্ক্রিনশটসহ দেখাই।',
     ],
     [
-      'MOAS BD started in 2017 in Mymensingh with one small room and a big idea: small and mid-sized Bangladeshi businesses deserve the same professional marketing as big Dhaka brands.',
+      'MOAS BD started in 2017 with one small room and a big idea: small and mid-sized Bangladeshi businesses deserve the same professional marketing as big Dhaka brands.',
       'Today we have our own office on R.K Mission Road, a 17-person full-time team and 3500+ clients. We have helped build 200+ brands and run 200–300 Facebook ads every month.',
       'Our belief is simple: understand the business first, then do the work. Every engagement starts with your product, customers and competitors — then the plan.',
     ]);
   const values = L(lang,
-    [{ t: 'ব্যবসা আগে', d: 'অ্যাডের আগে অফার, পেজ আর কাস্টমার ঠিক করি।' }, { t: 'স্বচ্ছতা', d: 'খরচ, ডলার রেট আর রেজাল্ট — সব পরিষ্কার।' }, { t: 'দীর্ঘমেয়াদি সম্পর্ক', d: 'এক ক্যাম্পেইন না, ব্যবসার সাথে বড় হওয়া।' }, { t: 'শেখা ও শেখানো', d: 'MOAS Academy-তে নতুন মার্কেটার তৈরি করি।' }],
+    [{ t: 'ব্যবসা আগে, বিজ্ঞাপন পরে', d: 'অ্যাড চালানোর আগে অফার, পেজ আর কাস্টমার ঠিক করি।' }, { t: 'প্রমাণসহ স্বচ্ছতা', d: 'খরচ, ডলার রেট আর রেজাল্ট — সব Ads Manager-এর স্ক্রিনশটসহ।' }, { t: 'দীর্ঘমেয়াদি পার্টনারশিপ', d: 'একটা ক্যাম্পেইন নয়, আপনার ব্যবসার সাথে একসাথে বড় হওয়া।' }, { t: 'শেখা ও শেখানো', d: 'MOAS Academy-তে নতুন মার্কেটার তৈরি করি, টিমকে নিয়মিত আপডেট রাখি।' }],
     [{ t: 'Business first', d: 'Fix the offer, page and customer before ads.' }, { t: 'Transparency', d: 'Costs, dollar rate and results — all clear.' }, { t: 'Long-term partnership', d: 'Not one campaign — growing with your business.' }, { t: 'Learn & teach', d: 'We train new marketers at MOAS Academy.' }]);
   return (
     <Shell lang={lang} path="/about">
       <JsonLd data={crumbLd(lang, crumbs)} />
       <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, '২০১৭ থেকে', 'Since 2017')}
-        title={L(lang, 'ময়মনসিংহ থেকে সারা বাংলাদেশে — MOAS BD-র গল্প', 'From Mymensingh to all of Bangladesh — the MOAS BD story')}
-        lead={L(lang, '৯ বছর, ৩৫০০+ ক্লায়েন্ট, ২০০+ ব্র্যান্ড। আমরা একটি ডিজিটাল মার্কেটিং ও ব্র্যান্ডিং এজেন্সি যারা ব্যবসা বোঝে।', '9 years, 3500+ clients, 200+ brands. A digital marketing and branding agency that understands business.')} />
+        title={L(lang, 'ঢাকা থেকে সারা বাংলাদেশে — MOAS BD-র গল্প', 'Serving Dhaka and all of Bangladesh — the MOAS BD story')}
+        lead={L(lang, '৯ বছর, ৩৫০০+ ক্লায়েন্ট, ২০০+ ব্র্যান্ড। আমরা বিজ্ঞাপন চালানোর আগে ব্যবসাটা বুঝি — এটাই আমাদের পার্থক্য।', '9 years, 3500+ clients, 200+ brands. A digital marketing and branding agency that understands business.')} />
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container split">
           <div className="prose-intro">{story.map((p, i) => <p key={i}>{p}</p>)}</div>
@@ -150,25 +152,18 @@ export function AboutView({ lang }) {
         </div>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container"><div className="stats">{stats.map((s, i) => <div className="stat" key={i}><b>{s.value[lang]}</b><span>{s.label[lang]}</span></div>)}</div></div>
+        <div className="container"><Stats items={stats} lang={lang} /></div>
       </section>
       <section className="section section-soft">
         <div className="container">
-          <SecHead eyebrow={L(lang, 'লিডারশিপ', 'Leadership')} title={L(lang, 'যারা MOAS BD চালান', 'The people who lead MOAS BD')} />
-          <div className="team-grid">
-            {team.map((m) => (
-              <figure className="member" key={m.name} style={{ margin: 0 }}>
-                <img src={m.img} alt={`${m.name} — ${m.role[lang]}`} width="600" height="800" loading="lazy" />
-                <figcaption className="member-info"><span className="role">{m.role[lang]}</span><b>{m.name}</b><q>{m.quote}</q></figcaption>
-              </figure>
-            ))}
-          </div>
+          <SecHead eyebrow={L(lang, 'লিডারশিপ টিম', 'Leadership')} title={L(lang, 'MOAS BD-র নেতৃত্বে', 'Leading MOAS BD')} />
+          <TeamSection team={team} members={members} lang={lang} />
           <img src="/office/team-moment.webp" alt={L(lang, 'MOAS BD টিম অফিসে', 'The MOAS BD team at the office')} width="1400" height="1050" loading="lazy" style={{ marginTop: 16, borderRadius: 28, width: '100%', aspectRatio: '21/9', objectFit: 'cover' }} />
         </div>
       </section>
       <section className="section">
         <div className="container">
-          <SecHead eyebrow={L(lang, 'আমাদের মূল্যবোধ', 'Our values')} title={L(lang, 'যেভাবে আমরা কাজ করি', 'How we work')} />
+          <SecHead eyebrow={L(lang, 'আমাদের মূল্যবোধ', 'Our values')} title={L(lang, 'যে মূল্যবোধে আমরা কাজ করি', 'What we stand for')} />
           <div className="benefit-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
             {values.map((v) => <div className="benefit" key={v.t}><span className="ic"><Icon name="star" size={18} /></span><h3>{v.t}</h3><p>{v.d}</p></div>)}
           </div>
@@ -199,29 +194,22 @@ export function PricingView({ lang }) {
     <Shell lang={lang} path="/pricing">
       <JsonLd data={crumbLd(lang, crumbs)} />
       <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'প্যাকেজ ও দাম', 'Packages & pricing')}
-        title={L(lang, 'আপনার লক্ষ্য অনুযায়ী প্যাকেজ বেছে নিন', 'Pick the package that fits your goal')}
-        lead={L(lang, 'নতুন পেজ থেকে সেল স্কেল করা পর্যন্ত — প্রতিটি ধাপের জন্য প্যাকেজ। বিস্তারিত দাম আমাদের প্রাইসিং পেজে আপডেট থাকে।', 'From a new page to scaling sales — a package for every stage. Detailed, up-to-date prices are on our pricing page.')} />
+        title={L(lang, 'স্বচ্ছ দাম, বাজেট অনুযায়ী প্যাকেজ', 'Transparent prices for every budget')}
+        lead={L(lang, 'মেসেজ, সেলস, এনগেজমেন্ট, ফলোয়ার, পেজ মেকওভার, উদ্যোক্তা প্যাকেজ আর কনসালটেন্সি — সব প্যাকেজের দাম এক জায়গায়। ক্যাম্পেইনের দামে অ্যাড বাজেট ধরা আছে।', 'Message, sales, engagement, followers, page makeover, entrepreneur packages and consultancy — every price in one place. Campaign prices include the ad budget.')} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'OfferCatalog',
+        name: L(lang, 'MOAS BD ফেসবুক মার্কেটিং প্যাকেজ', 'MOAS BD Facebook marketing packages'),
+        itemListElement: priceGroups.flatMap((g) => g.rows.map((r, i) => ({
+          '@type': 'Offer',
+          name: `${g.title[lang]} — $${r[0]} / ${r[1]} ${L(lang, 'দিন', 'days')}`,
+          price: r[0] * DOLLAR_RATE,
+          priceCurrency: 'BDT',
+          seller: { '@id': 'https://moasbd.com/#organization' },
+        }))),
+      }} />
       <section className="section" style={{ paddingTop: 24 }}>
-        <div className="container">
-          <div className="pkg-grid">
-            {packages.map((p) => {
-              const d = p[lang];
-              return (
-                <article className={`pkg${p.featured ? ' featured' : ''}`} key={p.key}>
-                  <span className="tag">{d.tag}</span>
-                  <h3>{d.name}</h3>
-                  <p>{d.desc}</p>
-                  <ul>{d.points.map((x) => <li key={x}><Icon name="check" size={16} stroke={2.4} />{x}</li>)}</ul>
-                  <div className="actions">
-                    <a className={`btn btn-sm ${p.featured ? 'btn-brand' : 'btn-primary'}`} href={site.social.pricing} target="_blank" rel="noopener">{ui[lang].seePrices} <Icon name="arrow" size={14} /></a>
-                    <a className="btn btn-sm btn-ghost" href={waLink(L(lang, `${d.name} সম্পর্কে জানতে চাই`, `I'd like to know about the ${d.name}`))} target="_blank" rel="noopener"><WhatsAppIcon size={16} /> WhatsApp</a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <div className="note-box"><Icon name="chart" />{L(lang, 'ডলার-ভিত্তিক সব বাজেটে বর্তমান এজেন্সি রেট $১ = ৳১৬০ (ভ্যাট, ট্যাক্স ও অপারেশন খরচসহ)। কাজ শুরু হয় অগ্রিম পেমেন্টের পর।', 'All dollar budgets use our current agency rate of $1 = ৳160 (incl. VAT, tax and operating costs). Work starts after advance payment.')}</div>
-        </div>
+        <div className="container"><PriceChart lang={lang} /></div>
       </section>
       <section className="section section-soft">
         <div className="container">
@@ -244,8 +232,8 @@ export function ContactView({ lang }) {
     <Shell lang={lang} path="/contact">
       <JsonLd data={crumbLd(lang, crumbs)} />
       <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'যোগাযোগ', 'Contact')}
-        title={L(lang, 'চলুন আপনার ব্যবসা নিয়ে কথা বলি', 'Let’s talk about your business')}
-        lead={L(lang, 'সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ দিন, অথবা ময়মনসিংহে আমাদের অফিসে চলে আসুন।', 'WhatsApp is the fastest way to reach us — or visit our office in Mymensingh.')} />
+        title={L(lang, 'আপনার ব্যবসা নিয়ে কথা বলা যাক', 'Let’s talk about your business')}
+        lead={L(lang, 'সবচেয়ে দ্রুত উত্তর পেতে WhatsApp-এ মেসেজ দিন, অথবা আমাদের অফিসে চলে আসুন।', 'WhatsApp is the fastest way to reach us — or visit our office.')} />
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container contact-grid">
           <div className="c-cards">
@@ -260,7 +248,10 @@ export function ContactView({ lang }) {
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <iframe className="map" src={site.mapEmbed} title={L(lang, 'MOAS BD অফিসের ম্যাপ', 'Map to MOAS BD office')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <div className="map-row">
+            <iframe className="map" src={site.mapEmbed} title={L(lang, 'MOAS BD অফিসের ম্যাপ', 'Map to MOAS BD office')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <img className="reveal" src="/office/office-front.webp" alt={L(lang, 'MOAS BD অফিস — সাইনবোর্ড দেখে চিনে নিন', 'MOAS BD office — look for this signboard')} width="600" height="800" loading="lazy" />
+          </div>
         </div>
       </section>
     </Shell>
@@ -274,25 +265,19 @@ export function PortfolioView({ lang }) {
     <Shell lang={lang} path="/portfolio">
       <JsonLd data={crumbLd(lang, crumbs)} />
       <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'পোর্টফোলিও', 'Portfolio')}
-        title={L(lang, 'আমাদের কাজ ও ক্যাম্পেইন রেজাল্ট', 'Our work & campaign results')}
-        lead={L(lang, 'ফ্যাশন, শিক্ষা, ফুড, বিউটি, ই-কমার্স — বিভিন্ন ইন্ডাস্ট্রির যেসব পেজ আমরা ম্যানেজ করেছি এবং সাম্প্রতিক ক্যাম্পেইনের আসল সংখ্যা।', 'Fashion, education, food, beauty, e-commerce — pages we have managed and real numbers from recent campaigns.')} />
+        title={L(lang, 'ক্লায়েন্ট পোর্টফোলিও ও ক্যাম্পেইন রেজাল্ট', 'Client portfolio & campaign results')}
+        lead={L(lang, 'ফ্যাশন, শিক্ষা, ফুড, বিউটি আর ই-কমার্স — যেসব ব্র্যান্ডের সাথে কাজ করেছি, আর সাম্প্রতিক ক্যাম্পেইনের আসল সংখ্যা। প্রতিটি সংখ্যায় ক্লিক করলে Ads Manager-এর স্ক্রিনশট খুলবে।', 'Fashion, education, food, beauty, e-commerce — pages we have managed and real numbers from recent campaigns.')} />
       <section className="section dark-sec">
         <div className="container" style={{ position: 'relative' }}>
-          <SecHead eyebrow={L(lang, 'আসল রেজাল্ট', 'Real results')} title={L(lang, 'Meta Ads Manager থেকে সরাসরি', 'Straight from Meta Ads Manager')} />
-          <div className="res-grid">
-            {results.map((r, i) => (
-              <article className="res" key={i}>
-                <div className="res-top"><div><div className="res-client">{r.client}</div><div className="res-ind">{r.ind[lang]}</div></div><span className="chip chip-hp">High performing</span></div>
-                <div><div className="res-val">{r.value[lang]}</div><div className="res-metric">{r.metric[lang]}</div></div>
-                <div className="res-foot"><span className="chip chip-green">{r.cost[lang]}</span><span className="chip chip-soft">{r.extra[lang]}</span></div>
-              </article>
-            ))}
+          <SecHead eyebrow={L(lang, 'প্রমাণসহ রেজাল্ট', 'Verified results')} title={L(lang, 'Meta Ads থেকে সরাসরি', 'Straight from Meta Ads')} lead={L(lang, 'কার্ডে ক্লিক করুন — আসল স্ক্রিনশট দেখুন।', 'Click a card to see the original screenshot.')} />
+          <div className="res-grid" data-stagger>
+            {results.map((r, i) => <ResultCard key={i} r={r} lang={lang} name={clientName(r, lang)} />)}
           </div>
         </div>
       </section>
       <section className="section">
         <div className="container">
-          <SecHead eyebrow={L(lang, 'ক্লায়েন্ট', 'Clients')} title={L(lang, 'যেসব পেজের সাথে কাজ করেছি', 'Pages we have worked with')} />
+          <SecHead eyebrow={L(lang, 'ক্লায়েন্ট', 'Clients')} title={L(lang, 'যেসব ব্র্যান্ডের সাথে কাজ করেছি', 'Brands we have worked with')} />
           <div className="post-grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(240px,1fr))' }}>
             {work.map((w) => (
               <figure className="arc-card" key={w.slug} style={{ margin: 0 }}>
@@ -315,7 +300,7 @@ export function TestimonialsView({ lang }) {
     <Shell lang={lang} path="/testimonials">
       <JsonLd data={crumbLd(lang, crumbs)} />
       <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, '১০০% রেকমেন্ড · ৪২+ রিভিউ', '100% recommend · 42+ reviews')}
-        title={L(lang, 'ক্লায়েন্ট রিভিউ — তাদের নিজের ভাষায়', 'Client reviews — in their own words')}
+        title={L(lang, 'ক্লায়েন্টদের রিভিউ, তাদের নিজের ভাষায়', 'Client reviews, in their own words')}
         lead={L(lang, 'নিচের সবগুলো রিভিউ আমাদের ফেসবুক পেজের Reviews অংশ থেকে নেওয়া, কোনো পরিবর্তন ছাড়া।', 'Every review below comes from the Reviews tab of our Facebook page, unedited.')}>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <a className="btn btn-ghost btn-sm" href={site.social.facebook} target="_blank" rel="noopener">{L(lang, 'ফেসবুকে সব রিভিউ', 'All reviews on Facebook')} <Icon name="arrow" size={14} /></a>
@@ -338,7 +323,7 @@ export function BlogListView({ lang }) {
       <JsonLd data={crumbLd(lang, crumbs)} />
       <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'MOAS BD ব্লগ', 'MOAS BD Blog')}
         title={L(lang, 'ফেসবুক অ্যাড ও ডিজিটাল মার্কেটিংয়ের সমস্যা ও সমাধান', 'Facebook ads & digital marketing — problems solved')}
-        lead={L(lang, 'প্রতিদিন ক্লায়েন্টদের যে প্রশ্নগুলো পাই, সেগুলোর উত্তর সহজ বাংলায়।', 'Answers to the questions our clients ask us every day.')} />
+        lead={L(lang, 'ফেসবুক অ্যাড, পেজ, ওয়েবসাইট আর SEO নিয়ে ক্লায়েন্টদের রোজকার প্রশ্নের উত্তর — আমাদের অভিজ্ঞতা থেকে, সহজ বাংলায়।', 'Answers to the questions our clients ask us every day.')} />
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container"><div className="post-grid">{posts(lang).map((p) => <PostCard key={p.slug} p={p} lang={lang} />)}</div></div>
       </section>

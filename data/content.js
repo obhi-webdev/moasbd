@@ -5,6 +5,66 @@
 // ---------- Location landing pages (local SEO) ----------
 export const locations = [
   {
+    slug: 'dhaka',
+    bn: {
+      name: 'ঢাকা',
+      metaTitle: 'ঢাকায় ডিজিটাল মার্কেটিং ও ফেসবুক অ্যাড এজেন্সি | MOAS BD',
+      metaDesc: 'ঢাকার ব্যবসার জন্য ফেসবুক অ্যাড, ব্র্যান্ডিং, কনটেন্ট ও ওয়েবসাইট সার্ভিস — ঢাকার এজেন্সির চেয়ে সাশ্রয়ী খরচে, একই মানের কাজ। পুরোটাই অনলাইনে।',
+      h1: 'ঢাকার ব্যবসার জন্য ডিজিটাল মার্কেটিং — MOAS BD',
+      intro: [
+        'ঢাকার উত্তরা, মিরপুর, ধানমন্ডি, বনানী, গুলশান, বসুন্ধরা থেকে শুরু করে পুরান ঢাকার বহু ব্যবসা MOAS BD-র সাথে অনলাইনে কাজ করছে। WhatsApp, Google Meet আর নিয়মিত রিপোর্টের মাধ্যমে পুরো কাজ অনলাইনেই হয়।',
+        'ঢাকার বড় এজেন্সির মতো মানের কাজ, কিন্তু সাশ্রয়ী খরচে — কারণ আমাদের নিজস্ব টিম ও প্রোডাকশন স্টুডিও আছে, বাইরে কাজ দিতে হয় না। ঢাকার কাস্টমার আর প্রতিযোগিতা মাথায় রেখে অ্যাড ও কনটেন্ট প্ল্যান করি।',
+      ],
+      areas: ['উত্তরা', 'মিরপুর', 'ধানমন্ডি', 'মোহাম্মদপুর', 'গুলশান', 'বনানী', 'বসুন্ধরা', 'বাড্ডা', 'পুরান ঢাকা', 'সাভার', 'গাজীপুর', 'নারায়ণগঞ্জ'],
+      faqs: [
+        { q: 'ঢাকার ক্লায়েন্টদের সাথে কিভাবে কাজ করেন?', a: 'WhatsApp ও ভিডিও কলে মিটিং, শেয়ার করা ড্রাইভে কনটেন্ট, আর নিয়মিত রিপোর্ট। প্রয়োজনে আমাদের টিম ঢাকায় গিয়েও দেখা করে।' },
+        { q: 'ঢাকার এজেন্সির চেয়ে খরচ কম কেন?', a: 'নিজস্ব টিম ও স্টুডিও থাকায় আমাদের অপারেশন খরচ কম। সেই সুবিধা আমরা ক্লায়েন্টকে দিই, কাজের মান না কমিয়ে।' },
+      ],
+    },
+    en: {
+      name: 'Dhaka',
+      metaTitle: 'Digital Marketing & Facebook Ads Agency for Dhaka Businesses | MOAS BD',
+      metaDesc: 'Facebook ads, branding, content and websites for businesses in Dhaka — agency-quality work at a better cost, delivered fully online.',
+      h1: 'Digital Marketing for Dhaka Businesses — MOAS BD',
+      intro: [
+        'Businesses from Uttara, Mirpur, Dhanmondi, Gulshan, Banani and Bashundhara work with MOAS BD fully online via WhatsApp, video calls and regular reports.',
+        'Big-agency quality at a better price, because our own team and production studio do everything in-house.',
+      ],
+      areas: ['Uttara', 'Mirpur', 'Dhanmondi', 'Mohammadpur', 'Gulshan', 'Banani', 'Bashundhara', 'Badda', 'Old Dhaka', 'Savar', 'Gazipur', 'Narayanganj'],
+      faqs: [{ q: 'How do you work with Dhaka clients?', a: 'WhatsApp and video meetings, shared drives and regular reports; we visit when needed.' }],
+    },
+  },
+  {
+    slug: 'bangladesh',
+    bn: {
+      name: 'বাংলাদেশ',
+      metaTitle: 'বাংলাদেশের ডিজিটাল মার্কেটিং এজেন্সি | ফেসবুক মার্কেটিং এক্সপার্ট — MOAS BD',
+      metaDesc: 'সারা বাংলাদেশে অনলাইনে ডিজিটাল মার্কেটিং সার্ভিস: ফেসবুক অ্যাড, পেজ মেকওভার, ব্র্যান্ডিং, ওয়েবসাইট ও SEO। ৬৪ জেলার ক্লায়েন্টের সাথে কাজের অভিজ্ঞতা।',
+      h1: 'বাংলাদেশের বিশ্বস্ত ডিজিটাল মার্কেটিং এজেন্সি',
+      intro: [
+        'চট্টগ্রাম, সিলেট, রাজশাহী, খুলনা, বরিশাল, রংপুর — দেশের যেকোনো জায়গা থেকে আপনি MOAS BD-র সার্ভিস নিতে পারেন। ৩৫০০+ ক্লায়েন্টের বেশিরভাগই আমাদের সাথে পুরোপুরি অনলাইনে কাজ করেছেন।',
+        'এফ-কমার্স সেলার, লোকাল ব্র্যান্ড, শিক্ষা প্রতিষ্ঠান, স্বাস্থ্যসেবা, রিয়েল এস্টেট — বিভিন্ন ইন্ডাস্ট্রির অভিজ্ঞতা থেকে আমরা জানি বাংলাদেশি কাস্টমার কোন কনটেন্ট আর অফারে সাড়া দেয়।',
+      ],
+      areas: ['ঢাকা', 'চট্টগ্রাম', 'সিলেট', 'রাজশাহী', 'খুলনা', 'বরিশাল', 'রংপুর', 'ময়মনসিংহ', 'কুমিল্লা', 'গাজীপুর', 'বগুড়া', 'নারায়ণগঞ্জ'],
+      faqs: [
+        { q: 'ঢাকার বাইরে থেকে কি সার্ভিস নেওয়া যায়?', a: 'অবশ্যই। কথা, পেমেন্ট, রিপোর্ট — সবকিছু অনলাইনে হয়।' },
+        { q: 'পেমেন্ট কিভাবে করবো?', a: 'বিকাশ, নগদ, ব্যাংক ট্রান্সফার — সুবিধামতো যেকোনো মাধ্যমে। কাজ শুরু হয় অগ্রিম পেমেন্টের পর।' },
+      ],
+    },
+    en: {
+      name: 'Bangladesh',
+      metaTitle: 'Digital Marketing Agency in Bangladesh | Facebook Marketing Experts — MOAS BD',
+      metaDesc: 'Online digital marketing services across Bangladesh: Facebook ads, page makeover, branding, websites and SEO. 3500+ clients served.',
+      h1: 'A trusted digital marketing agency in Bangladesh',
+      intro: [
+        'From Chattogram to Sylhet, Rajshahi to Khulna — work with MOAS BD from anywhere. Most of our 3500+ clients have worked with us fully online.',
+        'F-commerce sellers, local brands, education, healthcare, real estate — we know what Bangladeshi customers respond to.',
+      ],
+      areas: ['Dhaka', 'Chattogram', 'Sylhet', 'Rajshahi', 'Khulna', 'Barishal', 'Rangpur', 'Mymensingh', 'Cumilla', 'Gazipur', 'Bogura', 'Narayanganj'],
+      faqs: [{ q: 'Do you work with international clients?', a: 'Yes — we manage Meta ads, websites and branding for clients abroad in English.' }],
+    },
+  },
+  {
     slug: 'mymensingh',
     bn: {
       name: 'ময়মনসিংহ',
@@ -35,66 +95,6 @@ export const locations = [
       faqs: [{ q: 'Where is your office?', a: '38/A R.K Mission Road, Mymensingh. Open Sat–Thu, 10 AM – 8 PM.' }],
     },
   },
-  {
-    slug: 'dhaka',
-    bn: {
-      name: 'ঢাকা',
-      metaTitle: 'ঢাকায় ডিজিটাল মার্কেটিং ও ফেসবুক অ্যাড এজেন্সি | MOAS BD',
-      metaDesc: 'ঢাকার ব্যবসার জন্য ফেসবুক অ্যাড, ব্র্যান্ডিং, কনটেন্ট ও ওয়েবসাইট সার্ভিস — ঢাকার এজেন্সির চেয়ে সাশ্রয়ী খরচে, একই মানের কাজ। পুরোটাই অনলাইনে।',
-      h1: 'ঢাকার ব্যবসার জন্য ডিজিটাল মার্কেটিং — MOAS BD',
-      intro: [
-        'ঢাকার উত্তরা, মিরপুর, ধানমন্ডি, বনানী, গুলশান, বসুন্ধরা থেকে শুরু করে পুরান ঢাকার বহু ব্যবসা MOAS BD-র সাথে অনলাইনে কাজ করছে। WhatsApp, Google Meet আর নিয়মিত রিপোর্টের মাধ্যমে পুরো কাজ অনলাইনেই হয়।',
-        'ঢাকার বড় এজেন্সির মতো মানের কাজ, কিন্তু সাশ্রয়ী খরচে — কারণ আমাদের টিম ও প্রোডাকশন ময়মনসিংহে। ঢাকার কাস্টমার আর প্রতিযোগিতা মাথায় রেখে অ্যাড ও কনটেন্ট প্ল্যান করি।',
-      ],
-      areas: ['উত্তরা', 'মিরপুর', 'ধানমন্ডি', 'মোহাম্মদপুর', 'গুলশান', 'বনানী', 'বসুন্ধরা', 'বাড্ডা', 'পুরান ঢাকা', 'সাভার', 'গাজীপুর', 'নারায়ণগঞ্জ'],
-      faqs: [
-        { q: 'ঢাকার ক্লায়েন্টদের সাথে কিভাবে কাজ করেন?', a: 'WhatsApp ও ভিডিও কলে মিটিং, শেয়ার করা ড্রাইভে কনটেন্ট, আর নিয়মিত রিপোর্ট। প্রয়োজনে আমাদের টিম ঢাকায় গিয়েও দেখা করে।' },
-        { q: 'ঢাকার এজেন্সির চেয়ে খরচ কম কেন?', a: 'আমাদের অফিস ও টিম ময়মনসিংহে, তাই অপারেশন খরচ কম। সেই সুবিধা আমরা ক্লায়েন্টকে দিই, কাজের মান না কমিয়ে।' },
-      ],
-    },
-    en: {
-      name: 'Dhaka',
-      metaTitle: 'Digital Marketing & Facebook Ads Agency for Dhaka Businesses | MOAS BD',
-      metaDesc: 'Facebook ads, branding, content and websites for businesses in Dhaka — agency-quality work at a better cost, delivered fully online.',
-      h1: 'Digital Marketing for Dhaka Businesses — MOAS BD',
-      intro: [
-        'Businesses from Uttara, Mirpur, Dhanmondi, Gulshan, Banani and Bashundhara work with MOAS BD fully online via WhatsApp, video calls and regular reports.',
-        'Big-agency quality at a better price, because our team and studio are based in Mymensingh.',
-      ],
-      areas: ['Uttara', 'Mirpur', 'Dhanmondi', 'Mohammadpur', 'Gulshan', 'Banani', 'Bashundhara', 'Badda', 'Old Dhaka', 'Savar', 'Gazipur', 'Narayanganj'],
-      faqs: [{ q: 'How do you work with Dhaka clients?', a: 'WhatsApp and video meetings, shared drives and regular reports; we visit when needed.' }],
-    },
-  },
-  {
-    slug: 'bangladesh',
-    bn: {
-      name: 'বাংলাদেশ',
-      metaTitle: 'বাংলাদেশের ডিজিটাল মার্কেটিং এজেন্সি | ফেসবুক মার্কেটিং এক্সপার্ট — MOAS BD',
-      metaDesc: 'সারা বাংলাদেশে অনলাইনে ডিজিটাল মার্কেটিং সার্ভিস: ফেসবুক অ্যাড, পেজ মেকওভার, ব্র্যান্ডিং, ওয়েবসাইট ও SEO। ৬৪ জেলার ক্লায়েন্টের সাথে কাজের অভিজ্ঞতা।',
-      h1: 'বাংলাদেশের বিশ্বস্ত ডিজিটাল মার্কেটিং এজেন্সি',
-      intro: [
-        'চট্টগ্রাম, সিলেট, রাজশাহী, খুলনা, বরিশাল, রংপুর — দেশের যেকোনো জায়গা থেকে আপনি MOAS BD-র সার্ভিস নিতে পারেন। ৩৫০০+ ক্লায়েন্টের বেশিরভাগই আমাদের সাথে পুরোপুরি অনলাইনে কাজ করেছেন।',
-        'এফ-কমার্স সেলার, লোকাল ব্র্যান্ড, শিক্ষা প্রতিষ্ঠান, স্বাস্থ্যসেবা, রিয়েল এস্টেট — বিভিন্ন ইন্ডাস্ট্রির অভিজ্ঞতা থেকে আমরা জানি বাংলাদেশি কাস্টমার কোন কনটেন্ট আর অফারে সাড়া দেয়।',
-      ],
-      areas: ['ঢাকা', 'চট্টগ্রাম', 'সিলেট', 'রাজশাহী', 'খুলনা', 'বরিশাল', 'রংপুর', 'ময়মনসিংহ', 'কুমিল্লা', 'গাজীপুর', 'বগুড়া', 'নারায়ণগঞ্জ'],
-      faqs: [
-        { q: 'ঢাকা বা ময়মনসিংহের বাইরে থেকে কি সার্ভিস নেওয়া যায়?', a: 'অবশ্যই। কথা, পেমেন্ট, রিপোর্ট — সবকিছু অনলাইনে হয়।' },
-        { q: 'পেমেন্ট কিভাবে করবো?', a: 'বিকাশ, নগদ, ব্যাংক ট্রান্সফার — সুবিধামতো যেকোনো মাধ্যমে। কাজ শুরু হয় অগ্রিম পেমেন্টের পর।' },
-      ],
-    },
-    en: {
-      name: 'Bangladesh',
-      metaTitle: 'Digital Marketing Agency in Bangladesh | Facebook Marketing Experts — MOAS BD',
-      metaDesc: 'Online digital marketing services across Bangladesh: Facebook ads, page makeover, branding, websites and SEO. 3500+ clients served.',
-      h1: 'A trusted digital marketing agency in Bangladesh',
-      intro: [
-        'From Chattogram to Sylhet, Rajshahi to Khulna — work with MOAS BD from anywhere. Most of our 3500+ clients have worked with us fully online.',
-        'F-commerce sellers, local brands, education, healthcare, real estate — we know what Bangladeshi customers respond to.',
-      ],
-      areas: ['Dhaka', 'Chattogram', 'Sylhet', 'Rajshahi', 'Khulna', 'Barishal', 'Rangpur', 'Mymensingh', 'Cumilla', 'Gazipur', 'Bogura', 'Narayanganj'],
-      faqs: [{ q: 'Do you work with international clients?', a: 'Yes — we manage Meta ads, websites and branding for clients abroad in English.' }],
-    },
-  },
 ];
 
 export const getLocation = (slug) => locations.find((l) => l.slug === slug);
@@ -115,14 +115,22 @@ export const testimonials = [
   { name: 'Lilied Kindergarten', role: { bn: 'শিক্ষা প্রতিষ্ঠান', en: 'School' }, text: 'আমাদের স্কুলের কাজ করলাম মোয়াস বিডির মাধ্যমে — কাজের ধরন খুব ভাল লেগেছে।' },
 ];
 
-// ---------- Leadership ----------
+// ---------- Leadership (shown as big cards; the middle one is highlighted) ----------
 export const team = [
   { name: 'Utsho De', img: '/team/utsho-de.webp', role: { bn: 'সিইও ও ফাউন্ডার', en: 'CEO & Founder' }, tags: { bn: ['স্ট্র্যাটেজি', 'বিজনেস কনসালটেন্সি', 'ব্র্যান্ড ক্রিয়েশন'], en: ['Strategy', 'Business consultancy', 'Brand creation'] }, quote: 'Growth isn’t just about scaling numbers — it’s about scaling mindsets.' },
-  { name: 'Sadikur Rashid Saad', img: '/team/sadikur-rashid-saad.webp', role: { bn: 'সিওও', en: 'COO' }, tags: { bn: ['অপারেশনস', 'স্ট্র্যাটেজি', 'প্রজেক্ট'], en: ['Operations', 'Strategy', 'Projects'] }, quote: 'Growth isn’t accidental; it’s built on precision, planning, and execution.' },
-  { name: 'Mainul Ahsan Mugdha', img: '/team/mainul-ahsan-mugdha.webp', role: { bn: 'সিনিয়র ডিজিটাল মার্কেটার', en: 'Sr. Digital Marketer' }, tags: { bn: ['মার্কেটিং স্ট্র্যাটেজি', 'সোশ্যাল মিডিয়া', 'অ্যানালিটিক্স'], en: ['Marketing strategy', 'Social media', 'Analytics'] }, quote: 'Great campaigns don’t just sell — they connect, inspire, and convert.' },
+  { name: 'Mainul Ahsan Mugdha', img: '/team/mainul-ahsan-mugdha.webp', role: { bn: 'ম্যানেজার', en: 'Manager' }, tags: { bn: ['মার্কেটিং স্ট্র্যাটেজি', 'অপারেশনস', 'অ্যানালিটিক্স'], en: ['Marketing strategy', 'Operations', 'Analytics'] }, quote: 'Great campaigns don’t just sell — they connect, inspire, and convert.' },
+  { name: 'Sadikur Rashid Saad', img: '/team/sadikur-rashid-saad.webp', role: { bn: 'টিম লিডার', en: 'Team Leader' }, tags: { bn: ['টিম ম্যানেজমেন্ট', 'ক্যাম্পেইন', 'প্রজেক্ট'], en: ['Team management', 'Campaigns', 'Projects'] }, quote: 'Growth isn’t accidental; it’s built on precision, planning, and execution.' },
+];
+
+// ---------- Rest of the team (scrollable strip under the leaders) ----------
+// Add a member: copy one line, set name + role, and put a square photo (≈400×400) in /public/team/.
+// Without a photo ("img: null") the card shows the first letter of the name.
+export const members = [
+  // { name: 'Riju', img: '/team/riju.webp', role: { bn: 'গ্রাফিক ডিজাইনার', en: 'Graphic Designer' } },
 ];
 
 // ---------- Client work (Facebook pages we managed) ----------
+// Optional logo: put a square/transparent logo in /public/clients/ and add  logo: '/clients/hodo.webp'
 export const work = [
   { name: 'Hodo', slug: 'hodo', cat: { bn: 'ফ্যাশন', en: 'Fashion' } },
   { name: 'Ra-vein', slug: 'ra-vein', cat: { bn: 'ফ্যাশন', en: 'Fashion' } },
@@ -139,15 +147,18 @@ export const work = [
 ];
 
 // ---------- Real campaign results (from our Meta Ads Manager, Nov–Dec 2026) ----------
+// Each card opens its Ads Manager screenshot ("proof") when clicked. Screenshots live in /public/proof.
 // ⚠️ Confirm each client is happy to be named; otherwise replace "client" with the industry only.
 export const results = [
-  { client: 'KING Store BD', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '৪,৮১২', en: '4,812' }, cost: { bn: 'প্রতি মেসেজ $০.০৫', en: '$0.05 per message' }, extra: { bn: '১,৮০,৬৯৫ জনের কাছে রিচ', en: '180,695 people reached' } },
-  { client: 'KING Store BD', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '৪,২৫৬', en: '4,256' }, cost: { bn: 'প্রতি মেসেজ $০.০৪', en: '$0.04 per message' }, extra: { bn: 'খরচ মাত্র $১৬২.৮০', en: 'Only $162.80 spent' } },
-  { client: 'নান্দনিক Home & Kitchen', ind: { bn: 'হোম ও কিচেন', en: 'Home & kitchen' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '২,৫৯৮', en: '2,598' }, cost: { bn: 'প্রতি মেসেজ $০.০৩', en: '$0.03 per message' }, extra: { bn: 'খরচ $৭৫.১৪', en: '$75.14 spent' } },
-  { client: 'ARU', ind: { bn: 'ফ্যাশন', en: 'Fashion' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '২,৩৬৯', en: '2,369' }, cost: { bn: 'প্রতি মেসেজ $০.০৩', en: '$0.03 per message' }, extra: { bn: 'খরচ $৭৫.৭৯', en: '$75.79 spent' } },
-  { client: 'Uunick', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'ওয়েবসাইট পারচেজ', en: 'Website purchases' }, value: { bn: '১২৬', en: '126' }, cost: { bn: 'প্রতি পারচেজ $১.০৭', en: '$1.07 per purchase' }, extra: { bn: 'খরচ $১৩৪.৫০', en: '$134.50 spent' } },
-  { client: 'অগ্রিম ছাড়া অর্ডার ক্যাম্পেইন', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'ওয়েবসাইট পারচেজ', en: 'Website purchases' }, value: { bn: '২৯৬', en: '296' }, cost: { bn: 'প্রতি পারচেজ $২.১৬', en: '$2.16 per purchase' }, extra: { bn: '২,৮৫,৯৬৩ জনের কাছে রিচ', en: '285,963 people reached' } },
+  { client: 'KING Store BD', proof: '/proof/king-store-225-287.webp', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '৪,৮১২', en: '4,812' }, cost: { bn: 'প্রতি মেসেজ $০.০৫', en: '$0.05 per message' }, extra: { bn: '১,৮০,৬৯৫ জনের কাছে রিচ', en: '180,695 people reached' } },
+  { client: 'KING Store BD', proof: '/proof/king-store-225-287.webp', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '৪,২৫৬', en: '4,256' }, cost: { bn: 'প্রতি মেসেজ $০.০৪', en: '$0.04 per message' }, extra: { bn: 'খরচ মাত্র $১৬২.৮০', en: 'Only $162.80 spent' } },
+  { client: 'KING Store BD', proof: '/proof/king-store-150.webp', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '৩,৬১২', en: '3,612' }, cost: { bn: 'প্রতি মেসেজ $০.০৩', en: '$0.03 per message' }, extra: { bn: '২,০৬,২১০ জনের কাছে রিচ', en: '206,210 people reached' } },
+  { client: 'নান্দনিক Home & Kitchen', proof: '/proof/nandonik.webp', ind: { bn: 'হোম ও কিচেন', en: 'Home & kitchen' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '২,৫৯৮', en: '2,598' }, cost: { bn: 'প্রতি মেসেজ $০.০৩', en: '$0.03 per message' }, extra: { bn: 'খরচ $৭৫.১৪', en: '$75.14 spent' } },
+  { client: 'ARU', proof: '/proof/aru.webp', ind: { bn: 'ফ্যাশন', en: 'Fashion' }, metric: { bn: 'মেসেজিং কনভারসেশন', en: 'Messaging conversations' }, value: { bn: '২,৩৬৯', en: '2,369' }, cost: { bn: 'প্রতি মেসেজ $০.০৩', en: '$0.03 per message' }, extra: { bn: 'খরচ $৭৫.৭৯', en: '$75.79 spent' } },
+  { client: 'Uunick', proof: '/proof/uunick.webp', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'ওয়েবসাইট পারচেজ', en: 'Website purchases' }, value: { bn: '১২৬', en: '126' }, cost: { bn: 'প্রতি পারচেজ $১.০৭', en: '$1.07 per purchase' }, extra: { bn: 'খরচ $১৩৪.৫০', en: '$134.50 spent' } },
+  { client: { bn: 'অগ্রিম ছাড়া অর্ডার ক্যাম্পেইন', en: 'No-advance order campaign' }, proof: '/proof/purchase-campaign.webp', ind: { bn: 'ই-কমার্স', en: 'E-commerce' }, metric: { bn: 'ওয়েবসাইট পারচেজ', en: 'Website purchases' }, value: { bn: '২৯৬', en: '296' }, cost: { bn: 'প্রতি পারচেজ $২.১৬', en: '$2.16 per purchase' }, extra: { bn: '২,৮৫,৯৬৩ জনের কাছে রিচ', en: '285,963 people reached' } },
 ];
+export const clientName = (r, lang) => (typeof r.client === 'string' ? r.client : r.client[lang]);
 
 // ---------- Packages (detailed prices live on pricing.moasbd.site) ----------
 export const packages = [
@@ -163,32 +174,37 @@ export const packages = [
 // ---------- How we work ----------
 export const process = {
   bn: [
-    { t: 'WhatsApp-এ কথা', d: 'আপনার ব্যবসা, লক্ষ্য আর বাজেট নিয়ে ফ্রি আলোচনা।' },
-    { t: 'অডিট ও প্ল্যান', d: 'পেজ, প্রোডাক্ট আর প্রতিযোগী দেখে পরিষ্কার প্ল্যান ও কোটেশন।' },
-    { t: 'কাজ শুরু', d: 'অগ্রিম পেমেন্টের পর সেটআপ, কনটেন্ট আর ক্যাম্পেইন লঞ্চ।' },
-    { t: 'অপটিমাইজ ও রিপোর্ট', d: 'প্রতিদিন মনিটরিং, যা কাজ করছে তাতে স্কেল, নিয়মিত রিপোর্ট।' },
+    { t: 'ফ্রি আলোচনা', d: 'WhatsApp-এ বা অফিসে বসে আপনার ব্যবসা, লক্ষ্য আর বাজেট নিয়ে কথা।' },
+    { t: 'অডিট ও প্ল্যান', d: 'পেজ, প্রোডাক্ট আর প্রতিযোগী দেখে লিখিত প্ল্যান আর পরিষ্কার কোটেশন।' },
+    { t: 'লঞ্চ', d: 'অগ্রিম কনফার্মের ২৪ ঘণ্টার মধ্যে সেটআপ, কনটেন্ট আর ক্যাম্পেইন চালু।' },
+    { t: 'অপটিমাইজ ও রিপোর্ট', d: 'প্রতিদিন মনিটরিং, যা কাজ করছে তাতে বাজেট বাড়ানো, স্ক্রিনশটসহ রিপোর্ট।' },
   ],
   en: [
-    { t: 'Talk on WhatsApp', d: 'A free chat about your business, goals and budget.' },
+    { t: 'Free consultation', d: 'On WhatsApp or at our office — your business, goals and budget.' },
     { t: 'Audit & plan', d: 'We review your page, product and competitors and send a clear plan.' },
-    { t: 'Launch', d: 'After advance payment we set up, create and launch.' },
-    { t: 'Optimise & report', d: 'Daily monitoring, scaling winners and regular reports.' },
+    { t: 'Launch', d: 'Within 24 hours of confirmation we set up, create and go live.' },
+    { t: 'Optimise & report', d: 'Daily monitoring, budget moved to what works, reports with screenshots.' },
   ],
 };
 
 // ---------- Home page FAQ (also emitted as FAQPage schema) ----------
 export const homeFaqs = {
   bn: [
-    { q: 'ডিজিটাল মার্কেটিং এজেন্সি কী কাজ করে?', a: 'একটি ডিজিটাল মার্কেটিং এজেন্সি অনলাইনে আপনার ব্যবসার প্রচার ও বিক্রি বাড়ানোর কাজ করে: ফেসবুক ও ইনস্টাগ্রাম অ্যাড, কনটেন্ট, ব্র্যান্ডিং, ওয়েবসাইট আর গুগলে র‍্যাংক করানো (SEO)। MOAS BD এই সব সার্ভিস এক ছাদের নিচে দেয়।' },
-    { q: 'MOAS BD কোথায় অবস্থিত?', a: 'আমাদের অফিস ৩৮/এ আর.কে মিশন রোড, ময়মনসিংহ। তবে আমরা ঢাকা সহ সারা বাংলাদেশ ও দেশের বাইরের ক্লায়েন্টদের সাথে অনলাইনে কাজ করি।' },
-    { q: 'ছোট ব্যবসা বা নতুন পেজের জন্য কোন প্যাকেজ ভালো?', a: 'নতুন বা ছোট ব্যবসার জন্য আমাদের উদ্যোক্তা প্যাকেজ সবচেয়ে উপযোগী — এতে পেজ গ্যাপ ফিক্স, প্রোডাক্ট কনটেন্ট আর এক মাসের প্ল্যান করা ক্যাম্পেইন থাকে।' },
-    { q: 'কিভাবে কাজ শুরু করবো?', a: 'WhatsApp-এ (01792-226558) মেসেজ দিন। আপনার ব্যবসা সম্পর্কে জেনে আমরা সঠিক সার্ভিস ও খরচ জানাবো। অগ্রিম পেমেন্টের পর কাজ শুরু হয়।' },
-    { q: 'ফেসবুক অ্যাডে ডলার রেট কত?', a: 'বর্তমানে $১ = ৳১৬০ (ভ্যাট, ট্যাক্স ও অপারেশন খরচসহ)।' },
+    { q: 'ডিজিটাল মার্কেটিং এজেন্সি কী কাজ করে?', a: 'ডিজিটাল মার্কেটিং এজেন্সি অনলাইনে আপনার ব্যবসার প্রচার আর বিক্রি বাড়ানোর কাজ করে — ফেসবুক ও ইনস্টাগ্রাম অ্যাড, কনটেন্ট, ব্র্যান্ডিং, ওয়েবসাইট আর গুগলে র‍্যাংক করানো (SEO)। MOAS BD এই সব কাজ একই টিম দিয়ে করে।' },
+    { q: 'ফেসবুক বুস্ট বা অ্যাড চালাতে কত টাকা লাগে?', a: 'আমাদের মেসেজ ক্যাম্পেইন শুরু ৳৩,২০০ থেকে ($২০ অ্যাড বাজেট, ৫ দিন)। ৳৪,৮০০ ($৩০, ৭ দিন), ৳৮,০০০ ($৫০, ১৫ দিন) থেকে শুরু করে ১ মাসের বড় প্যাকেজও আছে। সব দামে অ্যাড বাজেট ধরা আছে।' },
+    { q: 'ঢাকার বাইরে থেকে কি সার্ভিস নেওয়া যায়?', a: 'হ্যাঁ। ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী — দেশের যেকোনো জায়গা থেকে WhatsApp আর ভিডিও কলে পুরো কাজ হয়। দেশের বাইরের ক্লায়েন্টদের সাথেও কাজ করি।' },
+    { q: 'রেজাল্ট কবে থেকে দেখা যায়?', a: 'ক্যাম্পেইন চালুর ২–৩ দিনের মধ্যে মেসেজ বা অর্ডার আসা শুরু হয়। ৭–১৪ দিন অপটিমাইজ করার পর রেজাল্ট স্থির হয়। প্রতিটা সংখ্যা আমরা Ads Manager-এর স্ক্রিনশটসহ দেখাই।' },
+    { q: 'আমার পেজ বা অ্যাড অ্যাকাউন্টের মালিকানা কার থাকবে?', a: 'সবসময় আপনার। আমরা শুধু পার্টনার বা সীমিত অ্যাক্সেস নিয়ে কাজ করি, কাজ শেষে আপনি যেকোনো সময় সরিয়ে নিতে পারেন।' },
+    { q: 'নতুন পেজ বা ছোট ব্যবসার জন্য কোন প্যাকেজ ভালো?', a: 'একদম নতুন হলে উদ্যোক্তা প্যাকেজ — এতে পেজ ঠিক করা, প্রোডাক্ট কনটেন্ট আর এক মাসের ক্যাম্পেইন একসাথে থাকে। পেজ রেডি থাকলে ৳৩,২০০-এর মেসেজ ক্যাম্পেইন দিয়ে টেস্ট শুরু করতে পারেন।' },
+    { q: 'ফেসবুক অ্যাডে ডলার রেট কত?', a: 'বর্তমানে $১ = ৳১৬০, এতে ভ্যাট, ট্যাক্স আর ব্যাংক খরচ ধরা। ডলারের দাম কমলে আমরাও রেট কমাই।' },
+    { q: 'কিভাবে কাজ শুরু করবো?', a: 'WhatsApp-এ (01792-226558) মেসেজ দিন। আপনার পেজ আর লক্ষ্য শুনে আমরা সঠিক প্যাকেজ বলবো। অগ্রিম পেমেন্টের পর ২৪ ঘণ্টার মধ্যে কাজ শুরু হয়।' },
   ],
   en: [
-    { q: 'What does a digital marketing agency do?', a: 'It grows your business online through Facebook and Instagram ads, content, branding, websites and SEO. MOAS BD offers all of these under one roof.' },
-    { q: 'Where is MOAS BD located?', a: '38/A R.K Mission Road, Mymensingh, Bangladesh — and we work online with clients across Bangladesh and abroad.' },
-    { q: 'Do you work with international clients?', a: 'Yes. We manage Meta ads, build websites and create brands for clients outside Bangladesh.' },
-    { q: 'How do I get started?', a: 'Message us on WhatsApp (+880 1792-226558). We’ll recommend the right service and quote; work starts after advance payment.' },
+    { q: 'What does a digital marketing agency do?', a: 'It grows your business online through Facebook and Instagram ads, content, branding, websites and SEO. MOAS BD does all of it with one team.' },
+    { q: 'How much do Facebook ads cost with MOAS BD?', a: 'Message campaigns start at ৳3,200 ($20 ad budget, 5 days), with larger packages up to one-month campaigns. The ad budget is included in every price.' },
+    { q: 'Do you work with clients outside Dhaka or abroad?', a: 'Yes. Clients across Bangladesh and abroad work with us fully online over WhatsApp and video calls.' },
+    { q: 'How soon will I see results?', a: 'Messages or orders usually start within 2–3 days; results stabilise after 7–14 days of optimisation. We share every number with Ads Manager screenshots.' },
+    { q: 'Who owns my page and ad account?', a: 'You always do. We work with partner or limited access that you can remove at any time.' },
+    { q: 'How do I get started?', a: 'Message us on WhatsApp (+880 1792-226558). We will suggest the right package; work starts within 24 hours of advance payment.' },
   ],
 };
