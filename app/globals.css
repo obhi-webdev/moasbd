@@ -34,7 +34,7 @@
   --shadow-lg: 0 24px 60px rgba(23, 18, 14, 0.12);
 
   --container: 1200px;
-  --font: var(--font-en, 'Inter'), var(--font-bn, 'Noto Sans Bengali'), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: var(--font-en, 'Inter'), var(--font-bn, 'Hind Siliguri'), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -586,21 +586,8 @@ body { background: #f4f3f1; }
 .js:not(.motion-ready) .reveal { animation: showAnyway 0.01s 2.5s forwards; }
 @keyframes showAnyway { to { opacity: 1; transform: none; } }
 
-/* ---- hero entrance ---- */
-.hero-title .row { animation: riseIn 0.9s var(--ease) both; }
-.hero-title .w2 { animation-delay: 0.08s; }
-.hero-title .w3 { animation-delay: 0.16s; }
-.hero-lead { animation: riseIn 0.9s var(--ease) 0.28s both; }
-.pill-word { animation: pillPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both; }
-.hero2 .tagchip { animation: pillPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both, floaty 5s ease-in-out 1.4s infinite; }
-@keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-@keyframes pillPop { from { opacity: 0; transform: rotate(-8deg) scale(0.6); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
-.hero2 .since { font-size: 15px; line-height: 1.4; color: var(--ink); font-weight: 500; }
-.hero2 .since b { font-size: 17px; font-weight: 700; color: var(--brand-600); }
-.hero2 .shapes i { animation: drift 9s ease-in-out infinite alternate; }
-.hero2 .shapes i:nth-child(2n) { animation-duration: 12s; animation-delay: -3s; }
-@keyframes drift { to { transform: translate(14px, -18px); } }
-
+/* ---- hero: gentle fade only ---- */
+@keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 /* ---- portrait: office photo, rotating ring, orbiting icons ---- */
 .portrait { background: none; padding: 10px; }
 .portrait .ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--brand) 0 30%, #ffb27f 30% 55%, #f0e7df 55% 100%); animation: spin 8s linear infinite; }
@@ -621,15 +608,12 @@ body { background: #f4f3f1; }
 .mini-more .plus { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; }
 .mini-more .go { background: #fff; color: var(--brand); }
 
-/* ---- floating client cards: pop in + parallax ---- */
-.fcard { transform: translateY(var(--py, 0px)) rotate(var(--r, 0deg)); transition: transform 0.6s var(--ease), opacity 0.7s var(--ease); }
-.js .float-panel:not(.in) .fcard { opacity: 0; transform: translateY(40px) scale(0.7) rotate(0deg); }
-.float-panel .fcard { transition-delay: calc(var(--i, 0) * 90ms); }
-.float-panel.in .fcard { transition-delay: 0ms; }
-.fcard:hover { transform: translateY(calc(var(--py, 0px) - 6px)) rotate(0) scale(1.05); }
+/* ---- floating client cards: parallax on desktop only ---- */
+@media (min-width: 900px) {
+  .fcard { transform: translateY(var(--py, 0px)) rotate(var(--r, 0deg)); transition: transform 0.6s var(--ease); }
+  .fcard:hover { transform: translateY(calc(var(--py, 0px) - 6px)) rotate(0) scale(1.05); }
+}
 .fp-copy { position: relative; z-index: 2; }
-@media (max-width: 899px) { .fcard { transform: none; } .js .float-panel:not(.in) .fcard { transform: translateY(20px); } }
-
 /* ---- client logo marquee ---- */
 .marquee-track { gap: 14px; animation-duration: 55s; }
 .cchip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border: 1px solid var(--line); border-radius: var(--r-pill); background: #fff; white-space: nowrap; }

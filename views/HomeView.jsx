@@ -15,9 +15,9 @@ const copy = {
     h1a: 'ব্যবসা বাড়ানোর',
     h1b: 'ডিজিটাল মার্কেটিং',
     h1c: 'এজেন্সি',
-    since: <><b>২০১৭ থেকে</b><br />ঢাকা ও সারা বাংলাদেশে</>,
+    since: <>২০১৭ থেকে<br /><b>ময়মনসিংহ, বাংলাদেশ</b></>,
     chip: '৩৫০০+ ক্লায়েন্টের আস্থা',
-    lead: 'ফেসবুক অ্যাড, ব্র্যান্ডিং, ওয়েবসাইট আর SEO — একই টিম, এক জায়গায়। কাজের প্রতিটা ফলাফল আমরা স্ক্রিনশটসহ দেখাই।',
+    lead: 'ফেসবুক অ্যাড, ব্র্যান্ডিং, ওয়েবসাইট, SEO আর কনটেন্ট — এক টিমে, এক জায়গায়। MOAS BD আপনার ব্যবসাকে অনলাইনে বড় করে, প্রমাণসহ।',
     panelBig: '৩৫০০+',
     panelBigTxt: 'ব্যবসা আমাদের সাথে অনলাইনে বড় হয়েছে',
     panelPill: 'রেজাল্ট-ড্রিভেন',
@@ -70,9 +70,9 @@ const copy = {
     h1a: 'Growth-focused',
     h1b: 'Digital Marketing',
     h1c: 'Agency',
-    since: <><b>Since 2017</b><br />Dhaka & all of Bangladesh</>,
+    since: <>Since 2017<br /><b>Mymensingh, Bangladesh</b></>,
     chip: 'Trusted by 3500+ clients',
-    lead: 'Facebook ads, branding, websites and SEO — one team, one place. Every result we claim comes with a screenshot.',
+    lead: 'Facebook ads, branding, websites, SEO and content — one team, one place. MOAS BD grows your business online, with proof.',
     panelBig: '3500+',
     panelBigTxt: 'businesses have grown online with us',
     panelPill: 'Results driven',
@@ -211,7 +211,7 @@ export default function HomeView({ lang }) {
             </div>
 
             {/* floating client work */}
-            <div className="float-panel reveal">
+            <div className="float-panel">
               <i className="ghost" style={{ width: 120, height: 120, left: '38%', top: 30 }} aria-hidden="true" />
               <i className="ghost" style={{ width: 180, height: 90, right: '30%', bottom: 40 }} aria-hidden="true" />
               <i className="ghost" style={{ width: 90, height: 90, left: '30%', bottom: 90 }} aria-hidden="true" />

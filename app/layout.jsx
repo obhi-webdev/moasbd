@@ -1,5 +1,5 @@
 import './globals.css';
-import { inter, bangla } from '../lib/fonts';
+import { inter, hind } from '../lib/fonts';
 import { SITE_URL } from '../data/site';
 
 export const metadata = {
@@ -21,7 +21,7 @@ export const viewport = { themeColor: '#ff5c00', width: 'device-width', initialS
 // and declare it through hreflang, which is what Google uses.
 export default function RootLayout({ children }) {
   return (
-    <html lang="bn" className={`${inter.variable} ${bangla.variable}`} suppressHydrationWarning>
+    <html lang="bn" className={`${inter.variable} ${hind.variable}`} suppressHydrationWarning>
       <head>
         {/* lets the CSS hide scroll-reveal elements before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('moasIntro'))d.classList.add('seen');sessionStorage.setItem('moasIntro','1')}catch(e){}" }} />
