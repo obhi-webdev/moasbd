@@ -159,6 +159,69 @@ export function Stats({ items, lang }) {
   );
 }
 
+// ---------- Home numbers: two arcs with floating client/achievement chips ----------
+const OW = 1200, OH = 560, OCX = 600, OCY = 560, OR1 = 470, OR2 = 370;
+const opos = (r, deg) => {
+  const a = (deg * Math.PI) / 180;
+  return { left: `${(((OCX + r * Math.cos(a)) / OW) * 100).toFixed(2)}%`, top: `${(((OCY - r * Math.sin(a)) / OH) * 100).toFixed(2)}%` };
+};
+const OIcon = {
+  fb: <svg viewBox="0 0 24 24" width="17" height="17" fill="#1877f2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z" /></svg>,
+  ig: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#e1306c" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#e1306c" /></svg>,
+  gg: <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285f4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z" /><path fill="#34a853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z" /><path fill="#fbbc05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9.2z" /><path fill="#ea4335" d="M12 5.9c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z" /></svg>,
+  ck: <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>,
+  msg: <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>,
+};
+const Mono = ({ ch, h, big }) => <span className={`ob-mono${big ? ' big' : ''}`} style={{ background: `hsl(${h} 85% 93%)`, color: `hsl(${h} 70% 36%)` }}>{ch}</span>;
+
+export function OrbitStats({ items, lang }) {
+  const en = lang === 'en';
+  const L = (bn, e) => (en ? e : bn);
+  // [radius, angle, content, hideOnMobile]
+  const chips = [
+    [OR1, 144, <span className="ob-chip ok"><i className="ob-ck">{OIcon.ck}</i>{L('ক্যাম্পেইন লাইভ', 'Campaigns live')}</span>, true],
+    [OR1, 125, <span className="ob-tile">{OIcon.fb}<em>↑ {L('৪.৮K', '4.8K')}</em></span>, false],
+    [OR1, 108, <span className="ob-tile sm">{OIcon.gg}</span>, true],
+    [OR1, 90, <span className="ob-chip"><img src="/office/signboard.webp" alt="" width="26" height="26" />MOAS BD {L('অফিস', 'office')}</span>, false],
+    [OR1, 70, <span className="ob-chip">🏆 {L('২০০+ ব্র্যান্ড তৈরি', '200+ brands built')}</span>, true],
+    [OR1, 52, <span className="ob-chip"><Mono ch="U" h={145} />Uunick</span>, false],
+    [OR1, 35, <span className="ob-chip">{OIcon.msg}{L('৪,৮১২ মেসেজ', '4,812 messages')}</span>, true],
+    [OR2, 126, <Mono ch="K" h={18} big />, false],
+    [OR2, 107, <span className="ob-chip">💰 {L('$০.০৩ / মেসেজ', '$0.03 / message')}</span>, true],
+    [OR2, 88, <span className="ob-chip"><Mono ch="A" h={280} />ARU</span>, true],
+    [OR2, 70, <span className="ob-tile">{OIcon.ig}</span>, false],
+    [OR2, 53, <span className="ob-dot">{OIcon.ck}</span>, false],
+  ];
+  return (
+    <div className="orbit-wrap reveal">
+      <div className="orbit">
+        <svg className="ob-arcs" viewBox={`0 0 ${OW} ${OH}`} preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="obg" x1="0" x2="1"><stop offset="0" stopColor="#ff5c00" stopOpacity="0" /><stop offset="1" stopColor="#ff5c00" /></linearGradient></defs>
+          <path className="ob-arc" d={`M ${OCX - OR1} ${OCY} A ${OR1} ${OR1} 0 0 1 ${OCX + OR1} ${OCY}`} />
+          <path className="ob-arc a2" d={`M ${OCX - OR2} ${OCY} A ${OR2} ${OR2} 0 0 1 ${OCX + OR2} ${OCY}`} />
+          <path className="ob-run" d={`M ${OCX - OR1} ${OCY} A ${OR1} ${OR1} 0 0 1 ${OCX + OR1} ${OCY}`} />
+        </svg>
+        {chips.map(([r, d, el, hide], i) => (
+          <div key={i} className={`ob-o${hide ? ' m-hide' : ''}`} style={{ ...opos(r, d), '--od': `${(i * 0.09).toFixed(2)}s`, '--of': `${4 + (i % 4)}s` }} aria-hidden="true">{el}</div>
+        ))}
+      </div>
+      <div className="ob-nums">
+        {items.map((s, i) => {
+          const Tag = s.proof ? 'a' : 'div';
+          const props = s.proof ? { href: s.proof, target: '_blank', rel: 'noopener' } : {};
+          const shown = s.value[lang].replace(/[+K]$/, '');
+          return (
+            <Tag key={i} className="ob-num" {...props}>
+              <b><span data-count={s.count} data-bn={en ? '0' : '1'}>{shown}</span><i>{s.suffix}</i></b>
+              <small>{s.label[lang]}</small>
+            </Tag>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 // ---------- FAQ on one side, "next step" call-to-action card on the other ----------
 export function FaqCta({ lang, items, title, eyebrow = 'FAQ' }) {
   const t = ui[lang].ctaBand;
@@ -186,18 +249,27 @@ export function FaqCta({ lang, items, title, eyebrow = 'FAQ' }) {
   );
 }
 
-// ---------- Result card (click = Ads Manager screenshot) ----------
+// ---------- Result card: client, big number, two figures and the real Ads Manager row (click = full screenshot) ----------
+const resHue = (name) => [18, 200, 145, 280, 340, 45, 230, 170][[...name].reduce((x, c) => x + c.charCodeAt(0), 0) % 8];
 export function ResultCard({ r, lang, name }) {
+  const en = lang === 'en';
   const title = `${name} — ${r.value[lang]} ${r.metric[lang]} (${r.cost[lang]})`;
+  const h = resHue(name);
   return (
-    <button type="button" className="res reveal" data-proof={r.proof} data-proof-title={title}>
-      <div className="res-top">
-        <div><div className="res-client">{name}</div><div className="res-ind">{r.ind[lang]}</div></div>
-        <span className="chip chip-hp">High performing</span>
-      </div>
-      <div><div className="res-val">{r.value[lang]}</div><div className="res-metric">{r.metric[lang]}</div></div>
-      <div className="res-foot"><span className="chip chip-green">{r.cost[lang]}</span><span className="chip chip-soft">{r.extra[lang]}</span></div>
-      <span className="res-proof"><Icon name="camera" size={15} />{lang === 'en' ? 'View Ads Manager proof' : 'Ads Manager-এর প্রমাণ দেখুন'}</span>
+    <button type="button" className="res2 reveal" data-proof={r.proof} data-proof-title={title}>
+      <span className="r2-top">
+        <span className="r2-mono" style={{ background: `hsl(${h} 85% 93%)`, color: `hsl(${h} 70% 36%)` }}>{[...name][0]}</span>
+        <span className="r2-who"><b>{name}</b><small>{r.ind[lang]}</small></span>
+        <span className="r2-badge"><i />Ads Manager</span>
+      </span>
+      <span className="r2-val">{r.value[lang]}</span>
+      <span className="r2-metric">{r.metric[lang]}</span>
+      <span className="r2-figs">
+        <span><small>{en ? 'Cost' : 'খরচ'}</small><b>{r.cost[lang]}</b></span>
+        <span><small>{en ? 'Details' : 'বিস্তারিত'}</small><b>{r.extra[lang]}</b></span>
+      </span>
+      <span className="r2-shot"><img src={r.proof} alt="" loading="lazy" /></span>
+      <span className="r2-cta"><Icon name="camera" size={15} />{en ? 'View the real screenshot' : 'আসল স্ক্রিনশট দেখুন'}<Icon name="arrow" size={14} /></span>
     </button>
   );
 }

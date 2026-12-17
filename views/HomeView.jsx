@@ -6,7 +6,7 @@ import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { faqSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, ClientChip, Stats, ResultCard, TeamSection } from '../components/ui';
+import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, ClientChip, Stats, OrbitStats, ResultCard, TeamSection } from '../components/ui';
 import PriceChart from '../components/PriceChart';
 import { Icon, WhatsAppIcon, FacebookIcon, InstagramIcon, GoogleIcon } from '../components/Icons';
 
@@ -247,7 +247,18 @@ export default function HomeView({ lang }) {
 
       {/* ---------------- STATS ---------------- */}
       <section className="section tight">
-        <div className="container"><Stats items={stats} lang={lang} /></div>
+        <div className="container">
+          <OrbitStats items={stats} lang={lang} />
+          <div className="ob-under reveal">
+            <h2>{lang === 'en' ? <>Growing Bangladeshi businesses online <em>for 9 years</em></> : <>৯ বছর ধরে বাংলাদেশের ব্যবসাকে <em>অনলাইনে বড় করছি</em></>}</h2>
+            <div className="ob-links">
+              <a href={href(lang, '/services/facebook-ads')}><Icon name="target" size={18} />{lang === 'en' ? 'Facebook ads' : 'ফেসবুক অ্যাড'}</a>
+              <a href={href(lang, '/services/page-makeover')}><Icon name="sparkle" size={18} />{lang === 'en' ? 'Page makeover' : 'পেজ মেকওভার'}</a>
+              <a href={href(lang, '/pricing')}><Icon name="chart" size={18} />{lang === 'en' ? 'Packages & prices' : 'প্যাকেজ ও দাম'}</a>
+              <a href={href(lang, '/contact')}><Icon name="phone" size={18} />{lang === 'en' ? 'Contact' : 'যোগাযোগ'}</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ---------------- SERVICES ---------------- */}
@@ -260,8 +271,15 @@ export default function HomeView({ lang }) {
 
       {/* ---------------- RESULTS ---------------- */}
       <section className="section res-sec">
-        <div className="container" style={{ position: 'relative' }}>
-          <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} />
+        <div className="container">
+          <div className="res-head">
+            <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} left />
+            <div className="res-sum reveal">
+              <div><b>{lang === 'en' ? '13,391' : '১৩,৩৯১'}</b><span>{lang === 'en' ? 'messages' : 'মেসেজ'}</span></div>
+              <div><b>{lang === 'en' ? '422' : '৪২২'}</b><span>{lang === 'en' ? 'website orders' : 'ওয়েবসাইট অর্ডার'}</span></div>
+              <div><b>$0.03</b><span>{lang === 'en' ? 'lowest per message' : 'সর্বনিম্ন প্রতি মেসেজ'}</span></div>
+            </div>
+          </div>
           <div className="res-grid" data-stagger>
             {results.map((r, i) => <ResultCard key={i} r={r} lang={lang} name={clientName(r, lang)} />)}
           </div>

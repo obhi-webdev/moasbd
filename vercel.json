@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    { "source": "/package", "destination": "/price-package/", "permanent": true },
+    { "source": "/package/", "destination": "/price-package/", "permanent": true },
+    { "source": "/packages", "destination": "/price-package/", "permanent": true },
+    { "source": "/packages/", "destination": "/price-package/", "permanent": true },
+    { "source": "/price", "destination": "/price-package/", "permanent": true },
+    { "source": "/price/", "destination": "/price-package/", "permanent": true },
+    { "source": "/prices", "destination": "/price-package/", "permanent": true },
+    { "source": "/prices/", "destination": "/price-package/", "permanent": true },
+    { "source": "/price-packages", "destination": "/price-package/", "permanent": true },
+    { "source": "/price-packages/", "destination": "/price-package/", "permanent": true },
+    { "source": "/pricing-package", "destination": "/price-package/", "permanent": true },
+    { "source": "/pricing-package/", "destination": "/price-package/", "permanent": true }
+  ]
+}

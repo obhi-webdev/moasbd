@@ -132,11 +132,7 @@ export default function Shell({ lang, path = '/', hasAlt = true, topbar = false,
     <>
       <JsonLd data={orgSchema(lang)} />
       <div className="loader" aria-hidden="true">
-        <div className="lw">
-          <span className="lring" />
-          <img className="licon" src="/logo/moas-icon.webp" alt="" width="58" height="58" />
-          <svg className="rocket" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 2.3 4.5 5.6 4.5 9.6l1.9 2.3c.4.5.3 1.2-.2 1.6l-2.4 1.6-1-2.6h-5.6l-1 2.6-2.4-1.6c-.5-.4-.6-1.1-.2-1.6l1.9-2.3C7.5 7.6 9 4.3 12 2zm0 6.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM10.4 18h3.2L12 22z" /></svg>
-        </div>
+        <img className="llogo" src={lang === 'en' ? '/logo/moas-bd-en.webp' : '/logo/moas-bd-bn.webp'} alt="" width="220" height="52" />
       </div>
 
       <JsonLd data={websiteSchema(lang)} />
