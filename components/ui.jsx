@@ -231,9 +231,10 @@ export function FaqCta({ lang, items, title, eyebrow = 'FAQ' }) {
     : ['প্রথম পরামর্শ ফ্রি', 'কাজের আগেই পরিষ্কার প্ল্যান ও দাম', 'Ads Manager-এর প্রমাণসহ রিপোর্ট'];
   return (
     <section className="section">
-      <div className="container faq-cta">
+      <div className="container">
+        <SecHead eyebrow={eyebrow} title={title} left />
+        <div className="faq-cta">
         <div>
-          <SecHead eyebrow={eyebrow} title={title} left />
           <Faq items={items} />
         </div>
         <aside className="next-card reveal">
@@ -244,6 +245,7 @@ export function FaqCta({ lang, items, title, eyebrow = 'FAQ' }) {
           <a className="btn btn-white" href={waLink(ui[lang].waText)} target="_blank" rel="noopener"><WhatsAppIcon size={20} /> {t.btn}</a>
           <span className="call">{t.call} <a href={`tel:${site.phoneOffice}`}>{site.phoneOfficeDisplay}</a></span>
         </aside>
+        </div>
       </div>
     </section>
   );
@@ -260,16 +262,13 @@ export function ResultCard({ r, lang, name }) {
       <span className="r2-top">
         <span className="r2-mono" style={{ background: `hsl(${h} 85% 93%)`, color: `hsl(${h} 70% 36%)` }}>{[...name][0]}</span>
         <span className="r2-who"><span className="b">{name}</span><small>{r.ind[lang]}</small></span>
-        <span className="r2-badge"><i />Ads Manager</span>
       </span>
       <span className="r2-val">{r.value[lang]}</span>
       <span className="r2-metric">{r.metric[lang]}</span>
-      <span className="r2-figs">
-        <span><small>{en ? 'Cost' : 'খরচ'}</small><span className="b">{r.cost[lang]}</span></span>
-        <span><small>{en ? 'Details' : 'বিস্তারিত'}</small><span className="b">{r.extra[lang]}</span></span>
+      <span className="r2-foot">
+        <span className="r2-cost">{r.cost[lang]}</span>
+        <span className="r2-cta"><Icon name="camera" size={15} />{en ? 'Screenshot' : 'স্ক্রিনশট'}</span>
       </span>
-      <span className="r2-shot"><img src={r.proof} alt={`${name} — Ads Manager ${en ? 'screenshot' : 'স্ক্রিনশট'}`} loading="lazy" /></span>
-      <span className="r2-cta"><Icon name="camera" size={15} />{en ? 'View the real screenshot' : 'আসল স্ক্রিনশট দেখুন'}<Icon name="arrow" size={14} /></span>
     </button>
   );
 }

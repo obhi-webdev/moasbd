@@ -19,48 +19,48 @@ const copy = {
     chip: '৩৫০০+ ক্লায়েন্টের আস্থা',
     lead: 'ফেসবুক অ্যাড, ব্র্যান্ডিং, ওয়েবসাইট, SEO আর কনটেন্ট — এক টিমে, এক জায়গায়। MOAS BD আপনার ব্যবসাকে অনলাইনে বড় করে, প্রমাণসহ।',
     panelBig: '৩৫০০+',
-    panelBigTxt: 'ব্যবসা আমাদের সাথে অনলাইনে বড় হয়েছে',
-    panelPill: 'রেজাল্ট-ড্রিভেন',
-    panelRight: 'ফেসবুক, ইনস্টাগ্রাম আর গুগল — যেখানে আপনার কাস্টমার',
+    panelBigTxt: 'ব্যবসার সাথে কাজের অভিজ্ঞতা',
+    panelPill: 'ফলাফলভিত্তিক মার্কেটিং',
+    panelRight: 'ফেসবুক, ইনস্টাগ্রাম ও গুগলে আপনার ব্র্যান্ড',
     panelRightPill: 'মাল্টি-প্ল্যাটফর্ম মার্কেটিং',
     ok: 'আমাদের অফিস',
     moreTeam: 'বাকি টিম',
     moreTeamSub: '১৭ জনের টিম দেখুন',
     fpTitle: 'প্রতিটি ব্যবসার জন্য আলাদা প্ল্যান',
-    fpSub: 'ফ্যাশন, কলেজ, ফুড, বিউটি, গিফট শপ — যেসব ব্যবসার পেজ আমরা সামলেছি তার কয়েকটি।',
-    marquee: 'যেসব ব্র্যান্ড MOAS BD-র সাথে কাজ করছে',
-    svcEyebrow: 'সার্ভিস',
-    svcTitle: <>ফেসবুক অ্যাড থেকে ওয়েবসাইট, <span className="muted">পুরো মার্কেটিং এক টিমে</span></>,
-    svcLead: 'পেজ সাজানো, কনটেন্ট, অ্যাড, ওয়েবসাইট আর গুগল র‍্যাংকিং — আলাদা আলাদা লোকের কাছে যেতে হয় না। একই টিম কাজ করে, তাই প্ল্যান আর রিপোর্টও থাকে এক জায়গায়।',
-    resEyebrow: 'আসল রেজাল্ট',
-    resTitle: <>যা বলি, <span className="muted">তার প্রমাণ দেখাই</span></>,
-    resLead: 'নভেম্বর–ডিসেম্বর ২০২৬-এ আমাদের Meta Ads Manager থেকে নেওয়া ডেটা। যেকোনো কার্ডে ক্লিক করলে আসল স্ক্রিনশট খুলবে।',
-    resNote: 'ফলাফল প্রোডাক্ট, অফার, বাজেট ও সময়ের ওপর নির্ভর করে; প্রতিটি ব্যবসার রেজাল্ট আলাদা হতে পারে।',
+    fpSub: 'ফ্যাশন, শিক্ষা, ফুড, বিউটি ও রিটেইল খাতের কয়েকটি ব্র্যান্ড, যাদের পেজ আমরা পরিচালনা করেছি।',
+    marquee: 'যেসব ব্র্যান্ডের সাথে আমরা কাজ করছি',
+    svcEyebrow: 'আমাদের সার্ভিস',
+    svcTitle: <>সম্পূর্ণ ডিজিটাল মার্কেটিং, <span className="muted">একটি অভিজ্ঞ টিমের হাতে</span></>,
+    svcLead: 'ফেসবুক অ্যাড, পেজ ব্যবস্থাপনা, কনটেন্ট, ব্র্যান্ডিং, ওয়েবসাইট ও SEO। সব কাজ একই টিম পরিকল্পনা করে, তাই কৌশল আর রিপোর্টিং থাকে এক জায়গায়।',
+    resEyebrow: 'ক্যাম্পেইন রেজাল্ট',
+    resTitle: <>সাম্প্রতিক ক্যাম্পেইনের <span className="muted">ফলাফল</span></>,
+    resLead: 'নভেম্বর–ডিসেম্বর ২০২৬-এর কয়েকটি ক্যাম্পেইন। কার্ডে ক্লিক করলে মূল Ads Manager স্ক্রিনশট দেখা যাবে।',
+    resNote: 'ফলাফল প্রোডাক্ট, অফার ও বাজেটভেদে ভিন্ন হতে পারে।',
     pkgEyebrow: 'প্যাকেজ ও দাম',
-    pkgTitle: 'আপনার বাজেটে কোন প্যাকেজ',
-    pkgLead: 'ক্যাটাগরি বেছে নিন, দাম দেখুন, এক ক্লিকে WhatsApp-এ অর্ডার করুন।',
+    pkgTitle: 'বাজেট অনুযায়ী প্যাকেজ',
+    pkgLead: 'ক্যাটাগরি বেছে নিন, দাম দেখুন, আর WhatsApp-এ সরাসরি অর্ডার করুন।',
     officeEyebrow: 'আমাদের অফিস',
-    officeTitle: <>অনলাইনে কাজ, <span className="muted">কিন্তু অফিসটা আসল</span></>,
-    officeLead: 'নিজস্ব অফিস, স্টুডিও আর ফুল-টাইম টিম। যেকোনো দিন এসে চা খেতে খেতে আপনার ব্যবসা নিয়ে কথা বলতে পারেন।',
+    officeTitle: <>ময়মনসিংহে আমাদের <span className="muted">নিজস্ব অফিস</span></>,
+    officeLead: 'নিজস্ব অফিস, প্রোডাকশন স্টুডিও আর ১৭ জনের ফুল-টাইম টিম। আগে থেকে জানিয়ে যেকোনো কর্মদিবসে অফিসে এসে কথা বলতে পারেন।',
     whyEyebrow: 'কেন MOAS BD',
-    whyTitle: <>শুধু অ্যাড চালাই না, <span className="muted">ব্যবসা বুঝে কাজ করি</span></>,
+    whyTitle: <>ব্যবসা বুঝে <span className="muted">মার্কেটিং পরিকল্পনা</span></>,
     why: [
-      { ic: 'building', t: 'নিজস্ব অফিস ও টিম', d: 'নিজস্ব অফিস আর ১৭ জনের ফুল-টাইম টিম। ফ্রিল্যান্সারের ওপর নির্ভর করি না।' },
-      { ic: 'chart', t: 'প্রতি মাসে ২০০–৩০০ অ্যাড', d: 'অনেক ইন্ডাস্ট্রির ডেটা দেখে জানি কোন অফার, অডিয়েন্স আর ক্রিয়েটিভ কাজ করে।' },
-      { ic: 'camera', t: 'ইন-হাউস প্রোডাকশন', d: 'MOAS Creative স্টুডিওতে কনটেন্ট, রিলস আর ভিডিও — সময়মতো, নিজেদের হাতে।' },
-      { ic: 'shield', t: 'স্বচ্ছ হিসাব', d: 'ডলার রেট, খরচ আর রেজাল্ট পরিষ্কার রিপোর্টে। পেজ আর অ্যাকাউন্টের মালিক আপনিই।' },
+      { ic: 'building', t: 'নিজস্ব অফিস ও টিম', d: 'নিজস্ব অফিস ও ১৭ জনের ফুল-টাইম টিম, যারা প্রতিদিন আপনার প্রজেক্টে কাজ করে।' },
+      { ic: 'chart', t: 'প্রতি মাসে ২০০–৩০০ অ্যাড', d: 'বিভিন্ন খাতের ক্যাম্পেইন পরিচালনার অভিজ্ঞতা থেকে জানি কোন অফার ও অডিয়েন্স কাজ করে।' },
+      { ic: 'camera', t: 'ইন-হাউস প্রোডাকশন', d: 'MOAS Creative স্টুডিওতে কনটেন্ট, রিলস ও ভিডিও তৈরি হয়, তাই কাজ সময়মতো শেষ হয়।' },
+      { ic: 'shield', t: 'স্বচ্ছ হিসাব', d: 'ডলার রেট, খরচ ও ফলাফল প্রতিটি রিপোর্টে পরিষ্কার থাকে। পেজ ও অ্যাড অ্যাকাউন্টের মালিকানা আপনার।' },
     ],
     procEyebrow: 'প্রসেস',
-    procTitle: 'চার ধাপে কাজ শুরু',
-    revEyebrow: 'ক্লায়েন্টদের কথা',
-    revTitle: <>যাদের সাথে কাজ করেছি, <span className="muted">তারাই বলছেন</span></>,
+    procTitle: 'যেভাবে কাজ শুরু হয়',
+    revEyebrow: 'ক্লায়েন্ট রিভিউ',
+    revTitle: <>ক্লায়েন্টদের <span className="muted">অভিজ্ঞতা</span></>,
     revBadge: 'ফেসবুকে ১০০% রেকমেন্ড · ৪২+ রিভিউ',
     teamEyebrow: 'লিডারশিপ টিম',
     teamTitle: 'MOAS BD-র নেতৃত্বে',
     brandsEyebrow: 'MOAS গ্রুপ',
-    brandsTitle: 'একটি এজেন্সি, পাঁচটি ব্র্যান্ড',
+    brandsTitle: 'MOAS গ্রুপের পাঁচটি ব্র্যান্ড',
     blogEyebrow: 'ব্লগ',
-    blogTitle: 'অ্যাড আর মার্কেটিংয়ের সমস্যার সমাধান',
+    blogTitle: 'ফেসবুক অ্যাড ও মার্কেটিং গাইড',
     faqEyebrow: 'FAQ',
     allReviews: 'সব রিভিউ দেখুন',
     allWork: 'সব কাজ দেখুন',
@@ -85,10 +85,10 @@ const copy = {
     fpSub: 'Fashion, colleges, food, beauty, gift shops — a few of the pages we have handled.',
     marquee: 'Brands working with MOAS BD',
     svcEyebrow: 'Services',
-    svcTitle: <>From Facebook ads to websites, <span className="muted">all your marketing in one team</span></>,
+    svcTitle: <>Complete digital marketing, <span className="muted">handled by one experienced team</span></>,
     svcLead: 'Page setup, content, ads, websites and Google rankings — no juggling freelancers. One team does the work, so the plan and the reporting stay in one place.',
     resEyebrow: 'Real results',
-    resTitle: <>We don’t just claim it, <span className="muted">we show the proof</span></>,
+    resTitle: <>Recent campaign <span className="muted">results</span></>,
     resLead: 'Data from our Meta Ads Manager, Nov–Dec 2026. Click any card to see the original screenshot.',
     resNote: 'Results depend on product, offer, budget and timing; every business is different.',
     pkgEyebrow: 'Packages & pricing',
@@ -238,10 +238,14 @@ export default function HomeView({ lang }) {
       </section>
 
       {/* ---------------- CLIENT MARQUEE ---------------- */}
-      <div className="marquee" aria-label={c.marquee}>
-        <p className="marquee-label">{c.marquee}</p>
-        <div className="marquee-track">
-          {[...clients, ...clients].map((x, i) => <span key={i} aria-hidden={i >= clients.length}><ClientChip name={x.name} logo={x.logo} /></span>)}
+      <div className="container">
+        <div className="mq-box" aria-label={c.marquee}>
+          <p className="mq-label">{c.marquee}</p>
+          <div className="mq-view">
+            <div className="marquee-track">
+              {[...clients, ...clients].map((x, i) => <span key={i} aria-hidden={i >= clients.length}><ClientChip name={x.name} logo={x.logo} /></span>)}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -272,14 +276,7 @@ export default function HomeView({ lang }) {
       {/* ---------------- RESULTS ---------------- */}
       <section className="section res-sec">
         <div className="container">
-          <div className="res-head">
-            <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} left />
-            <div className="res-sum reveal">
-              <div><span className="b">{lang === 'en' ? '13,391' : '১৩,৩৯১'}</span><span>{lang === 'en' ? 'messages' : 'মেসেজ'}</span></div>
-              <div><span className="b">{lang === 'en' ? '422' : '৪২২'}</span><span>{lang === 'en' ? 'website orders' : 'ওয়েবসাইট অর্ডার'}</span></div>
-              <div><span className="b">$0.03</span><span>{lang === 'en' ? 'lowest per message' : 'সর্বনিম্ন প্রতি মেসেজ'}</span></div>
-            </div>
-          </div>
+          <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} />
           <div className="res-grid" data-stagger>
             {results.map((r, i) => <ResultCard key={i} r={r} lang={lang} name={clientName(r, lang)} />)}
           </div>
@@ -386,19 +383,20 @@ export default function HomeView({ lang }) {
 
       {/* ---------------- About MOAS BD (plain text for readers and search engines) ---------------- */}
       <section className="section about-txt">
-        <div className="container at-grid">
-          <h2 className="h-section reveal">{lang === 'en' ? 'MOAS BD — a digital marketing agency in Bangladesh' : 'MOAS BD — বাংলাদেশের ডিজিটাল মার্কেটিং এজেন্সি'}</h2>
-          <div className="at-copy reveal">
+        <div className="container at-box reveal">
+          <span className="eyebrow"><span className="dot" />{lang === 'en' ? 'About MOAS BD' : 'MOAS BD সম্পর্কে'}</span>
+          <h2 className="h-section">{lang === 'en' ? 'A digital marketing agency in Bangladesh' : 'বাংলাদেশের ডিজিটাল মার্কেটিং এজেন্সি'}</h2>
+          <div className="at-copy">
             {lang === 'en' ? (
               <>
-                <p>MOAS BD is a digital marketing and branding agency that has been helping Bangladeshi businesses grow online since 2017. Our office is on R.K Mission Road in Mymensingh, and we work with clients in Dhaka and every part of the country.</p>
-                <p>Our main work is Facebook and Instagram advertising, Facebook page makeovers, branding, websites and SEO. Before running any ad, we study the product, the customer and the competitors, then plan the campaign and report the results with Ads Manager screenshots.</p>
+                <p>MOAS BD has been helping Bangladeshi businesses grow online since 2017. Our office is on R.K Mission Road in Mymensingh, and we work with clients in Dhaka and across the country.</p>
+                <p>We run Facebook and Instagram ads, redesign Facebook pages, and build brands, websites and SEO. Every campaign starts with understanding the product and the customer, and every report includes the original Ads Manager screenshots.</p>
               </>
             ) : (
               <>
-                <p>MOAS BD (মোয়াস বিডি) ২০১৭ সাল থেকে বাংলাদেশের ব্যবসাকে অনলাইনে বড় করতে কাজ করছে। আমাদের অফিস ময়মনসিংহের আর.কে মিশন রোডে, আর ঢাকা সহ দেশের প্রায় সব জেলার ক্লায়েন্টের সাথে আমরা অনলাইনে কাজ করি। এ পর্যন্ত ৩৫০০-এর বেশি ক্লায়েন্ট আর ২০০-এর বেশি ব্র্যান্ডের সাথে কাজ করার অভিজ্ঞতা হয়েছে।</p>
-                <p>আমাদের মূল কাজ ফেসবুক ও ইনস্টাগ্রাম অ্যাড, ফেসবুক পেজ মেকওভার, ব্র্যান্ডিং, ওয়েবসাইট তৈরি আর SEO। কোনো অ্যাড চালানোর আগে আমরা প্রোডাক্ট, কাস্টমার আর প্রতিযোগীদের বুঝে নিই, তারপর পরিকল্পনা করে ক্যাম্পেইন চালাই। কাজ শেষে প্রতিটা রেজাল্ট Ads Manager-এর স্ক্রিনশটসহ রিপোর্ট করি, যাতে আপনি নিজের চোখে দেখতে পারেন টাকা কোথায় খরচ হলো আর কী ফল এলো।</p>
-                <p>নতুন উদ্যোক্তা হোক বা প্রতিষ্ঠিত ব্র্যান্ড, ছোট বাজেট দিয়েও আমাদের সাথে শুরু করা যায়। ফেসবুক অ্যাডের প্যাকেজ ৩,২০০ টাকা থেকে শুরু, আর পেজ মেকওভার ৩,৫০০ টাকা থেকে। কোন প্যাকেজ আপনার জন্য ঠিক, তা জানতে WhatsApp-এ পেজের লিংক পাঠালেই আমাদের টিম ফ্রি পরামর্শ দেবে।</p>
+                <p>MOAS BD (মোয়াস বিডি) ২০১৭ সাল থেকে বাংলাদেশের ব্যবসাকে অনলাইনে বড় করতে কাজ করছে। আমাদের অফিস ময়মনসিংহের আর.কে মিশন রোডে, আর ঢাকা সহ সারা দেশের ক্লায়েন্টের সাথে আমরা অনলাইনে কাজ করি। এ পর্যন্ত ৩৫০০-এর বেশি ক্লায়েন্ট ও ২০০-এর বেশি ব্র্যান্ডের সাথে কাজ করেছি।</p>
+                <p>আমাদের মূল সার্ভিস ফেসবুক ও ইনস্টাগ্রাম অ্যাড, পেজ মেকওভার, ব্র্যান্ডিং, ওয়েবসাইট ও SEO। প্রতিটি ক্যাম্পেইন শুরু হয় প্রোডাক্ট ও কাস্টমার বোঝার মাধ্যমে, আর প্রতিটি রিপোর্টে থাকে মূল Ads Manager স্ক্রিনশট।</p>
+                <p>ফেসবুক অ্যাডের প্যাকেজ ৩,২০০ টাকা থেকে এবং পেজ মেকওভার ৩,৫০০ টাকা থেকে শুরু। আপনার জন্য কোন প্যাকেজ উপযুক্ত, জানতে WhatsApp-এ পেজের লিংক পাঠান।</p>
               </>
             )}
           </div>
