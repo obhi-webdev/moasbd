@@ -4,7 +4,9 @@
 // To add a post: copy one object, change slug/title/body. It appears in the blog & sitemap automatically.
 // ============================================================
 
-export const postsBn = [
+import { longPostsBn } from './blog-bn-long';
+
+const basePostsBn = [
   {
     slug: 'facebook-boost-korte-koto-taka-lage',
     title: 'ফেসবুক বুস্ট করতে কত টাকা লাগে? ২০২৬ সালের খরচ ও প্যাকেজ',
@@ -381,5 +383,7 @@ export const postsBn = [
     ],
   },
 ];
+
+export const postsBn = [...longPostsBn, ...basePostsBn];
 
 export const getPostBn = (slug) => postsBn.find((p) => p.slug === slug);

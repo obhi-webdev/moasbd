@@ -130,23 +130,59 @@ export function ClientChip({ name, logo }) {
   );
 }
 
-// ---------- Stats with icon, count-up and optional proof ----------
+// ---------- Stats: bento cards with count-up, progress bar and a drawn sparkline ----------
+const sparks = [
+  'M2 40 C 20 38, 30 30, 46 30 S 70 18, 86 14 S 108 6, 118 4',
+  'M2 42 L 18 36 L 32 38 L 48 26 L 64 28 L 80 16 L 96 18 L 118 4',
+  'M2 38 C 16 40, 24 26, 40 28 S 60 34, 74 20 S 100 12, 118 6',
+  'M2 44 C 24 42, 40 36, 58 30 S 92 10, 118 6',
+];
 export function Stats({ items, lang }) {
+  const fill = [90, 100, 75, 85];
   return (
     <div className="stat-grid" data-stagger>
       {items.map((s, i) => {
         const Tag = s.proof ? 'a' : 'div';
         const props = s.proof ? { href: s.proof, target: '_blank', rel: 'noopener' } : {};
         return (
-          <Tag key={i} className="stat2 reveal" {...props}>
+          <Tag key={i} className={`stat2 reveal${i === 0 ? ' s-hero' : ''}`} {...props} style={{ '--fill': `${fill[i % 4]}%` }}>
+            <svg className="spark" viewBox="0 0 120 48" aria-hidden="true"><path d={sparks[i % 4]} /></svg>
             <span className="si"><Icon name={s.icon} size={20} /></span>
             <b data-count={s.count} data-suffix={s.suffix} data-bn={lang === 'bn' ? '1' : '0'}>{s.value[lang]}</b>
             <span className="sl">{s.label[lang]}</span>
+            <span className="sbar" aria-hidden="true"><i /></span>
             <span className="sn">{s.note[lang]}</span>
           </Tag>
         );
       })}
     </div>
+  );
+}
+
+// ---------- FAQ on one side, "next step" call-to-action card on the other ----------
+export function FaqCta({ lang, items, title, eyebrow = 'FAQ' }) {
+  const t = ui[lang].ctaBand;
+  const en = lang === 'en';
+  const points = en
+    ? ['Free first consultation', 'Clear plan & price before we start', 'Reports with Ads Manager proof']
+    : ['প্রথম পরামর্শ ফ্রি', 'কাজের আগেই পরিষ্কার প্ল্যান ও দাম', 'Ads Manager-এর প্রমাণসহ রিপোর্ট'];
+  return (
+    <section className="section">
+      <div className="container faq-cta">
+        <div>
+          <SecHead eyebrow={eyebrow} title={title} left />
+          <Faq items={items} />
+        </div>
+        <aside className="next-card reveal">
+          <span className="nc-tag">{en ? 'Next step' : 'পরের ধাপ'}</span>
+          <h2>{t.title}</h2>
+          <p>{t.sub}</p>
+          <ul>{points.map((x) => <li key={x}><Icon name="check" size={16} stroke={2.6} />{x}</li>)}</ul>
+          <a className="btn btn-white" href={waLink(ui[lang].waText)} target="_blank" rel="noopener"><WhatsAppIcon size={20} /> {t.btn}</a>
+          <span className="call">{t.call} <a href={`tel:${site.phoneOffice}`}>{site.phoneOfficeDisplay}</a></span>
+        </aside>
+      </div>
+    </section>
   );
 }
 

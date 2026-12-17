@@ -215,3 +215,49 @@ export const homeFaqs = {
     { q: 'How do I get started?', a: 'Message us on WhatsApp (+880 1792-226558). We will suggest the right package; work starts within 24 hours of advance payment.' },
   ],
 };
+
+// ---------- Photo gallery (Contact page) ----------
+// Add a photo: put it in /public/gallery/ (≈1200px wide .webp or .jpg) and add a line here.
+// "wide: true" makes the photo take two columns on desktop.
+export const gallery = [
+  { src: '/office/office-front.webp', bn: 'রাস্তা থেকে MOAS BD অফিস, আর.কে মিশন রোড', en: 'MOAS BD office from the street', wide: false },
+  { src: '/office/team-moment.webp', bn: 'অফিসে টিমের আলোচনা', en: 'Team discussion at the office', wide: true },
+  { src: '/office/signboard.webp', bn: 'MOAS BD ও MOAS Academy-র সাইনবোর্ড', en: 'MOAS BD and MOAS Academy signboard', wide: false },
+  { src: '/office/at-work.webp', bn: 'ক্লায়েন্টের ক্যাম্পেইন প্ল্যান করা হচ্ছে', en: 'Planning a client campaign', wide: false },
+  { src: '/team/utsho-de.webp', bn: 'Utsho De — সিইও ও ফাউন্ডার', en: 'Utsho De — CEO & Founder', wide: false },
+  { src: '/team/mainul-ahsan-mugdha.webp', bn: 'Mainul Ahsan Mugdha — ম্যানেজার', en: 'Mainul Ahsan Mugdha — Manager', wide: false },
+  { src: '/team/sadikur-rashid-saad.webp', bn: 'Sadikur Rashid Saad — টিম লিডার', en: 'Sadikur Rashid Saad — Team Leader', wide: false },
+];
+
+// ---------- Our journey (About page) ----------
+export const journey = {
+  bn: [
+    { y: '২০১৭', t: 'MOAS BD-র শুরু', d: 'একটি ছোট রুম থেকে ছোট ব্যবসার ফেসবুক পেজ আর বিজ্ঞাপন নিয়ে কাজ শুরু।' },
+    { y: 'বড় হওয়া', t: 'অফিস আর পূর্ণ টিম', d: 'ময়মনসিংহের আর.কে মিশন রোডে নিজস্ব অফিস, ডিজাইন-ভিডিও-অ্যাড আলাদা টিম, ঢাকা সহ সারা দেশে ক্লায়েন্ট।' },
+    { y: '২০২২', t: 'MOAS Academy', d: 'নতুন মার্কেটার তৈরির জন্য ডিজিটাল মার্কেটিং কোর্স চালু।' },
+    { y: 'MOAS গ্রুপ', t: 'পাঁচটি ব্র্যান্ড', d: 'MOAS Creative প্রোডাকশন স্টুডিও, North 11 আর DocLink নিয়ে MOAS গ্রুপ।' },
+    { y: '২০২৬', t: 'আজকের MOAS BD', d: '১৭ জনের ফুল-টাইম টিম, ৩৫০০+ ক্লায়েন্ট, ২০০+ ব্র্যান্ড, প্রতি মাসে ২০০–৩০০টি ফেসবুক অ্যাড।' },
+  ],
+  en: [
+    { y: '2017', t: 'MOAS BD begins', d: 'Started from one small room, running Facebook pages and ads for small businesses.' },
+    { y: 'Growing', t: 'Office and a full team', d: 'Our own office on R.K Mission Road, Mymensingh, separate design, video and ads teams, clients across Bangladesh.' },
+    { y: '2022', t: 'MOAS Academy', d: 'Launched a digital marketing course to train new marketers.' },
+    { y: 'MOAS Group', t: 'Five brands', d: 'MOAS Creative production studio, North 11 and DocLink joined the MOAS group.' },
+    { y: '2026', t: 'MOAS BD today', d: 'A 17-person full-time team, 3500+ clients, 200+ brands and 200–300 Facebook ads every month.' },
+  ],
+};
+
+export const aboutFaqs = {
+  bn: [
+    { q: 'MOAS BD কী?', a: 'MOAS BD (মোয়াস বিডি) বাংলাদেশের একটি ডিজিটাল মার্কেটিং ও ব্র্যান্ডিং এজেন্সি। ফেসবুক ও ইনস্টাগ্রাম অ্যাড, পেজ মেকওভার, ব্র্যান্ডিং, ওয়েবসাইট, SEO আর কনটেন্ট তৈরির কাজ করে।' },
+    { q: 'MOAS BD কবে থেকে কাজ করছে?', a: '২০১৭ সাল থেকে, অর্থাৎ ৯ বছরের বেশি সময় ধরে। এই সময়ে ৩৫০০+ ক্লায়েন্টের সাথে কাজ করেছে।' },
+    { q: 'MOAS BD-র অফিস কোথায়?', a: '৩৮/এ আর.কে মিশন রোড, ময়মনসিংহ ২২০০। ঢাকা সহ সারা বাংলাদেশের ক্লায়েন্টের সাথে অনলাইনে কাজ করে।' },
+    { q: 'MOAS BD-র সিইও কে?', a: 'MOAS BD-র সিইও ও ফাউন্ডার Utsho De। ম্যানেজার Mainul Ahsan Mugdha আর টিম লিডার Sadikur Rashid Saad।' },
+    { q: 'MOAS BD-র সাথে কিভাবে যোগাযোগ করবো?', a: 'WhatsApp 01792-226558, ইমেইল moasbdofficial@gmail.com, অথবা শনি থেকে বৃহস্পতিবার সকাল ১০টা থেকে রাত ৮টা পর্যন্ত অফিসে।' },
+  ],
+  en: [
+    { q: 'What is MOAS BD?', a: 'MOAS BD is a digital marketing and branding agency in Bangladesh offering Facebook & Instagram ads, page makeovers, branding, websites, SEO and content.' },
+    { q: 'Since when has MOAS BD been working?', a: 'Since 2017 — over nine years and 3500+ clients.' },
+    { q: 'Where is MOAS BD located?', a: '38/A R.K Mission Road, Mymensingh 2200, working online with clients across Bangladesh.' },
+  ],
+};

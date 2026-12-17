@@ -1,12 +1,13 @@
 import { site, waLink, stats, brands } from '../data/site';
 import { services } from '../data/services';
-import { testimonials, team, members, work, results, clientName, packages, process, locations } from '../data/content';
+import { testimonials, team, members, work, results, clientName, packages, process, locations, gallery, journey, aboutFaqs } from '../data/content';
 import { postsBn } from '../data/blog-bn';
 import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, num, ResultCard, TeamSection, Stats } from '../components/ui';
+import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, num, ResultCard, TeamSection, Stats } from '../components/ui';
+import PriceSections, { PriceNav, allGroups } from '../components/PriceSections';
 import PriceChart from '../components/PriceChart';
 import { DOLLAR_RATE, priceGroups } from '../data/pricing';
 import { Icon, WhatsAppIcon } from '../components/Icons';
@@ -100,12 +101,7 @@ export function ServiceView({ lang, slug }) {
           </div>
         </section>
       )}
-      <section className="section section-soft">
-        <div className="container">
-          <SecHead eyebrow="FAQ" title={L(lang, `${d.name} নিয়ে সাধারণ প্রশ্ন`, `${d.name} — FAQs`)} />
-          <Faq items={d.faqs} />
-        </div>
-      </section>
+      <FaqCta lang={lang} items={d.faqs} title={L(lang, `${d.name} নিয়ে সাধারণ প্রশ্ন`, `${d.name} — FAQs`)} />
 
       {relPosts.length > 0 && (
         <section className="section">
@@ -122,7 +118,7 @@ export function ServiceView({ lang, slug }) {
           <div className="svc-grid">{related.map((x) => <ServiceCard key={x.slug} s={x} lang={lang} />)}</div>
         </div>
       </section>
-      <CtaBand lang={lang} />
+      
     </Shell>
   );
 }
@@ -172,13 +168,23 @@ export function AboutView({ lang }) {
       </section>
       <section className="section">
         <div className="container">
+          <SecHead eyebrow={L(lang, 'আমাদের পথচলা', 'Our journey')} title={L(lang, '২০১৭ থেকে আজ পর্যন্ত — ৯ বছরের পথচলা', 'From 2017 to today — nine years')} lead={L(lang, 'এক রুমের এজেন্সি থেকে ১৭ জনের টিম আর পাঁচ ব্র্যান্ডের গ্রুপ।', 'From a one-room agency to a 17-person team and a five-brand group.')} />
+          <ol className="journey" data-stagger>
+            {journey[lang].map((j) => (
+              <li key={j.t} className="reveal"><span className="jy">{j.y}</span><h3>{j.t}</h3><p>{j.d}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="section section-soft">
+        <div className="container">
           <SecHead eyebrow={L(lang, 'আমাদের মূল্যবোধ', 'Our values')} title={L(lang, 'যে মূল্যবোধে আমরা কাজ করি', 'What we stand for')} />
           <div className="benefit-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
             {values.map((v) => <div className="benefit" key={v.t}><span className="ic"><Icon name="star" size={18} /></span><h3>{v.t}</h3><p>{v.d}</p></div>)}
           </div>
         </div>
       </section>
-      <section className="section section-soft">
+      <section className="section">
         <div className="container">
           <SecHead eyebrow="MOAS Group" title={L(lang, 'একটি এজেন্সি, পাঁচটি ব্র্যান্ড', 'One agency, five brands')} />
           <div className="brands">
@@ -191,7 +197,8 @@ export function AboutView({ lang }) {
           </div>
         </div>
       </section>
-      <CtaBand lang={lang} />
+      <JsonLd data={faqSchema(aboutFaqs[lang])} />
+      <FaqCta lang={lang} items={aboutFaqs[lang]} title={L(lang, 'MOAS BD সম্পর্কে প্রশ্ন', 'About MOAS BD — FAQs')} />
     </Shell>
   );
 }
@@ -199,36 +206,46 @@ export function AboutView({ lang }) {
 /* =========================== PRICING =========================== */
 export function PricingView({ lang }) {
   const crumbs = [{ name: ui[lang].nav.pricing, path: '/pricing' }];
+  const faqs = L(lang,
+    [
+      { q: 'কোন প্যাকেজ আমার জন্য ঠিক?', a: 'নতুন বা ছোট ব্যবসার জন্য উদ্যোক্তা প্যাকেজ, ইনবক্সে বিক্রি করলে মেসেজ ক্যাম্পেইন, ওয়েবসাইট থাকলে সেলস ক্যাম্পেইন। পেজ নতুন বা অগোছালো হলে আগে পেজ মেকওভার। নিশ্চিত না হলে WhatsApp-এ পেজের লিংক পাঠান।' },
+      { q: 'ফেসবুক অ্যাডের দামে কি অ্যাড বাজেট ধরা আছে?', a: 'হ্যাঁ। ক্যাম্পেইন প্যাকেজের দাম = ডলার বাজেট × ১৬০ টাকা। এর মধ্যেই অ্যাড বাজেট, ভ্যাট-ট্যাক্স আর ক্যাম্পেইন ম্যানেজমেন্ট ধরা আছে।' },
+      { q: 'ডলার রেট ১৬০ টাকা কেন?', a: 'Meta বিল ডলারে কাটে। বাংলাদেশি কার্ডে পেমেন্টে ভ্যাট, ট্যাক্স আর ব্যাংক চার্জ যোগ হয়। সেগুলো আর ক্যাম্পেইন সেটআপ-মনিটরিং মিলিয়ে $১ = ৳১৬০ রেট ধরা হয়।' },
+      { q: 'সবচেয়ে কম কত টাকায় ফেসবুক অ্যাড চালানো যায়?', a: 'মেসেজ বা সেলস ক্যাম্পেইন $২০ (৳৩,২০০) থেকে শুরু, ৫ দিনের জন্য। পেজ মেকওভার ৳৩,৫০০ থেকে, কনসালটেন্সি ৳৩,০০০ থেকে।' },
+      { q: 'রেজাল্টের গ্যারান্টি দেন?', a: 'রিচ আর মেসেজের সংখ্যা আনুমানিক, কারণ প্রোডাক্ট, অফার আর কনটেন্টের ওপর রেজাল্ট নির্ভর করে। শুধু উদ্যোক্তা Pro প্যাকেজে লিখিতভাবে ঠিক করা সেলস টার্গেটের গ্যারান্টি থাকে।' },
+      { q: 'পেমেন্ট কিভাবে করবো?', a: 'বিকাশ, নগদ বা ব্যাংক ট্রান্সফারে অগ্রিম পেমেন্ট। পেমেন্টের পর সাধারণত একই দিনে ক্যাম্পেইন সেটআপ শুরু হয়।' },
+      { q: 'মাঝপথে প্যাকেজ বদলানো যায়?', a: 'হ্যাঁ, পরের ক্যাম্পেইন বা পরের মাস থেকে আপনার প্রয়োজন অনুযায়ী প্যাকেজ বদলানো যায়।' },
+    ],
+    [
+      { q: 'Which package is right for me?', a: 'Entrepreneur for new businesses, Message campaigns if you sell in the inbox, Sales campaigns if you have a website. Ask us on WhatsApp if unsure.' },
+      { q: 'Does the price include the ad budget?', a: 'Yes. Campaign price = dollar budget × ৳160, including ad spend, VAT/tax and campaign management.' },
+      { q: 'How do I pay?', a: 'Advance payment by bKash, Nagad or bank transfer; international clients by bank transfer.' },
+    ]);
   return (
     <Shell lang={lang} path="/pricing">
       <JsonLd data={crumbLd(lang, crumbs)} />
-      <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'প্যাকেজ ও দাম', 'Packages & pricing')}
-        title={L(lang, 'স্বচ্ছ দাম, বাজেট অনুযায়ী প্যাকেজ', 'Transparent prices for every budget')}
-        lead={L(lang, 'মেসেজ, সেলস, এনগেজমেন্ট, ফলোয়ার, পেজ মেকওভার, উদ্যোক্তা প্যাকেজ আর কনসালটেন্সি — সব প্যাকেজের দাম এক জায়গায়। ক্যাম্পেইনের দামে অ্যাড বাজেট ধরা আছে।', 'Message, sales, engagement, followers, page makeover, entrepreneur packages and consultancy — every price in one place. Campaign prices include the ad budget.')} />
+      <JsonLd data={faqSchema(faqs)} />
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'OfferCatalog',
-        name: L(lang, 'MOAS BD ফেসবুক মার্কেটিং প্যাকেজ', 'MOAS BD Facebook marketing packages'),
-        itemListElement: priceGroups.flatMap((g) => g.rows.map((r, i) => ({
-          '@type': 'Offer',
-          name: `${g.title[lang]} — $${r[0]} / ${r[1]} ${L(lang, 'দিন', 'days')}`,
-          price: r[0] * DOLLAR_RATE,
-          priceCurrency: 'BDT',
-          seller: { '@id': 'https://moasbd.com/#organization' },
-        }))),
+        name: L(lang, 'MOAS BD ফেসবুক মার্কেটিং প্যাকেজ ও দাম', 'MOAS BD Facebook marketing packages'),
+        url: 'https://moasbd.com' + href(lang, '/pricing'),
+        itemListElement: allGroups().map((g) => ({
+          '@type': 'OfferCatalog',
+          name: g.title[lang],
+          itemListElement: (g.kind === 'campaign'
+            ? g.rows.map((r, i) => ({ name: `${g.title[lang]} — ${['Silver', 'Gold', 'Platinum', 'Diamond', 'Royal', 'Business', 'Corporate', 'Enterprise'][i]} ($${r[0]}, ${r[1]} ${L(lang, 'দিন', 'days')})`, price: r[0] * DOLLAR_RATE }))
+            : g.items.map((it) => ({ name: `${g.title[lang]} — ${it.name[lang]}`, price: it.price }))
+          ).map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'BDT', availability: 'https://schema.org/InStock', seller: { '@id': 'https://moasbd.com/#organization' } })),
+        })),
       }} />
-      <section className="section" style={{ paddingTop: 24 }}>
-        <div className="container"><PriceChart lang={lang} /></div>
-      </section>
-      <section className="section section-soft">
-        <div className="container">
-          <SecHead eyebrow="FAQ" title={L(lang, 'প্যাকেজ নিয়ে প্রশ্ন', 'Package questions')} />
-          <Faq items={L(lang,
-            [{ q: 'কোন প্যাকেজ আমার জন্য ঠিক?', a: 'নতুন বা ছোট ব্যবসার জন্য উদ্যোক্তা প্যাকেজ, ইনবক্সে বিক্রি করলে মেসেজ ক্যাম্পেইন, ওয়েবসাইট থাকলে সেলস ক্যাম্পেইন। নিশ্চিত না হলে WhatsApp-এ জিজ্ঞেস করুন।' }, { q: 'পেমেন্ট কিভাবে করবো?', a: 'বিকাশ, নগদ বা ব্যাংক ট্রান্সফারে অগ্রিম পেমেন্ট।' }, { q: 'মাঝপথে প্যাকেজ বদলানো যায়?', a: 'হ্যাঁ, পরের মাস থেকে আপনার প্রয়োজন অনুযায়ী প্যাকেজ বদলানো যায়।' }],
-            [{ q: 'Which package is right for me?', a: 'Entrepreneur for new businesses, Message campaigns if you sell in the inbox, Sales campaigns if you have a website. Ask us on WhatsApp if unsure.' }, { q: 'How do I pay?', a: 'Advance payment by bKash, Nagad or bank transfer; international clients by bank transfer.' }])} />
-        </div>
-      </section>
-      <CtaBand lang={lang} />
+      <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'প্যাকেজ ও দাম', 'Packages & pricing')}
+        title={L(lang, 'ফেসবুক মার্কেটিং প্যাকেজ ও দাম', 'Facebook marketing packages & prices')}
+        lead={L(lang, 'মেসেজ, সেলস, এনগেজমেন্ট, উদ্যোক্তা, পেজ মেকওভার, ফলোয়ার, মাসিক কন্ট্রাক্ট আর কনসালটেন্সি — ৮ ধরনের প্যাকেজ, সব দাম এক পেজে। ক্যাম্পেইনের দামে অ্যাড বাজেট ধরা আছে, $১ = ৳১৬০।', 'Message, sales, engagement, entrepreneur, page makeover, followers, monthly contract and consultancy — 8 package types on one page. Campaign prices include the ad budget.')}>
+        <PriceNav lang={lang} />
+      </PageHero>
+      <PriceSections lang={lang} />
+      <FaqCta lang={lang} items={faqs} title={L(lang, 'প্যাকেজ নিয়ে প্রশ্ন', 'Package questions')} />
     </Shell>
   );
 }
@@ -263,6 +280,19 @@ export function ContactView({ lang }) {
           </div>
         </div>
       </section>
+      <section className="section section-soft">
+        <div className="container">
+          <SecHead eyebrow={L(lang, 'গ্যালারি', 'Gallery')} title={L(lang, 'আমাদের অফিস, টিম আর কাজের ছবি', 'Our office, team and work')} lead={L(lang, 'ছবিতে ক্লিক করলে বড় করে দেখবেন।', 'Click a photo to enlarge it.')} />
+          <div className="gal" data-stagger>
+            {gallery.map((g) => (
+              <button type="button" key={g.src} className={`gal-item reveal${g.wide ? ' wide' : ''}`} data-proof={g.src} data-proof-title={g[lang]}>
+                <img src={g.src} alt={g[lang]} width="800" height="800" loading="lazy" />
+                <span>{g[lang]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
     </Shell>
   );
 }
@@ -270,13 +300,33 @@ export function ContactView({ lang }) {
 /* =========================== PORTFOLIO =========================== */
 export function PortfolioView({ lang }) {
   const crumbs = [{ name: ui[lang].nav.work, path: '/portfolio' }];
+  const cats = [...new Set(work.map((w) => w.cat[lang]))];
   return (
     <Shell lang={lang} path="/portfolio">
       <JsonLd data={crumbLd(lang, crumbs)} />
       <PageHero lang={lang} crumbs={crumbs} eyebrow={L(lang, 'পোর্টফোলিও', 'Portfolio')}
         title={L(lang, 'ক্লায়েন্ট পোর্টফোলিও ও ক্যাম্পেইন রেজাল্ট', 'Client portfolio & campaign results')}
         lead={L(lang, 'ফ্যাশন, শিক্ষা, ফুড, বিউটি আর ই-কমার্স — যেসব ব্র্যান্ডের সাথে কাজ করেছি, আর সাম্প্রতিক ক্যাম্পেইনের আসল সংখ্যা। প্রতিটি সংখ্যায় ক্লিক করলে Ads Manager-এর স্ক্রিনশট খুলবে।', 'Fashion, education, food, beauty, e-commerce — pages we have managed and real numbers from recent campaigns.')} />
-      <section className="section dark-sec">
+
+      <section className="section" style={{ paddingTop: 16 }}>
+        <div className="container">
+          <div className="case-hero reveal">
+            <div className="ch-copy">
+              <span className="nc-tag">{L(lang, 'কেস হাইলাইট', 'Case highlight')}</span>
+              <h2>KING Store BD</h2>
+              <p>{L(lang, 'ই-কমার্স পেজের জন্য টানা তিনটি মেসেজ ক্যাম্পেইন। প্রতিটা ক্যাম্পেইনে খরচ কমিয়ে মেসেজ বাড়ানো হয়েছে।', 'Three back-to-back message campaigns for an e-commerce page, lowering the cost each round.')}</p>
+              <button type="button" className="btn btn-white" data-proof="/proof/king-store-225-287.webp" data-proof-title="KING Store BD — Ads Manager">{L(lang, 'Ads Manager-এর প্রমাণ দেখুন', 'View Ads Manager proof')} <Icon name="arrow" size={16} /></button>
+            </div>
+            <div className="ch-nums">
+              <div><b>{L(lang, '১২,৬৮০', '12,680')}</b><span>{L(lang, 'মোট মেসেজ (৩ ক্যাম্পেইন)', 'messages over 3 campaigns')}</span></div>
+              <div><b>$0.03</b><span>{L(lang, 'সর্বনিম্ন খরচ প্রতি মেসেজ', 'lowest cost per message')}</span></div>
+              <div><b>{L(lang, '২ লক্ষ+', '200K+')}</b><span>{L(lang, 'এক ক্যাম্পেইনে রিচ', 'reach in one campaign')}</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section res-sec">
         <div className="container" style={{ position: 'relative' }}>
           <SecHead eyebrow={L(lang, 'প্রমাণসহ রেজাল্ট', 'Verified results')} title={L(lang, 'Meta Ads থেকে সরাসরি', 'Straight from Meta Ads')} lead={L(lang, 'কার্ডে ক্লিক করুন — আসল স্ক্রিনশট দেখুন।', 'Click a card to see the original screenshot.')} />
           <div className="res-grid" data-stagger>
@@ -284,14 +334,15 @@ export function PortfolioView({ lang }) {
           </div>
         </div>
       </section>
+
       <section className="section">
         <div className="container">
-          <SecHead eyebrow={L(lang, 'ক্লায়েন্ট', 'Clients')} title={L(lang, 'যেসব ব্র্যান্ডের সাথে কাজ করেছি', 'Brands we have worked with')} />
-          <div className="post-grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(240px,1fr))' }}>
-            {work.map((w) => (
-              <figure className="arc-card" key={w.slug} style={{ margin: 0 }}>
-                <img src={`/work/${w.slug}.webp`} alt={`${w.name} — ${L(lang, 'MOAS BD-র ক্লায়েন্ট', 'MOAS BD client')}`} width="800" height="800" loading="lazy" />
-                <figcaption><b>{w.name}</b><span>{w.cat[lang]}</span></figcaption>
+          <SecHead eyebrow={L(lang, 'ক্লায়েন্ট', 'Clients')} title={L(lang, 'যেসব ব্র্যান্ডের সাথে কাজ করেছি', 'Brands we have worked with')} lead={cats.join(' · ')} />
+          <div className="bento" data-stagger>
+            {work.map((w, i) => (
+              <figure className={`bento-item reveal b${i % 6}`} key={w.slug}>
+                <img src={`/work/${w.slug}.webp`} alt={`${w.name} — ${L(lang, 'MOAS BD-র ক্লায়েন্টের ফেসবুক পেজের কাজ', 'MOAS BD client work')}`} width="800" height="800" loading="lazy" />
+                <figcaption><span className="bc">{w.cat[lang]}</span><b>{w.name}</b></figcaption>
               </figure>
             ))}
           </div>
@@ -352,6 +403,7 @@ export function BlogPostView({ lang, slug }) {
     <Shell lang={lang} path={path} hasAlt={false}>
       <JsonLd data={crumbLd(lang, crumbs)} />
       <JsonLd data={articleSchema({ post: p, url: href(lang, path), lang })} />
+      {p.faqs && <JsonLd data={faqSchema(p.faqs)} />}
       <PageHero lang={lang} crumbs={crumbs} title={p.title} lead={p.excerpt}>
         <div className="post-meta"><span className="tag">{p.cat}</span><time dateTime={p.date}>{date}</time><span>· {num(p.readMin, lang)} {ui[lang].minRead}</span><span>· MOAS BD</span></div>
       </PageHero>
@@ -359,11 +411,18 @@ export function BlogPostView({ lang, slug }) {
         <article className="container article">
           {p.body.map((b, i) => {
             if (b.h) return <h2 key={i}>{b.h}</h2>;
+            if (b.h3) return <h3 key={i}>{b.h3}</h3>;
             if (b.ul) return <ul key={i}>{b.ul.map((x) => <li key={x}>{x}</li>)}</ul>;
             if (b.ol) return <ol key={i}>{b.ol.map((x) => <li key={x}>{x}</li>)}</ol>;
             if (b.tip) return <div className="tip" key={i}>{b.tip}</div>;
             return <p key={i}>{b.p}</p>;
           })}
+          {p.faqs && (
+            <div className="article-faq">
+              <h2>{L(lang, 'সাধারণ প্রশ্ন', 'FAQs')}</h2>
+              <Faq items={p.faqs} />
+            </div>
+          )}
           {svc && (
             <div className="article-cta">
               <span className="tag" style={{ width: 'max-content', background: 'rgba(255,92,0,.2)', color: '#ffb183' }}>{ui[lang].related}</span>
@@ -446,10 +505,7 @@ export function LocationView({ lang, slug }) {
           <div className="svc-grid">{services.map((s) => <ServiceCard key={s.slug} s={s} lang={lang} />)}</div>
         </div>
       </section>
-      <section className="section">
-        <div className="container"><SecHead eyebrow="FAQ" title={ui[lang].faqTitle} /><Faq items={d.faqs} /></div>
-      </section>
-      <CtaBand lang={lang} />
+      <FaqCta lang={lang} items={d.faqs} title={ui[lang].faqTitle} />
     </Shell>
   );
 }
@@ -531,7 +587,7 @@ export function LocalServiceView({ service, city }) {
       </section>
 
       {pg.showResults && (
-        <section className="section section-soft">
+        <section className="section res-sec">
           <div className="container">
             <SecHead eyebrow="প্রমাণসহ ফলাফল" title="মেটা অ্যাডস থেকে সরাসরি" lead="কার্ডে ক্লিক করলে Ads Manager-এর আসল স্ক্রিনশট দেখবেন।" />
             <div className="res-grid">{results.slice(2, 5).map((r, i) => <ResultCard key={i} r={r} lang={lang} name={clientName(r, lang)} />)}</div>
@@ -546,12 +602,7 @@ export function LocalServiceView({ service, city }) {
         </div>
       </section>
 
-      <section className="section section-soft">
-        <div className="container">
-          <SecHead eyebrow="FAQ" title={`${c.inName} ${d.name} — সাধারণ প্রশ্ন`} />
-          <Faq items={pg.faqs} />
-        </div>
-      </section>
+      <FaqCta lang={lang} items={pg.faqs} title={`${c.inName} ${d.name} — সাধারণ প্রশ্ন`} />
 
       <section className="section">
         <div className="container" style={{ display: 'grid', gap: 40 }}>
@@ -573,7 +624,7 @@ export function LocalServiceView({ service, city }) {
           </div>
         </div>
       </section>
-      <CtaBand lang={lang} />
+      
     </Shell>
   );
 }

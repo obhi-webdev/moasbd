@@ -6,7 +6,7 @@ import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { faqSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, ClientChip, Stats, ResultCard, TeamSection } from '../components/ui';
+import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, ClientChip, Stats, ResultCard, TeamSection } from '../components/ui';
 import PriceChart from '../components/PriceChart';
 import { Icon, WhatsAppIcon, FacebookIcon, InstagramIcon, GoogleIcon } from '../components/Icons';
 
@@ -259,7 +259,7 @@ export default function HomeView({ lang }) {
       </section>
 
       {/* ---------------- RESULTS ---------------- */}
-      <section className="section dark-sec">
+      <section className="section res-sec">
         <div className="container" style={{ position: 'relative' }}>
           <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} />
           <div className="res-grid" data-stagger>
@@ -366,15 +366,8 @@ export default function HomeView({ lang }) {
         </div>
       </section>
 
-      {/* ---------------- FAQ ---------------- */}
-      <section className="section">
-        <div className="container">
-          <SecHead eyebrow={c.faqEyebrow} title={t.faqTitle} />
-          <Faq items={homeFaqs[lang]} />
-        </div>
-      </section>
-
-      <CtaBand lang={lang} />
+      {/* ---------------- FAQ + next step ---------------- */}
+      <FaqCta lang={lang} items={homeFaqs[lang]} title={t.faqTitle} eyebrow={c.faqEyebrow} />
     </Shell>
   );
 }
