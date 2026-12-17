@@ -40,16 +40,16 @@ export default function PriceChart({ lang = 'bn', initial = 'message' }) {
               return (
                 <article key={i} className={`pc-card${hot ? ' hot' : ''}`} style={{ animationDelay: `${i * 50}ms` }}>
                   <div className="pc-top">
-                    <div><b>{tier[0]}</b><small>{tier[1]}</small></div>
+                    <div><span className="b">{tier[0]}</span><small>{tier[1]}</small></div>
                     {hot ? <span className="pc-badge">Main Package</span> : usd >= 200 ? <span className="pc-mon">{en ? '1 month' : '১ মাস'}</span> : null}
                   </div>
                   <div className="pc-dots" aria-hidden="true">{[0, 1, 2, 3, 4].map((d) => <i key={d} className={d <= Math.min(i, 4) ? 'f' : ''} />)}</div>
                   <div className="pc-price">৳{money(price)}</div>
                   <p className="pc-bud"><span>${usd}</span> ad budget · {en ? `${days} days` : `${bnDigits(days)} দিন`}</p>
                   <ul>
-                    <li><span>Reach</span><b>{reach}</b></li>
-                    {g.result && <li><span>{g.result[lang]}</span><b>{res}</b></li>}
-                    <li><span>{en ? 'Best for' : 'যাদের জন্য'}</span><b>{en ? bfEn : bfBn}</b></li>
+                    <li><span>Reach</span><span className="b">{reach}</span></li>
+                    {g.result && <li><span>{g.result[lang]}</span><span className="b">{res}</span></li>}
+                    <li><span>{en ? 'Best for' : 'যাদের জন্য'}</span><span className="b">{en ? bfEn : bfBn}</span></li>
                   </ul>
                   <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${tier[0]} ($${usd})`, price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
                 </article>
@@ -58,7 +58,7 @@ export default function PriceChart({ lang = 'bn', initial = 'message' }) {
           : g.items.map((it, i) => (
               <article key={i} className={`pc-card${it.hot ? ' hot' : ''}`} style={{ animationDelay: `${i * 50}ms` }}>
                 <div className="pc-top">
-                  <div><b>{it.name[lang]}</b><small>{it.sub[lang]}</small></div>
+                  <div><span className="b">{it.name[lang]}</span><small>{it.sub[lang]}</small></div>
                   {it.hot && it.badge ? <span className="pc-badge">{it.badge[lang]}</span> : null}
                 </div>
                 <div className="pc-price">৳{money(it.price)}</div>

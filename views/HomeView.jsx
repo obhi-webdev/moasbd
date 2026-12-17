@@ -15,7 +15,7 @@ const copy = {
     h1a: 'ব্যবসা বাড়ানোর',
     h1b: 'ডিজিটাল মার্কেটিং',
     h1c: 'এজেন্সি',
-    since: <>২০১৭ থেকে<br /><b>ময়মনসিংহ, বাংলাদেশ</b></>,
+    since: ['২০১৭ থেকে', 'ময়মনসিংহ, বাংলাদেশ'],
     chip: '৩৫০০+ ক্লায়েন্টের আস্থা',
     lead: 'ফেসবুক অ্যাড, ব্র্যান্ডিং, ওয়েবসাইট, SEO আর কনটেন্ট — এক টিমে, এক জায়গায়। MOAS BD আপনার ব্যবসাকে অনলাইনে বড় করে, প্রমাণসহ।',
     panelBig: '৩৫০০+',
@@ -70,7 +70,7 @@ const copy = {
     h1a: 'Growth-focused',
     h1b: 'Digital Marketing',
     h1c: 'Agency',
-    since: <>Since 2017<br /><b>Mymensingh, Bangladesh</b></>,
+    since: ['Since 2017', 'Mymensingh, Bangladesh'],
     chip: 'Trusted by 3500+ clients',
     lead: 'Facebook ads, branding, websites, SEO and content — one team, one place. MOAS BD grows your business online, with proof.',
     panelBig: '3500+',
@@ -157,9 +157,9 @@ export default function HomeView({ lang }) {
         </div>
         <div className="container">
           <h1 className="hero-title">
-            <span className="row w1">{c.h1a} <span className="since">{c.since}</span></span>
-            <span className="row w2">{c.h1b}</span>
-            <span className="row w3"><span className="pill-word">{c.h1c}</span><span className="tagchip"><span style={{ color: '#ffb020' }}>★</span>{c.chip}</span></span>
+            <span className="row w1">{c.h1a} <span className="since" data-l1={c.since[0]} data-l2={c.since[1]} aria-hidden="true" /></span>{' '}
+            <span className="row w2">{c.h1b}</span>{' '}
+            <span className="row w3"><span className="pill-word">{c.h1c}</span><span className="tagchip" data-t={c.chip} aria-hidden="true" /></span>
           </h1>
           <p className="lead hero-lead">{c.lead}</p>
           <div className="hero-ctas hero-lead">
@@ -180,7 +180,7 @@ export default function HomeView({ lang }) {
             <div className="panel reveal">
               <div className="panel-top">
                 <div>
-                  <div className="big"><b data-count="3500" data-suffix="+" data-bn={lang === 'bn' ? '1' : '0'}>{c.panelBig}</b><span>{c.panelBigTxt}</span></div>
+                  <div className="big"><span className="b" data-count="3500" data-suffix="+" data-bn={lang === 'bn' ? '1' : '0'}>{c.panelBig}</span><span>{c.panelBigTxt}</span></div>
                   <span className="soft-pill">{c.panelPill}</span>
                 </div>
                 <div aria-hidden="true" />
@@ -198,13 +198,13 @@ export default function HomeView({ lang }) {
                 {team.map((m) => (
                   <a key={m.name} className="mini" href="#team-section">
                     <img src={m.img} alt={m.name} width="44" height="44" loading="lazy" />
-                    <span><b>{m.name}</b><small>{m.role[lang]}</small></span>
+                    <span><span className="b">{m.name}</span><small>{m.role[lang]}</small></span>
                     <span className="go"><Icon name="arrow" size={16} /></span>
                   </a>
                 ))}
                 <a className="mini mini-more" href="#team">
                   <span className="plus"><Icon name="users" size={18} /></span>
-                  <span><b>{c.moreTeam}</b><small>{c.moreTeamSub}</small></span>
+                  <span><span className="b">{c.moreTeam}</span><small>{c.moreTeamSub}</small></span>
                   <span className="go"><Icon name="plus" size={16} /></span>
                 </a>
               </div>
@@ -275,9 +275,9 @@ export default function HomeView({ lang }) {
           <div className="res-head">
             <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} left />
             <div className="res-sum reveal">
-              <div><b>{lang === 'en' ? '13,391' : '১৩,৩৯১'}</b><span>{lang === 'en' ? 'messages' : 'মেসেজ'}</span></div>
-              <div><b>{lang === 'en' ? '422' : '৪২২'}</b><span>{lang === 'en' ? 'website orders' : 'ওয়েবসাইট অর্ডার'}</span></div>
-              <div><b>$0.03</b><span>{lang === 'en' ? 'lowest per message' : 'সর্বনিম্ন প্রতি মেসেজ'}</span></div>
+              <div><span className="b">{lang === 'en' ? '13,391' : '১৩,৩৯১'}</span><span>{lang === 'en' ? 'messages' : 'মেসেজ'}</span></div>
+              <div><span className="b">{lang === 'en' ? '422' : '৪২২'}</span><span>{lang === 'en' ? 'website orders' : 'ওয়েবসাইট অর্ডার'}</span></div>
+              <div><span className="b">$0.03</span><span>{lang === 'en' ? 'lowest per message' : 'সর্বনিম্ন প্রতি মেসেজ'}</span></div>
             </div>
           </div>
           <div className="res-grid" data-stagger>
@@ -301,7 +301,7 @@ export default function HomeView({ lang }) {
           <div className="photo-stack reveal">
             <img className="tall" src="/office/signboard.webp" alt={lang === 'en' ? 'MOAS BD office signboard' : 'MOAS BD অফিসের সাইনবোর্ড'} width="600" height="800" loading="lazy" />
             <img className="short" src="/office/team-moment.webp" alt={lang === 'en' ? 'MOAS BD team' : 'MOAS BD টিম'} width="400" height="400" loading="lazy" />
-            <div className="badge-card"><b data-count="17" data-suffix="+" data-bn={lang === 'bn' ? '1' : '0'}>{lang === 'en' ? '17+' : '১৭+'}</b><span>{lang === 'en' ? 'full-time team members' : 'জনের ফুল-টাইম টিম'}</span></div>
+            <div className="badge-card"><span className="b" data-count="17" data-suffix="+" data-bn={lang === 'bn' ? '1' : '0'}>{lang === 'en' ? '17+' : '১৭+'}</span><span>{lang === 'en' ? 'full-time team members' : 'জনের ফুল-টাইম টিম'}</span></div>
           </div>
           <div>
             <SecHead left eyebrow={c.whyEyebrow} title={c.whyTitle} />
@@ -352,7 +352,7 @@ export default function HomeView({ lang }) {
             <img className="reveal g3" src="/office/at-work.webp" alt={lang === 'en' ? 'Planning a client campaign' : 'ক্লায়েন্টের ক্যাম্পেইন প্ল্যান'} width="600" height="800" loading="lazy" />
             <div className="reveal g4 office-card">
               <Icon name="pin" size={22} />
-              <b>{lang === 'en' ? `${site.address.street}, ${site.address.city}` : `${site.address.streetBn}, ${site.address.cityBn}`}</b>
+              <span className="b">{lang === 'en' ? `${site.address.street}, ${site.address.city}` : `${site.address.streetBn}, ${site.address.cityBn}`}</span>
               <span>{site.hours[lang]}</span>
               <a className="btn btn-primary btn-sm" href={site.social.googleBusiness} target="_blank" rel="noopener">{lang === 'en' ? 'Get directions' : 'ম্যাপে দেখুন'} <Icon name="arrow" size={14} /></a>
             </div>
@@ -368,7 +368,7 @@ export default function HomeView({ lang }) {
             {brands.map((b) => (
               <div className="brand reveal" key={b.name}>
                 <div className="bimg">{b.img ? <img src={b.img} alt={`${b.name} logo`} loading="lazy" /> : <span className="btxt">{b.name}</span>}</div>
-                <b>{b.name}</b><span>{b.desc[lang]}</span>
+                <span className="b">{b.name}</span><span>{b.desc[lang]}</span>
               </div>
             ))}
           </div>
@@ -381,6 +381,27 @@ export default function HomeView({ lang }) {
           <SecHead eyebrow={c.blogEyebrow} title={c.blogTitle} />
           <div className="post-grid" data-stagger>{posts.map((p) => <PostCard key={p.slug} p={p} lang={lang} />)}</div>
           <div style={{ textAlign: 'center', marginTop: 24 }}><a className="btn btn-ghost" href={href(lang, '/blog')}>{t.allPosts} <Icon name="arrow" size={16} /></a></div>
+        </div>
+      </section>
+
+      {/* ---------------- About MOAS BD (plain text for readers and search engines) ---------------- */}
+      <section className="section about-txt">
+        <div className="container at-grid">
+          <h2 className="h-section reveal">{lang === 'en' ? 'MOAS BD — a digital marketing agency in Bangladesh' : 'MOAS BD — বাংলাদেশের ডিজিটাল মার্কেটিং এজেন্সি'}</h2>
+          <div className="at-copy reveal">
+            {lang === 'en' ? (
+              <>
+                <p>MOAS BD is a digital marketing and branding agency that has been helping Bangladeshi businesses grow online since 2017. Our office is on R.K Mission Road in Mymensingh, and we work with clients in Dhaka and every part of the country.</p>
+                <p>Our main work is Facebook and Instagram advertising, Facebook page makeovers, branding, websites and SEO. Before running any ad, we study the product, the customer and the competitors, then plan the campaign and report the results with Ads Manager screenshots.</p>
+              </>
+            ) : (
+              <>
+                <p>MOAS BD (মোয়াস বিডি) ২০১৭ সাল থেকে বাংলাদেশের ব্যবসাকে অনলাইনে বড় করতে কাজ করছে। আমাদের অফিস ময়মনসিংহের আর.কে মিশন রোডে, আর ঢাকা সহ দেশের প্রায় সব জেলার ক্লায়েন্টের সাথে আমরা অনলাইনে কাজ করি। এ পর্যন্ত ৩৫০০-এর বেশি ক্লায়েন্ট আর ২০০-এর বেশি ব্র্যান্ডের সাথে কাজ করার অভিজ্ঞতা হয়েছে।</p>
+                <p>আমাদের মূল কাজ ফেসবুক ও ইনস্টাগ্রাম অ্যাড, ফেসবুক পেজ মেকওভার, ব্র্যান্ডিং, ওয়েবসাইট তৈরি আর SEO। কোনো অ্যাড চালানোর আগে আমরা প্রোডাক্ট, কাস্টমার আর প্রতিযোগীদের বুঝে নিই, তারপর পরিকল্পনা করে ক্যাম্পেইন চালাই। কাজ শেষে প্রতিটা রেজাল্ট Ads Manager-এর স্ক্রিনশটসহ রিপোর্ট করি, যাতে আপনি নিজের চোখে দেখতে পারেন টাকা কোথায় খরচ হলো আর কী ফল এলো।</p>
+                <p>নতুন উদ্যোক্তা হোক বা প্রতিষ্ঠিত ব্র্যান্ড, ছোট বাজেট দিয়েও আমাদের সাথে শুরু করা যায়। ফেসবুক অ্যাডের প্যাকেজ ৩,২০০ টাকা থেকে শুরু, আর পেজ মেকওভার ৩,৫০০ টাকা থেকে। কোন প্যাকেজ আপনার জন্য ঠিক, তা জানতে WhatsApp-এ পেজের লিংক পাঠালেই আমাদের টিম ফ্রি পরামর্শ দেবে।</p>
+              </>
+            )}
+          </div>
         </div>
       </section>
 

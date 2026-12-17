@@ -46,7 +46,7 @@ export default function PriceSections({ lang = 'bn' }) {
                   <h2>{heads[g.id] ? heads[g.id][en ? 1 : 0] : g.title[lang]}</h2>
                   <p>{g.desc[lang]}</p>
                 </div>
-                <span className="ps-from">{en ? 'From' : 'শুরু'} <b>৳{money(from)}</b></span>
+                <span className="ps-from">{en ? 'From' : 'শুরু'} <span className="b">৳{money(from)}</span></span>
               </div>
               <div className="ps-grid">
                 {g.kind === 'campaign'
@@ -65,9 +65,9 @@ export default function PriceSections({ lang = 'bn' }) {
                           <div className="pc-price">৳{money(price)}</div>
                           <p className="pc-bud"><span>${usd}</span> ad budget · {en ? `${days} days` : `${bnDigits(days)} দিন`}</p>
                           <ul>
-                            <li><span>Reach</span><b>{reach}</b></li>
-                            {g.result && <li><span>{g.result[lang]}</span><b>{res}</b></li>}
-                            <li><span>{en ? 'Best for' : 'যাদের জন্য'}</span><b>{en ? bfEn : bfBn}</b></li>
+                            <li><span>Reach</span><span className="b">{reach}</span></li>
+                            {g.result && <li><span>{g.result[lang]}</span><span className="b">{res}</span></li>}
+                            <li><span>{en ? 'Best for' : 'যাদের জন্য'}</span><span className="b">{en ? bfEn : bfBn}</span></li>
                           </ul>
                           <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${tier[0]} ($${usd})`, price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
                         </article>

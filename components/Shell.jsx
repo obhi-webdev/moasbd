@@ -69,7 +69,7 @@ function Footer({ lang }) {
       <div className="container">
         <div className="f-cta">
           <div>
-            <b>{en ? 'Have a project in mind?' : 'আপনার ব্যবসা নিয়ে কথা বলবেন?'}</b>
+            <span className="b">{en ? 'Have a project in mind?' : 'আপনার ব্যবসা নিয়ে কথা বলবেন?'}</span>
             <span>{en ? 'We usually reply on WhatsApp within minutes.' : 'WhatsApp-এ সাধারণত কয়েক মিনিটেই উত্তর দিই।'}</span>
           </div>
           <a className="btn btn-brand" href={waLink(t.waText)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {site.phoneOfficeDisplay}</a>
@@ -132,15 +132,15 @@ export default function Shell({ lang, path = '/', hasAlt = true, topbar = false,
     <>
       <JsonLd data={orgSchema(lang)} />
       <div className="loader" aria-hidden="true">
-        <img className="llogo" src={lang === 'en' ? '/logo/moas-bd-en.webp' : '/logo/moas-bd-bn.webp'} alt="" width="220" height="52" />
+        <img className="llogo" src={lang === 'en' ? '/logo/moas-bd-en.webp' : '/logo/moas-bd-bn.webp'} alt="MOAS BD" width="220" height="52" />
       </div>
 
       <JsonLd data={websiteSchema(lang)} />
       {topbar && (
         <div className="topbar">
           {lang === 'en'
-            ? <><b>126K+</b> people follow MOAS BD · Ready for your next campaign? <a href={waLink(t.waText)} target="_blank" rel="noopener">Let’s talk</a></>
-            : <><b>১২৬K+</b> মানুষ MOAS BD-কে ফলো করেন · আপনার পরের ক্যাম্পেইন শুরু করতে <a href={waLink(t.waText)} target="_blank" rel="noopener">কথা বলুন</a></>}
+            ? <><span className="b">126K+</span> people follow MOAS BD · Ready for your next campaign? <a href={waLink(t.waText)} target="_blank" rel="noopener">Let’s talk</a></>
+            : <><span className="b">১২৬K+</span> মানুষ MOAS BD-কে ফলো করেন · আপনার পরের ক্যাম্পেইন শুরু করতে <a href={waLink(t.waText)} target="_blank" rel="noopener">কথা বলুন</a></>}
         </div>
       )}
       <Header lang={lang} path={path} hasAlt={hasAlt} />

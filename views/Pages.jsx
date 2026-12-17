@@ -152,7 +152,7 @@ export function AboutView({ lang }) {
           <div className="photo-stack">
             <img className="tall" src="/office/signboard.webp" alt={L(lang, 'MOAS BD অফিসের সাইনবোর্ড, ময়মনসিংহ', 'MOAS BD office signboard, Mymensingh')} width="600" height="800" loading="lazy" />
             <img className="short" src="/office/at-work.webp" alt={L(lang, 'কাজে ব্যস্ত MOAS BD টিম', 'MOAS BD team at work')} width="400" height="400" loading="lazy" />
-            <div className="badge-card"><b>{L(lang, '৯+', '9+')}</b><span>{L(lang, 'বছরের অভিজ্ঞতা', 'years of experience')}</span></div>
+            <div className="badge-card"><span className="b">{L(lang, '৯+', '9+')}</span><span>{L(lang, 'বছরের অভিজ্ঞতা', 'years of experience')}</span></div>
           </div>
         </div>
       </section>
@@ -191,7 +191,7 @@ export function AboutView({ lang }) {
             {brands.map((b) => (
               <div className="brand" key={b.name}>
                 <div className="bimg">{b.img ? <img src={b.img} alt={`${b.name} logo`} loading="lazy" /> : <span className="btxt">{b.name}</span>}</div>
-                <b>{b.name}</b><span>{b.desc[lang]}</span>
+                <span className="b">{b.name}</span><span>{b.desc[lang]}</span>
               </div>
             ))}
           </div>
@@ -263,11 +263,11 @@ export function ContactView({ lang }) {
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container contact-grid">
           <div className="c-cards">
-            <a className="c-card" href={waLink(t.waText)} target="_blank" rel="noopener"><span className="ic wa"><WhatsAppIcon /></span><span><small>{t.officeWa}</small><b>{site.phoneOfficeDisplay}</b></span></a>
-            <a className="c-card" href={waLink(t.waText, site.phoneCeo)} target="_blank" rel="noopener"><span className="ic wa"><WhatsAppIcon /></span><span><small>{t.ceo}</small><b>{site.phoneCeoDisplay}</b></span></a>
-            <a className="c-card" href={`mailto:${site.email}`}><span className="ic"><Icon name="mail" /></span><span><small>{t.email}</small><b>{site.email}</b></span></a>
-            <a className="c-card" href={site.social.googleBusiness} target="_blank" rel="noopener"><span className="ic"><Icon name="pin" /></span><span><small>{t.office}</small><b>{L(lang, `${site.address.streetBn}, ${site.address.cityBn}`, `${site.address.street}, ${site.address.city}`)}</b></span></a>
-            <div className="c-card"><span className="ic"><Icon name="clock" /></span><span><small>{t.hours}</small><b>{site.hours[lang]}</b></span></div>
+            <a className="c-card" href={waLink(t.waText)} target="_blank" rel="noopener"><span className="ic wa"><WhatsAppIcon /></span><span><small>{t.officeWa}</small><span className="b">{site.phoneOfficeDisplay}</span></span></a>
+            <a className="c-card" href={waLink(t.waText, site.phoneCeo)} target="_blank" rel="noopener"><span className="ic wa"><WhatsAppIcon /></span><span><small>{t.ceo}</small><span className="b">{site.phoneCeoDisplay}</span></span></a>
+            <a className="c-card" href={`mailto:${site.email}`}><span className="ic"><Icon name="mail" /></span><span><small>{t.email}</small><span className="b">{site.email}</span></span></a>
+            <a className="c-card" href={site.social.googleBusiness} target="_blank" rel="noopener"><span className="ic"><Icon name="pin" /></span><span><small>{t.office}</small><span className="b">{L(lang, `${site.address.streetBn}, ${site.address.cityBn}`, `${site.address.street}, ${site.address.city}`)}</span></span></a>
+            <div className="c-card"><span className="ic"><Icon name="clock" /></span><span><small>{t.hours}</small><span className="b">{site.hours[lang]}</span></span></div>
           </div>
           <ContactForm lang={lang} />
         </div>
@@ -318,9 +318,9 @@ export function PortfolioView({ lang }) {
               <button type="button" className="btn btn-white" data-proof="/proof/king-store-225-287.webp" data-proof-title="KING Store BD — Ads Manager">{L(lang, 'Ads Manager-এর প্রমাণ দেখুন', 'View Ads Manager proof')} <Icon name="arrow" size={16} /></button>
             </div>
             <div className="ch-nums">
-              <div><b>{L(lang, '১২,৬৮০', '12,680')}</b><span>{L(lang, 'মোট মেসেজ (৩ ক্যাম্পেইন)', 'messages over 3 campaigns')}</span></div>
-              <div><b>$0.03</b><span>{L(lang, 'সর্বনিম্ন খরচ প্রতি মেসেজ', 'lowest cost per message')}</span></div>
-              <div><b>{L(lang, '২ লক্ষ+', '200K+')}</b><span>{L(lang, 'এক ক্যাম্পেইনে রিচ', 'reach in one campaign')}</span></div>
+              <div><span className="b">{L(lang, '১২,৬৮০', '12,680')}</span><span>{L(lang, 'মোট মেসেজ (৩ ক্যাম্পেইন)', 'messages over 3 campaigns')}</span></div>
+              <div><span className="b">$0.03</span><span>{L(lang, 'সর্বনিম্ন খরচ প্রতি মেসেজ', 'lowest cost per message')}</span></div>
+              <div><span className="b">{L(lang, '২ লক্ষ+', '200K+')}</span><span>{L(lang, 'এক ক্যাম্পেইনে রিচ', 'reach in one campaign')}</span></div>
             </div>
           </div>
         </div>
@@ -342,7 +342,7 @@ export function PortfolioView({ lang }) {
             {work.map((w, i) => (
               <figure className={`bento-item reveal b${i % 6}`} key={w.slug}>
                 <img src={`/work/${w.slug}.webp`} alt={`${w.name} — ${L(lang, 'MOAS BD-র ক্লায়েন্টের ফেসবুক পেজের কাজ', 'MOAS BD client work')}`} width="800" height="800" loading="lazy" />
-                <figcaption><span className="bc">{w.cat[lang]}</span><b>{w.name}</b></figcaption>
+                <figcaption><span className="bc">{w.cat[lang]}</span><span className="b">{w.name}</span></figcaption>
               </figure>
             ))}
           </div>

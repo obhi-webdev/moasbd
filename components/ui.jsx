@@ -65,7 +65,7 @@ export function ReviewCard({ r, lang }) {
       <div className="review-head">
         <span className="avatar-init" aria-hidden="true">{[...r.name][0]}</span>
         <div>
-          <b>{r.name}</b>
+          <span className="b">{r.name}</span>
           <small><span className="rec">●</span>{lang === 'en' ? 'recommends MOAS BD' : 'MOAS BD-কে রেকমেন্ড করেছেন'} · {r.role[lang]}</small>
         </div>
       </div>
@@ -148,7 +148,7 @@ export function Stats({ items, lang }) {
           <Tag key={i} className={`stat2 reveal${i === 0 ? ' s-hero' : ''}`} {...props} style={{ '--fill': `${fill[i % 4]}%` }}>
             <svg className="spark" viewBox="0 0 120 48" aria-hidden="true"><path d={sparks[i % 4]} /></svg>
             <span className="si"><Icon name={s.icon} size={20} /></span>
-            <b data-count={s.count} data-suffix={s.suffix} data-bn={lang === 'bn' ? '1' : '0'}>{s.value[lang]}</b>
+            <span className="b" data-count={s.count} data-suffix={s.suffix} data-bn={lang === 'bn' ? '1' : '0'}>{s.value[lang]}</span>
             <span className="sl">{s.label[lang]}</span>
             <span className="sbar" aria-hidden="true"><i /></span>
             <span className="sn">{s.note[lang]}</span>
@@ -182,7 +182,7 @@ export function OrbitStats({ items, lang }) {
     [OR1, 144, <span className="ob-chip ok"><i className="ob-ck">{OIcon.ck}</i>{L('ক্যাম্পেইন লাইভ', 'Campaigns live')}</span>, true],
     [OR1, 125, <span className="ob-tile">{OIcon.fb}<em>↑ {L('৪.৮K', '4.8K')}</em></span>, false],
     [OR1, 108, <span className="ob-tile sm">{OIcon.gg}</span>, true],
-    [OR1, 90, <span className="ob-chip"><img src="/office/signboard.webp" alt="" width="26" height="26" />MOAS BD {L('অফিস', 'office')}</span>, false],
+    [OR1, 90, <span className="ob-chip"><img src="/office/signboard.webp" alt={L('MOAS BD অফিস', 'MOAS BD office')} width="26" height="26" />MOAS BD {L('অফিস', 'office')}</span>, false],
     [OR1, 70, <span className="ob-chip">🏆 {L('২০০+ ব্র্যান্ড তৈরি', '200+ brands built')}</span>, true],
     [OR1, 52, <span className="ob-chip"><Mono ch="U" h={145} />Uunick</span>, false],
     [OR1, 35, <span className="ob-chip">{OIcon.msg}{L('৪,৮১২ মেসেজ', '4,812 messages')}</span>, true],
@@ -212,7 +212,7 @@ export function OrbitStats({ items, lang }) {
           const shown = s.value[lang].replace(/[+K]$/, '');
           return (
             <Tag key={i} className="ob-num" {...props}>
-              <b><span data-count={s.count} data-bn={en ? '0' : '1'}>{shown}</span><i>{s.suffix}</i></b>
+              <span className="b"><span data-count={s.count} data-bn={en ? '0' : '1'}>{shown}</span><i>{s.suffix}</i></span>
               <small>{s.label[lang]}</small>
             </Tag>
           );
@@ -259,16 +259,16 @@ export function ResultCard({ r, lang, name }) {
     <button type="button" className="res2 reveal" data-proof={r.proof} data-proof-title={title}>
       <span className="r2-top">
         <span className="r2-mono" style={{ background: `hsl(${h} 85% 93%)`, color: `hsl(${h} 70% 36%)` }}>{[...name][0]}</span>
-        <span className="r2-who"><b>{name}</b><small>{r.ind[lang]}</small></span>
+        <span className="r2-who"><span className="b">{name}</span><small>{r.ind[lang]}</small></span>
         <span className="r2-badge"><i />Ads Manager</span>
       </span>
       <span className="r2-val">{r.value[lang]}</span>
       <span className="r2-metric">{r.metric[lang]}</span>
       <span className="r2-figs">
-        <span><small>{en ? 'Cost' : 'খরচ'}</small><b>{r.cost[lang]}</b></span>
-        <span><small>{en ? 'Details' : 'বিস্তারিত'}</small><b>{r.extra[lang]}</b></span>
+        <span><small>{en ? 'Cost' : 'খরচ'}</small><span className="b">{r.cost[lang]}</span></span>
+        <span><small>{en ? 'Details' : 'বিস্তারিত'}</small><span className="b">{r.extra[lang]}</span></span>
       </span>
-      <span className="r2-shot"><img src={r.proof} alt="" loading="lazy" /></span>
+      <span className="r2-shot"><img src={r.proof} alt={`${name} — Ads Manager ${en ? 'screenshot' : 'স্ক্রিনশট'}`} loading="lazy" /></span>
       <span className="r2-cta"><Icon name="camera" size={15} />{en ? 'View the real screenshot' : 'আসল স্ক্রিনশট দেখুন'}<Icon name="arrow" size={14} /></span>
     </button>
   );
@@ -283,7 +283,7 @@ export function TeamSection({ team, members, lang }) {
         {team.map((m, i) => (
           <figure className={`member reveal${i === 1 ? ' mid' : ''}`} key={m.name} style={{ margin: 0 }}>
             <img src={m.img} alt={`${m.name} — ${m.role[lang]}, MOAS BD`} width="600" height="800" loading="lazy" />
-            <figcaption className="member-info"><span className="role">{m.role[lang]}</span><b>{m.name}</b><q>{m.quote}</q></figcaption>
+            <figcaption className="member-info"><span className="role">{m.role[lang]}</span><span className="b">{m.name}</span><q>{m.quote}</q></figcaption>
           </figure>
         ))}
       </div>
@@ -296,7 +296,7 @@ export function TeamSection({ team, members, lang }) {
           <div className="crew-banner">
             <img src="/office/team-moment.webp" alt={en ? 'MOAS BD team at the office' : 'অফিসে MOAS BD টিম'} width="1400" height="1050" loading="lazy" />
             <div>
-              <b>{en ? 'Team MOAS BD' : 'টিম MOAS BD'}</b>
+              <span className="b">{en ? 'Team MOAS BD' : 'টিম MOAS BD'}</span>
               <p>{en ? 'Strategists, designers, video editors, developers and support — the people who run your campaigns every day.' : 'স্ট্র্যাটেজিস্ট, ডিজাইনার, ভিডিও এডিটর, ডেভেলপার আর সাপোর্ট টিম — যারা প্রতিদিন আপনার ক্যাম্পেইন সামলান।'}</p>
             </div>
           </div>
@@ -305,7 +305,7 @@ export function TeamSection({ team, members, lang }) {
             {members.map((m) => (
               <div className="crew-card" key={m.name}>
                 {m.img ? <img src={m.img} alt={m.name} width="88" height="88" loading="lazy" /> : <span className="crew-mono">{[...m.name][0]}</span>}
-                <b>{m.name}</b>
+                <span className="b">{m.name}</span>
                 <small>{m.role[lang]}</small>
               </div>
             ))}
