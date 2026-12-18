@@ -8,6 +8,7 @@ import { breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from '../li
 import Shell, { JsonLd } from '../components/Shell';
 import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, num, ResultCard, TeamSection, Stats } from '../components/ui';
 import PriceSections, { PriceNav, allGroups } from '../components/PriceSections';
+import { RateGroup, RateNav, CallBanner } from '../components/RateCards';
 import PriceChart from '../components/PriceChart';
 import { DOLLAR_RATE, priceGroups } from '../data/pricing';
 import { Icon, WhatsAppIcon } from '../components/Icons';
@@ -31,13 +32,22 @@ export function ServicesView({ lang }) {
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container"><div className="svc-grid">{services.map((s) => <ServiceCard key={s.slug} s={s} lang={lang} />)}</div></div>
       </section>
+      <section className="section rate-intro">
+        <div className="container">
+          <SecHead eyebrow={L(lang, 'ওয়েবসাইট · সফটওয়্যার · ভিডিও', 'Websites · Software · Video')} title={L(lang, 'বানানোর কাজের প্যাকেজ ও দাম', 'Build packages & prices')} lead={L(lang, 'ওয়েবসাইট ৳২০,০০০ থেকে, সফটওয়্যার ৳৩০,০০০ থেকে, ভিডিও কনটেন্ট ৳৫,০০০ থেকে। যেকোনো প্যাকেজে ক্লিক করে WhatsApp-এ কোটেশন নিন।', 'Websites from ৳20,000, software from ৳30,000, video content from ৳5,000. Tap any package to get a quote on WhatsApp.')} />
+          <RateNav lang={lang} />
+        </div>
+      </section>
+      <RateGroup id="website" lang={lang} />
+      <RateGroup id="software" lang={lang} />
+      <RateGroup id="video" lang={lang} />
       <section className="section section-soft">
         <div className="container">
           <SecHead eyebrow={ui[lang].process} title={L(lang, 'চার ধাপে কাজ শুরু', 'Get started in four steps')} />
           <div className="steps">{process[lang].map((s) => <div className="step" key={s.t}><h3>{s.t}</h3><p>{s.d}</p></div>)}</div>
         </div>
       </section>
-      <CtaBand lang={lang} />
+      <CallBanner lang={lang} />
     </Shell>
   );
 }
@@ -101,6 +111,9 @@ export function ServiceView({ lang, slug }) {
           </div>
         </section>
       )}
+      {slug === 'web-development' && <RateGroup id="website" lang={lang} compact />}
+      {slug === 'web-development' && <RateGroup id="software" lang={lang} compact />}
+      {slug === 'content-creation' && <RateGroup id="video" lang={lang} compact />}
       <FaqCta lang={lang} items={d.faqs} title={L(lang, `${d.name} নিয়ে সাধারণ প্রশ্ন`, `${d.name} — FAQs`)} />
 
       {relPosts.length > 0 && (

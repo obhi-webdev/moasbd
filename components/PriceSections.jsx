@@ -1,4 +1,4 @@
-import { priceGroups, otherGroups, TIERS, DOLLAR_RATE, priceNote } from '../data/pricing';
+import { priceGroups, otherGroups, buildGroups, TIERS, DOLLAR_RATE, priceNote } from '../data/pricing';
 import { site } from '../data/site';
 
 // Every package type as its own section (no tabs), so visitors can scroll through all of them
@@ -17,9 +17,12 @@ const heads = {
   followers: ['ফেসবুক পেজ ফলোয়ার ক্যাম্পেইন প্যাকেজ', 'Facebook follower campaign packages'],
   contract: ['মাসিক কন্ট্রাক্ট প্যাকেজ (রিটেইনার)', 'Monthly contract packages'],
   consultancy: ['বিজনেস কনসালটেন্সি প্যাকেজ', 'Business consultancy packages'],
+  website: ['ওয়েবসাইট ডেভেলপমেন্ট প্যাকেজ ও দাম', 'Website development packages'],
+  software: ['সফটওয়্যার ডেভেলপমেন্ট প্যাকেজ ও দাম', 'Software development packages'],
+  video: ['ভিডিও কনটেন্ট ও স্টুডিও ভাড়ার দাম', 'Video content & studio rates'],
 };
 
-export const allGroups = () => [...priceGroups.map((g) => ({ ...g, kind: 'campaign' })), ...otherGroups.map((g) => ({ ...g, kind: 'cards' }))];
+export const allGroups = () => [...priceGroups.map((g) => ({ ...g, kind: 'campaign' })), ...otherGroups.map((g) => ({ ...g, kind: 'cards' })), ...buildGroups.map((g) => ({ ...g, kind: 'cards' }))];
 
 export function PriceNav({ lang }) {
   return (
@@ -31,8 +34,8 @@ export function PriceNav({ lang }) {
 
 export default function PriceSections({ lang = 'bn' }) {
   const en = lang === 'en';
-  const ask = (name, price) =>
-    en ? `Hi MOAS BD, I'd like the ${name} (৳${money(price)}).` : `আসসালামু আলাইকুম, আমি ${name} (৳${money(price)}) প্যাকেজটি নিতে চাই।`;
+  const ask = (name, price, label) =>
+    en ? `Hi MOAS BD, I'd like the ${name} (${label || '৳' + money(price)}).` : `আসসালামু আলাইকুম, আমি ${name} (${label || '৳' + money(price)}) প্যাকেজটি নিতে চাই।`;
   return (
     <div className="ps">
       {allGroups().map((g, gi) => {
@@ -79,9 +82,9 @@ export default function PriceSections({ lang = 'bn' }) {
                           <div><h3>{it.name[lang]}</h3><small>{it.sub[lang]}</small></div>
                           {it.hot && it.badge ? <span className="pc-badge">{it.badge[lang]}</span> : null}
                         </div>
-                        <div className="pc-price">৳{money(it.price)}</div>
+                        <div className="pc-price">{it.priceLabel ? it.priceLabel[lang] : `৳${money(it.price)}`}</div>
                         <ul className="pc-feats">{it.features[lang].map((f) => <li key={f}><i aria-hidden="true">✓</i>{f}</li>)}</ul>
-                        <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${it.name[lang]}`, it.price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+                        <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${it.name[lang]}`, it.price, it.priceLabel && it.priceLabel[lang]))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
                       </article>
                     ))}
               </div>

@@ -136,3 +136,61 @@ export const otherGroups = [
     ],
   },
 ];
+
+// ---------- Website, software and video packages (also shown as rate cards on /services) ----------
+// priceLabel overrides the plain "৳price" text when a range or "from" price is needed.
+const f = (bn, en) => ({ bn, en });
+export const buildGroups = [
+  {
+    id: 'website',
+    icon: 'code',
+    title: f('ওয়েবসাইট ডেভেলপমেন্ট', 'Website development'),
+    headline: f(['আপনার ব্যবসার জন্য', 'প্রফেশনাল ওয়েবসাইট'], ['A professional website', 'for your business']),
+    desc: f('ল্যান্ডিং পেজ থেকে বড় ই-কমার্স ও গ্যাজেট শপ। React, Next.js, Node.js ও Laravel-এর লেটেস্ট ভার্সনে, প্রফেশনাল UI আর মোবাইল-ফ্রেন্ডলি ডিজাইনে।', 'From landing pages to large e-commerce and gadget shops, built on the latest React, Next.js, Node.js and Laravel with a professional, mobile-first UI.'),
+    perks: f(['প্রফেশনাল UI ডিজাইন', 'মোবাইল-ফ্রেন্ডলি ও দ্রুত', 'SEO ও Meta Pixel সেটআপ'], ['Professional UI design', 'Fast & mobile-friendly', 'SEO & Meta Pixel setup']),
+    tech: ['React', 'Next.js', 'Node.js', 'Laravel', 'Tailwind CSS', 'MongoDB', 'MySQL'],
+    items: [
+      { name: f('ল্যান্ডিং পেজ', 'Landing page'), sub: f('প্রোডাক্ট বা অফারের সেলস পেজ', 'Sales page for a product or offer'), price: 20000, priceLabel: f('৳২০,০০০ থেকে', 'From ৳20,000'), key: f('১টি সেলস পেজ', '1 sales page'), features: f(['ক্যাশ-অন-ডেলিভারি অর্ডার ফর্ম', 'Meta Pixel ও কনভারসন ট্র্যাকিং', 'মোবাইলে দ্রুত লোড', 'ফেসবুক অ্যাডের জন্য তৈরি'], ['Cash-on-delivery order form', 'Meta Pixel & conversion tracking', 'Fast on mobile', 'Built for Facebook ads']) },
+      { name: f('বিজনেস ওয়েবসাইট', 'Business website'), sub: f('কোম্পানি, সার্ভিস ও এজেন্সির জন্য', 'For companies, services & agencies'), price: 25000, priceLabel: f('৳২৫,০০০ থেকে', 'From ৳25,000'), key: f('৫–৮টি পেজ', '5–8 pages'), features: f(['সার্ভিস, পোর্টফোলিও ও যোগাযোগ পেজ', 'WhatsApp ও কন্টাক্ট ফর্ম', 'SEO ও Google Search Console', 'বাংলা-ইংরেজি দুই ভাষা (ঐচ্ছিক)'], ['Services, portfolio & contact pages', 'WhatsApp & contact form', 'SEO & Google Search Console', 'Bangla + English (optional)']) },
+      { name: f('প্রতিষ্ঠানের ওয়েবসাইট', 'Institution website'), sub: f('স্কুল, কলেজ, কোচিং ও ক্লিনিক', 'Schools, colleges, coaching & clinics'), price: 30000, priceLabel: f('৳৩০,০০০ থেকে', 'From ৳30,000'), key: f('অ্যাডমিন প্যানেলসহ', 'With admin panel'), features: f(['নোটিশ বোর্ড ও ইভেন্ট', 'গ্যালারি ও শিক্ষক/ডাক্তারের প্রোফাইল', 'ভর্তি বা অ্যাপয়েন্টমেন্ট ফর্ম', 'নিজে আপডেট করার অ্যাডমিন'], ['Notice board & events', 'Gallery & staff profiles', 'Admission or appointment form', 'Self-service admin']) },
+      { name: f('ই-কমার্স ওয়েবসাইট', 'E-commerce website'), sub: f('অনলাইন শপ ও ব্র্যান্ড স্টোর', 'Online shops & brand stores'), price: 40000, priceLabel: f('৳৪০,০০০ থেকে', 'From ৳40,000'), hot: true, badge: f('সবচেয়ে জনপ্রিয়', 'Most popular'), key: f('সম্পূর্ণ অনলাইন শপ', 'Complete online shop'), features: f(['প্রোডাক্ট, কার্ট ও চেকআউট', 'অর্ডার ম্যানেজমেন্ট অ্যাডমিন', 'ক্যাশ-অন-ডেলিভারি ও অনলাইন পেমেন্ট', 'কুপন ও ডিসকাউন্ট', 'Meta Pixel ও Conversions API'], ['Products, cart & checkout', 'Order management admin', 'Cash on delivery & online payment', 'Coupons & discounts', 'Meta Pixel & Conversions API']) },
+      { name: f('গ্যাজেট ও ইলেকট্রনিক্স শপ', 'Gadget & electronics shop'), sub: f('বড় ক্যাটালগের দোকানের জন্য', 'For large catalogues'), price: 55000, priceLabel: f('৳৫৫,০০০ থেকে', 'From ৳55,000'), key: f('বড় ক্যাটালগ ও ভ্যারিয়েন্ট', 'Large catalogue & variants'), features: f(['রং, স্টোরেজ ও মডেল ভ্যারিয়েন্ট', 'স্পেসিফিকেশন ও তুলনা', 'ব্র্যান্ড ও দামের ফিল্টার', 'স্টক ম্যানেজমেন্ট'], ['Colour, storage & model variants', 'Specs & comparison', 'Brand & price filters', 'Stock management']) },
+      { name: f('কাস্টম ওয়েব অ্যাপ', 'Custom web app'), sub: f('মাল্টি-ভেন্ডর, বুকিং বা নিজস্ব প্ল্যাটফর্ম', 'Multi-vendor, booking or your own platform'), price: 80000, priceLabel: f('৳৮০,০০০ – ১,০০,০০০+', '৳80,000 – 1,00,000+'), key: f('সম্পূর্ণ কাস্টম', 'Fully custom'), features: f(['ইউজার ও ভেন্ডর প্যানেল', 'API ও পেমেন্ট ইন্টিগ্রেশন', 'রিপোর্ট ও ড্যাশবোর্ড', 'স্কেলেবল আর্কিটেকচার'], ['User & vendor panels', 'API & payment integrations', 'Reports & dashboards', 'Scalable architecture']) },
+    ],
+    note: f('চূড়ান্ত দাম ফিচার আর পেজের সংখ্যা অনুযায়ী ঠিক হয়। ডোমেইন, হোস্টিং ও মাসিক মেইনটেন্যান্স আলোচনা সাপেক্ষে।', 'Final price depends on features and pages. Domain, hosting and maintenance are discussed separately.'),
+  },
+  {
+    id: 'software',
+    icon: 'chart',
+    title: f('সফটওয়্যার ডেভেলপমেন্ট', 'Software development'),
+    headline: f(['ব্যবসার কাজ সহজ করার', 'নিজস্ব সফটওয়্যার'], ['Software that makes', 'your business run easier']),
+    desc: f('বিলিং, POS, অ্যাটেনডেন্স, স্কুল ম্যানেজমেন্ট থেকে আপনার নির্দিষ্ট সমস্যার সমাধানের সফটওয়্যার। আমাদের তৈরি রেডি সফটওয়্যার কিনতে পারেন, অথবা প্রয়োজন অনুযায়ী বানিয়ে নিতে পারেন।', 'Billing, POS, attendance, school management or software for your specific problem. Buy one of our ready-made products or get one built for you.'),
+    perks: f(['রেডি অথবা কাস্টম', 'ট্রেনিং ও সাপোর্ট', 'আপনার ডেটা আপনার নিয়ন্ত্রণে'], ['Ready-made or custom', 'Training & support', 'Your data stays yours']),
+    tech: ['React', 'Node.js', 'Laravel', 'MySQL', 'MongoDB', 'REST API'],
+    items: [
+      { name: f('বিলিং ও ইনভয়েস সফটওয়্যার', 'Billing & invoice software'), sub: f('দোকান, এজেন্সি ও সার্ভিস ব্যবসা', 'Shops, agencies & services'), price: 30000, priceLabel: f('৳৩০,০০০ থেকে', 'From ৳30,000'), key: f('ইনভয়েস ও হিসাব', 'Invoices & accounts'), features: f(['ইনভয়েস তৈরি ও প্রিন্ট', 'কাস্টমার ও বকেয়া হিসাব', 'দৈনিক ও মাসিক রিপোর্ট'], ['Create & print invoices', 'Customers & dues', 'Daily & monthly reports']) },
+      { name: f('POS সফটওয়্যার', 'POS software'), sub: f('দোকান, রেস্টুরেন্ট ও ফার্মেসি', 'Shops, restaurants & pharmacies'), price: 40000, priceLabel: f('৳৪০,০০০ থেকে', 'From ৳40,000'), hot: true, badge: f('সবচেয়ে জনপ্রিয়', 'Most popular'), key: f('বিক্রি, স্টক ও রিপোর্ট', 'Sales, stock & reports'), features: f(['দ্রুত বিক্রি ও রসিদ প্রিন্ট', 'বারকোড ও স্টক ম্যানেজমেন্ট', 'একাধিক ব্রাঞ্চ ও কর্মী', 'লাভ-ক্ষতির রিপোর্ট'], ['Fast checkout & receipts', 'Barcode & stock management', 'Multiple branches & staff', 'Profit & loss reports']) },
+      { name: f('অ্যাটেনডেন্স ও পে-রোল', 'Attendance & payroll'), sub: f('অফিস, কারখানা ও প্রতিষ্ঠান', 'Offices, factories & institutions'), price: 40000, priceLabel: f('৳৪০,০০০ থেকে', 'From ৳40,000'), key: f('হাজিরা থেকে বেতন', 'Attendance to salary'), features: f(['দৈনিক হাজিরা ও ছুটি', 'বেতন হিসাব ও স্লিপ', 'কর্মীভিত্তিক রিপোর্ট'], ['Daily attendance & leave', 'Salary calculation & slips', 'Per-employee reports']) },
+      { name: f('ইনভেন্টরি ও অ্যাকাউন্টস', 'Inventory & accounts'), sub: f('পাইকারি, ডিস্ট্রিবিউটর ও গুদাম', 'Wholesale, distributors & warehouses'), price: 50000, priceLabel: f('৳৫০,০০০ থেকে', 'From ৳50,000'), key: f('মাল ও টাকার হিসাব', 'Stock & money'), features: f(['ক্রয়, বিক্রয় ও স্টক', 'সাপ্লায়ার ও কাস্টমার লেজার', 'খরচ ও লাভের হিসাব'], ['Purchases, sales & stock', 'Supplier & customer ledgers', 'Expenses & profit']) },
+      { name: f('স্কুল ম্যানেজমেন্ট সফটওয়্যার', 'School management software'), sub: f('স্কুল, কলেজ, মাদ্রাসা ও কোচিং', 'Schools, colleges, madrasas & coaching'), price: 60000, priceLabel: f('৳৬০,০০০ থেকে', 'From ৳60,000'), key: f('পুরো প্রতিষ্ঠান এক জায়গায়', 'Whole institution in one place'), features: f(['শিক্ষার্থী ভর্তি ও তথ্য', 'হাজিরা, ফি ও রেজাল্ট', 'অভিভাবকদের SMS (ঐচ্ছিক)', 'শিক্ষক ও কর্মীর তথ্য'], ['Admissions & student records', 'Attendance, fees & results', 'SMS to parents (optional)', 'Teacher & staff records']) },
+      { name: f('কাস্টম বিজনেস সফটওয়্যার', 'Custom business software'), sub: f('আপনার নির্দিষ্ট সমস্যার সমাধান', 'Built around your specific problem'), price: 100000, priceLabel: f('৳১,০০,০০০ – ২,০০,০০০', '৳1,00,000 – 2,00,000'), key: f('সম্পূর্ণ কাস্টম', 'Fully custom'), features: f(['প্রয়োজন বিশ্লেষণ ও পরিকল্পনা', 'নিজস্ব ফিচার ও রিপোর্ট', 'একাধিক ইউজার ও রোল', 'ডেটা ব্যাকআপ'], ['Requirement analysis & planning', 'Custom features & reports', 'Multiple users & roles', 'Data backups']) },
+    ],
+    note: f('সফটওয়্যারের দাম ৳৩০,০০০ থেকে ২,০০,০০০ টাকার মধ্যে, ফিচার অনুযায়ী। ইনস্টলেশন, ট্রেনিং আর সাপোর্টের শর্ত চুক্তিতে লেখা থাকে।', 'Software ranges from ৳30,000 to ৳2,00,000 depending on features. Installation, training and support terms are written into the agreement.'),
+  },
+  {
+    id: 'video',
+    icon: 'video',
+    title: f('ভিডিও কনটেন্ট ও স্টুডিও', 'Video content & studio'),
+    headline: f(['প্রফেশনাল ভিডিও,', 'নিজস্ব স্টুডিওতে'], ['Professional video,', 'in our own studio']),
+    desc: f('ময়মনসিংহে MOAS Creative স্টুডিও। শুধু স্টুডিও ভাড়া নিতে পারেন, অথবা ক্যামেরা, মডেল, শুট আর এডিট সব আমাদের হাতে দিতে পারেন।', 'MOAS Creative studio in Mymensingh. Rent the studio, or hand us everything: camera, model, shoot and edit.'),
+    perks: f(['নিজস্ব স্টুডিও', 'ক্যামেরা, মডেল ও এডিটর', 'অ্যাডের জন্য তৈরি কনটেন্ট'], ['Our own studio', 'Camera, model & editor', 'Content made for ads']),
+    tech: [],
+    items: [
+      { name: f('স্টুডিও ভাড়া', 'Studio rent'), sub: f('নিজের টিম নিয়ে শুট করতে', 'Shoot with your own team'), price: 1000, priceLabel: f('৳১,০০০ – ৩,০০০ / দিন', '৳1,000 – 3,000 / day'), key: f('সারাদিনের জন্য', 'Full day'), features: f(['সারাদিন স্টুডিও ব্যবহার', 'নিজের ক্যামেরা ও টিম আনতে পারবেন', 'আগে থেকে বুকিং'], ['Studio for the full day', 'Bring your own camera & crew', 'Advance booking']) },
+      { name: f('প্রফেশনাল কনটেন্ট', 'Professional content'), sub: f('ক্যামেরা, মডেল, শুট ও এডিট আমাদের', 'Camera, model, shoot & edit by us'), price: 5000, priceLabel: f('৳৫,০০০ / মিনিট', '৳5,000 / minute'), hot: true, badge: f('সবচেয়ে জনপ্রিয়', 'Most popular'), key: f('প্রতি ১ মিনিটের কনটেন্ট', 'Per 1-minute content'), features: f(['আমাদের ক্যামেরা ও গ্যাজেট', 'আমাদের মডেল', 'শুট, এডিট ও ক্যাপশন', 'রিলস ও অ্যাডের মাপে ফাইল'], ['Our camera & gear', 'Our model', 'Shoot, edit & captions', 'Files sized for Reels & ads']) },
+      { name: f('প্রোগ্রাম ও ইভেন্ট কভারেজ', 'Program & event coverage'), sub: f('অনুষ্ঠান, সেমিনার ও কর্পোরেট ইভেন্ট', 'Events, seminars & corporate programs'), price: 10000, priceLabel: f('৳১০,০০০ – ২০,০০০', '৳10,000 – 20,000'), key: f('পুরো অনুষ্ঠান', 'Full program'), features: f(['ভিডিও ও ছবি কভারেজ', 'হাইলাইট ভিডিও এডিট', 'সোশ্যাল মিডিয়ার জন্য ছোট ক্লিপ'], ['Video & photo coverage', 'Edited highlight video', 'Short clips for social media']) },
+      { name: f('TVC বিজ্ঞাপন', 'TVC advertisement'), sub: f('টিভি ও অনলাইনের বিজ্ঞাপনচিত্র', 'TV & online commercials'), price: 20000, priceLabel: f('৳২০,০০০ থেকে', 'From ৳20,000'), key: f('স্ক্রিপ্ট থেকে ফাইনাল', 'Script to final cut'), features: f(['কনসেপ্ট ও স্ক্রিপ্ট', 'শুট ও প্রোডাকশন', 'এডিট, মিউজিক ও কালার', 'বিভিন্ন মাপে এক্সপোর্ট'], ['Concept & script', 'Shoot & production', 'Edit, music & colour', 'Exported in all sizes']) },
+    ],
+    note: f('স্টুডিও ভাড়ার দাম সময় ও প্রয়োজন অনুযায়ী ৳১,০০০ থেকে ৳৩,০০০। বড় প্রজেক্টের দাম আলোচনা করে ঠিক হয়।', 'Studio rent is ৳1,000–3,000 depending on time and needs. Larger projects are quoted after a discussion.'),
+  },
+];

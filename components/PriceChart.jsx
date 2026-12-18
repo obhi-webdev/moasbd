@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { priceGroups, otherGroups, TIERS, DOLLAR_RATE, priceNote } from '../data/pricing';
+import { priceGroups, otherGroups, buildGroups, TIERS, DOLLAR_RATE, priceNote } from '../data/pricing';
 import { site } from '../data/site';
 
 const bnDigits = (s) => String(s).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
@@ -9,12 +9,12 @@ const money = (n) => n.toLocaleString('en-IN');
 // One chart for every package. Campaign tabs show 8 dollar tiers; the rest show fixed-price cards.
 export default function PriceChart({ lang = 'bn', initial = 'message' }) {
   const en = lang === 'en';
-  const tabs = [...priceGroups.map((g) => ({ ...g, kind: 'campaign' })), ...otherGroups.map((g) => ({ ...g, kind: 'cards' }))];
+  const tabs = [...priceGroups.map((g) => ({ ...g, kind: 'campaign' })), ...otherGroups.map((g) => ({ ...g, kind: 'cards' })), ...buildGroups.map((g) => ({ ...g, kind: 'cards' }))];
   const [tab, setTab] = useState(initial);
   const g = tabs.find((x) => x.id === tab) || tabs[0];
   const wa = (text) => `https://wa.me/${site.phoneOffice.replace('+', '')}?text=${encodeURIComponent(text)}`;
-  const ask = (name, price) =>
-    en ? `Hi MOAS BD, I'd like the ${name} (৳${money(price)}).` : `আসসালামু আলাইকুম, আমি ${name} (৳${money(price)}) প্যাকেজটি নিতে চাই।`;
+  const ask = (name, price, label) =>
+    en ? `Hi MOAS BD, I'd like the ${name} (${label || '৳' + money(price)}).` : `আসসালামু আলাইকুম, আমি ${name} (${label || '৳' + money(price)}) প্যাকেজটি নিতে চাই।`;
 
   return (
     <div className="pc-wrap">
@@ -61,9 +61,9 @@ export default function PriceChart({ lang = 'bn', initial = 'message' }) {
                   <div><span className="b">{it.name[lang]}</span><small>{it.sub[lang]}</small></div>
                   {it.hot && it.badge ? <span className="pc-badge">{it.badge[lang]}</span> : null}
                 </div>
-                <div className="pc-price">৳{money(it.price)}</div>
+                <div className="pc-price">{it.priceLabel ? it.priceLabel[lang] : `৳${money(it.price)}`}</div>
                 <ul className="pc-feats">{it.features[lang].map((f) => <li key={f}><i aria-hidden="true">✓</i>{f}</li>)}</ul>
-                <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${it.name[lang]}`, it.price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+                <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${it.name[lang]}`, it.price, it.priceLabel && it.priceLabel[lang]))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
               </article>
             ))}
       </div>
