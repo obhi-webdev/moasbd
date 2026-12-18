@@ -415,6 +415,7 @@ export function BlogPostView({ lang, slug }) {
             if (b.ul) return <ul key={i}>{b.ul.map((x) => <li key={x}>{x}</li>)}</ul>;
             if (b.ol) return <ol key={i}>{b.ol.map((x) => <li key={x}>{x}</li>)}</ol>;
             if (b.tip) return <div className="tip" key={i}>{b.tip}</div>;
+            if (b.links) return <ul className="art-links" key={i}>{b.links.map((x) => <li key={x.href}><a href={href(lang, x.href)}>{x.t}</a></li>)}</ul>;
             return <p key={i}>{b.p}</p>;
           })}
           {p.faqs && (
@@ -505,6 +506,14 @@ export function LocationView({ lang, slug }) {
           <div className="svc-grid">{services.map((s) => <ServiceCard key={s.slug} s={s} lang={lang} />)}</div>
         </div>
       </section>
+      {lang === 'bn' && slug === 'mymensingh' && (
+        <section className="section" style={{ paddingBottom: 0 }}>
+          <div className="container">
+            <SecHead eyebrow="ব্লগ" title="ময়মনসিংহের ব্যবসার জন্য গাইড" />
+            <div className="post-grid">{postsBn.filter((p) => p.cat === 'ময়মনসিংহ').slice(0, 3).map((p) => <PostCard key={p.slug} p={p} lang={lang} />)}</div>
+          </div>
+        </section>
+      )}
       <FaqCta lang={lang} items={d.faqs} title={ui[lang].faqTitle} />
     </Shell>
   );

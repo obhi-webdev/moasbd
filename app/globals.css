@@ -1128,3 +1128,8 @@ a.ob-num:hover { transform: translateY(-3px); }
 .r2-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1ebe5; }
 .r2-cost { font-size: 14px; font-weight: 600; color: #15803d; }
 .r2-cta { margin-top: 0; font-size: 13.5px; }
+.art-links { list-style: none; display: grid; gap: 8px; margin: 14px 0 22px; padding: 0; }
+.art-links li { padding: 0; }
+.art-links li::before { content: none; }
+.art-links a { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-weight: 600; color: var(--brand-600, #e14e00); }
+.art-links a:hover { border-color: var(--brand); }
