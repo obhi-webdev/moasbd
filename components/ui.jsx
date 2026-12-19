@@ -314,3 +314,64 @@ export function TeamSection({ team, members, lang }) {
     </>
   );
 }
+
+// ---------- Home results: one featured result + compact list (replaces the 6-card grid on home) ----------
+export function ResultsBoard({ items, lang, nameOf, moreHref }) {
+  const en = lang === 'en';
+  const [top, ...rest] = items;
+  const topName = nameOf(top);
+  const t = (r, n) => `${n} — ${r.value[lang]} ${r.metric[lang]} (${r.cost[lang]})`;
+  return (
+    <div className="rb reveal">
+      <button type="button" className="rb-hero" data-proof={top.proof} data-proof-title={t(top, topName)}>
+        <span className="rb-live"><i />{en ? 'Meta Ads Manager data' : 'Meta Ads Manager-এর ডেটা'}</span>
+        <span className="rb-client"><span className="b">{topName}</span><small>{top.ind[lang]}</small></span>
+        <span className="rb-big">{top.value[lang]}</span>
+        <span className="rb-metric">{top.metric[lang]}</span>
+        <span className="rb-bars" aria-hidden="true">{[38, 52, 46, 64, 58, 72, 80, 76, 92, 100].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${i * 60}ms` }} />)}</span>
+        <span className="rb-chips"><span>{top.cost[lang]}</span><span>{top.extra[lang]}</span></span>
+        <span className="rb-see"><Icon name="camera" size={16} />{en ? 'View screenshot' : 'স্ক্রিনশট দেখুন'}<Icon name="arrow" size={14} stroke={2.2} /></span>
+      </button>
+      <div className="rb-list">
+        {rest.map((r, i) => {
+          const n = nameOf(r);
+          const h = resHue(n);
+          return (
+            <button type="button" key={i} className={`rb-row${i > 2 ? ' m-hide' : ''}`} data-proof={r.proof} data-proof-title={t(r, n)}>
+              <span className="rb-mono" style={{ background: `hsl(${h} 85% 93%)`, color: `hsl(${h} 70% 34%)` }}>{[...n][0]}</span>
+              <span className="rb-who"><span className="b">{n}</span><small>{r.metric[lang]}</small></span>
+              <span className="rb-num"><span className="b">{r.value[lang]}</span><small>{r.cost[lang]}</small></span>
+              <span className="rb-go" aria-hidden="true"><Icon name="arrow" size={14} stroke={2.2} /></span>
+            </button>
+          );
+        })}
+        <a className="rb-more" href={moreHref}>{en ? 'See all results in our portfolio' : 'পোর্টফোলিওতে সব ফলাফল দেখুন'}<Icon name="arrow" size={14} stroke={2.2} /></a>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Home process: dark timeline ----------
+const procIcons = ['chat', 'target', 'sparkle', 'chart'];
+export function ProcessFlow({ steps, lang, tags }) {
+  const en = lang === 'en';
+  return (
+    <div className="pf">
+      <ol className="pf-list" data-stagger>
+        {steps.map((s, i) => (
+          <li className="pf-step reveal" key={s.t}>
+            <span className="pf-node"><Icon name={procIcons[i % 4]} size={20} /></span>
+            <span className="pf-no">{en ? `Step 0${i + 1}` : `ধাপ ০${'১২৩৪'[i]}`}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            {tags && tags[i] && <span className="pf-tag">{tags[i]}</span>}
+          </li>
+        ))}
+      </ol>
+      <div className="pf-cta reveal">
+        <p>{en ? 'The first step is free. Tell us about your business on WhatsApp.' : 'প্রথম ধাপটা ফ্রি। WhatsApp-এ আপনার ব্যবসার কথা জানান।'}</p>
+        <a className="btn pf-btn" href={waLink(en ? 'Hi MOAS BD, I would like a free consultation.' : 'আসসালামু আলাইকুম, আমি ফ্রি আলোচনা করতে চাই।')} target="_blank" rel="noopener"><WhatsAppIcon size={18} />{en ? 'Start on WhatsApp' : 'WhatsApp-এ শুরু করুন'}</a>
+      </div>
+    </div>
+  );
+}

@@ -6,7 +6,7 @@ import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { faqSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, ClientChip, Stats, OrbitStats, ResultCard, TeamSection } from '../components/ui';
+import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, ClientChip, Stats, OrbitStats, ResultCard, TeamSection, ResultsBoard, ProcessFlow } from '../components/ui';
 import PriceChart from '../components/PriceChart';
 import { Icon, WhatsAppIcon, FacebookIcon, InstagramIcon, GoogleIcon } from '../components/Icons';
 
@@ -34,11 +34,11 @@ const copy = {
     svcLead: 'ফেসবুক অ্যাড, পেজ ব্যবস্থাপনা, কনটেন্ট, ব্র্যান্ডিং, ওয়েবসাইট ও SEO। সব কাজ একই টিম পরিকল্পনা করে, তাই কৌশল আর রিপোর্টিং থাকে এক জায়গায়।',
     resEyebrow: 'ক্যাম্পেইন রেজাল্ট',
     resTitle: <>সাম্প্রতিক ক্যাম্পেইনের <span className="muted">ফলাফল</span></>,
-    resLead: 'নভেম্বর–ডিসেম্বর ২০২৬-এর কয়েকটি ক্যাম্পেইন। কার্ডে ক্লিক করলে মূল Ads Manager স্ক্রিনশট দেখা যাবে।',
+    resLead: 'নভেম্বর–ডিসেম্বর ২০২৬-এ চালানো ক্যাম্পেইনের সংখ্যা, সরাসরি Ads Manager থেকে। যেকোনো ফলাফলে ক্লিক করে মূল স্ক্রিনশট দেখুন।',
     resNote: 'ফলাফল প্রোডাক্ট, অফার ও বাজেটভেদে ভিন্ন হতে পারে।',
     pkgEyebrow: 'প্যাকেজ ও দাম',
     pkgTitle: 'বাজেট অনুযায়ী প্যাকেজ',
-    pkgLead: 'ক্যাটাগরি বেছে নিন, দাম দেখুন, আর WhatsApp-এ সরাসরি অর্ডার করুন।',
+    pkgLead: 'ক্যাটাগরি বেছে নিন, দাম মিলিয়ে দেখুন, তারপর এক ক্লিকে WhatsApp-এ অর্ডার করুন।',
     officeEyebrow: 'আমাদের অফিস',
     officeTitle: <>ময়মনসিংহে আমাদের <span className="muted">নিজস্ব অফিস</span></>,
     officeLead: 'নিজস্ব অফিস, প্রোডাকশন স্টুডিও আর ১৭ জনের ফুল-টাইম টিম। আগে থেকে জানিয়ে যেকোনো কর্মদিবসে অফিসে এসে কথা বলতে পারেন।',
@@ -50,8 +50,10 @@ const copy = {
       { ic: 'camera', t: 'ইন-হাউস প্রোডাকশন', d: 'MOAS Creative স্টুডিওতে কনটেন্ট, রিলস ও ভিডিও তৈরি হয়, তাই কাজ সময়মতো শেষ হয়।' },
       { ic: 'shield', t: 'স্বচ্ছ হিসাব', d: 'ডলার রেট, খরচ ও ফলাফল প্রতিটি রিপোর্টে পরিষ্কার থাকে। পেজ ও অ্যাড অ্যাকাউন্টের মালিকানা আপনার।' },
     ],
-    procEyebrow: 'প্রসেস',
-    procTitle: 'যেভাবে কাজ শুরু হয়',
+    procEyebrow: 'কাজের ধাপ',
+    procTitle: 'প্রথম আলাপ থেকে ক্যাম্পেইন চালু পর্যন্ত',
+    procLead: 'প্রতিটা ধাপে কী হচ্ছে আপনি জানবেন। কোনো লুকানো খরচ বা অস্পষ্ট প্রতিশ্রুতি নেই।',
+    procTags: ['ফ্রি', 'লিখিত প্ল্যান ও কোটেশন', '২৪ ঘণ্টায় চালু', 'স্ক্রিনশটসহ রিপোর্ট'],
     revEyebrow: 'ক্লায়েন্ট রিভিউ',
     revTitle: <>ক্লায়েন্টদের <span className="muted">অভিজ্ঞতা</span></>,
     revBadge: 'ফেসবুকে ১০০% রেকমেন্ড · ৪২+ রিভিউ',
@@ -105,8 +107,10 @@ const copy = {
       { ic: 'camera', t: 'In-house production', d: 'Content, reels and video from our own studio, MOAS Creative.' },
       { ic: 'shield', t: 'Transparent reporting', d: 'Clear dollar rate, spend and results. Your page and accounts stay yours.' },
     ],
-    procEyebrow: 'Process',
-    procTitle: 'Get started in four steps',
+    procEyebrow: 'How we work',
+    procTitle: 'From first call to a live campaign',
+    procLead: 'You will know what happens at every step. No hidden costs, no vague promises.',
+    procTags: ['Free', 'Written plan & quote', 'Live in 24 hours', 'Reports with screenshots'],
     revEyebrow: 'Client voices',
     revTitle: <>Don’t take our word for it, <span className="muted">take theirs</span></>,
     revBadge: '100% recommend on Facebook · 42+ reviews',
@@ -277,9 +281,7 @@ export default function HomeView({ lang }) {
       <section className="section res-sec">
         <div className="container">
           <SecHead eyebrow={c.resEyebrow} title={c.resTitle} lead={c.resLead} />
-          <div className="res-grid" data-stagger>
-            {results.map((r, i) => <ResultCard key={i} r={r} lang={lang} name={clientName(r, lang)} />)}
-          </div>
+          <ResultsBoard items={results} lang={lang} nameOf={(r) => clientName(r, lang)} moreHref={href(lang, '/portfolio')} />
           <p className="res-note">{c.resNote}</p>
         </div>
       </section>
@@ -312,10 +314,10 @@ export default function HomeView({ lang }) {
       </section>
 
       {/* ---------------- PROCESS ---------------- */}
-      <section className="section">
+      <section className="section pf-sec">
         <div className="container">
-          <SecHead eyebrow={c.procEyebrow} title={c.procTitle} />
-          <div className="steps" data-stagger>{process[lang].map((s) => <div className="step reveal" key={s.t}><h3>{s.t}</h3><p>{s.d}</p></div>)}</div>
+          <SecHead eyebrow={c.procEyebrow} title={c.procTitle} lead={c.procLead} />
+          <ProcessFlow steps={process[lang]} lang={lang} tags={c.procTags} />
         </div>
       </section>
 
