@@ -47,27 +47,40 @@ export function BlogGrid({ posts, lang }) {
     if (!counts || mode === 'new') return posts;
     return [...posts].sort((a, b) => v(b) - v(a) || (a.date < b.date ? 1 : -1));
   }, [counts, mode, posts]);
-  const top = counts ? [...posts].filter((p) => v(p) > 0).sort((a, b) => v(b) - v(a)).slice(0, 5) : [];
+  const ranked = counts ? [...posts].sort((a, b) => v(b) - v(a) || (a.date < b.date ? 1 : -1)) : [];
+  const top = ranked.slice(0, 5);
+  const low = ranked.length > 8 ? ranked.slice(-4).reverse() : [];
+  const total = ranked.reduce((n, p) => n + v(p), 0);
+  const Row = ({ p, rank, tone }) => (
+    <li>
+      <a href={`${en ? '/en' : ''}/blog/${p.slug}/`}>
+        <span className={`bv-rank ${tone}`}>{en ? rank : bn(rank)}</span>
+        <span className="bv-title"><span className="b">{p.title}</span><small>{p.cat}</small></span>
+        <span className="bv-n"><EyeIcon />{fmtViews(v(p), lang)}</span>
+      </a>
+    </li>
+  );
 
   return (
     <>
-      {top.length > 0 && (
+      {counts && (
         <div className="bv-top">
           <div className="bv-top-head">
             <span className="bv-flame" aria-hidden="true">🔥</span>
-            <div><h2>{en ? 'Most read right now' : 'এখন সবচেয়ে বেশি পড়া হচ্ছে'}</h2><p>{en ? 'Ranked by total reads' : 'মোট কতবার পড়া হয়েছে, সেই অনুযায়ী'}</p></div>
+            <div><h2>{en ? 'Blog reading ranking' : 'ব্লগ পড়ার র‍্যাঙ্কিং'}</h2><p>{en ? `${fmtViews(total, lang)} total reads across ${ranked.length} posts` : `${ranked.length}টি ব্লগ মিলিয়ে মোট ${fmtViews(total, lang)} বার পড়া হয়েছে`.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d])}</p></div>
           </div>
-          <ol className="bv-list">
-            {top.map((p, i) => (
-              <li key={p.slug}>
-                <a href={`${en ? '/en' : ''}/blog/${p.slug}/`}>
-                  <span className="bv-rank">{en ? i + 1 : bn(i + 1)}</span>
-                  <span className="bv-title"><span className="b">{p.title}</span><small>{p.cat}</small></span>
-                  <span className="bv-n"><EyeIcon />{fmtViews(v(p), lang)}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+          <div className="bv-cols">
+            <div>
+              <p className="bv-col-h up">{en ? 'Most read' : 'সবচেয়ে বেশি পড়া'}</p>
+              <ol className="bv-list">{top.map((p, i) => <Row key={p.slug} p={p} rank={i + 1} tone={i === 0 ? 'gold' : ''} />)}</ol>
+            </div>
+            {low.length > 0 && (
+              <div>
+                <p className="bv-col-h down">{en ? 'Least read' : 'সবচেয়ে কম পড়া'}</p>
+                <ol className="bv-list">{low.map((p, i) => <Row key={p.slug} p={p} rank={ranked.length - i} tone="low" />)}</ol>
+              </div>
+            )}
+          </div>
         </div>
       )}
       {counts && (

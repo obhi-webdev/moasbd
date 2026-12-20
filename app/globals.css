@@ -1564,3 +1564,11 @@ button.art-wa { width: 100%; font: inherit; font-weight: 600; text-align: left; 
 }
 .art-local.in .al-areas li { animation: riseIn .45s var(--ease) both; }
 .art-local.in .al-areas li:nth-child(n+6) { animation-delay: .15s; } .art-local.in .al-areas li:nth-child(n+12) { animation-delay: .3s; }
+.bv-cols { display: grid; gap: 18px; }
+@media (min-width: 900px) { .bv-cols { grid-template-columns: 1.15fr 1fr; gap: 26px; } }
+.bv-col-h { margin: 0 0 6px 12px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.bv-col-h.up { color: #86efac; } .bv-col-h.down { color: #fca5a5; }
+.bv-rank.gold { background: var(--grad) !important; color: #fff !important; }
+.bv-rank.low { background: rgba(252, 165, 165, .14); color: #fca5a5; }
+.bv-list li:first-child .bv-rank:not(.gold) { background: rgba(255, 255, 255, .08); color: #ffb27f; }
+.bv-cols > div + div .bv-list li:first-child .bv-rank { background: rgba(252, 165, 165, .14); color: #fca5a5; }
