@@ -6,10 +6,11 @@ import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, num, ResultCard, TeamSection, Stats, LogoWall } from '../components/ui';
+import { Crumbs, PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, num, ResultCard, TeamSection, Stats, LogoWall } from '../components/ui';
 import PriceSections, { PriceNav, allGroups } from '../components/PriceSections';
 import { RateGroup, RateNav, CallBanner } from '../components/RateCards';
 import LeadBox from '../components/LeadBox';
+import PostCover from '../components/PostCover';
 import { ViewCounter, BlogGrid } from '../components/BlogViews';
 import { clientLogos } from '../data/clients';
 import PriceChart from '../components/PriceChart';
@@ -411,52 +412,130 @@ export function BlogListView({ lang }) {
   );
 }
 
+const H2_ICONS = ['target', 'chart', 'sparkle', 'check', 'shield', 'chat', 'users', 'clock'];
+const bnNum = (n, lang) => (lang === 'en' ? String(n).padStart(2, '0') : String(n).padStart(2, '0').replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]));
+const isLocal = (p) => p.cat === 'ময়মনসিংহ' || p.cat === 'Mymensingh' || /mymensingh/.test(p.slug);
+
+function LocalBlock({ lang }) {
+  const loc = locations.find((l) => l.slug === 'mymensingh');
+  const areas = (loc && loc[lang] && loc[lang].areas) || [];
+  const en = lang === 'en';
+  return (
+    <div className="art-local reveal">
+      <div className="al-map">
+        <iframe src={site.mapEmbed} title={en ? 'MOAS BD office map, Mymensingh' : 'MOAS BD অফিসের ম্যাপ, ময়মনসিংহ'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+      </div>
+      <div className="al-info">
+        <span className="al-kicker"><Icon name="pin" size={15} />{en ? 'Visit us in Mymensingh' : 'ময়মনসিংহে আমাদের অফিস'}</span>
+        <p className="al-addr">{en ? '38/A R.K Mission Road, Mymensingh 2200' : '৩৮/এ আর.কে মিশন রোড, ময়মনসিংহ ২২০০'}</p>
+        <p className="al-hours"><Icon name="clock" size={15} />{site.hours[lang]}</p>
+        <div className="al-btns">
+          <button type="button" className="btn btn-brand btn-sm" data-wa={en ? 'Hi MOAS BD, I would like to visit your Mymensingh office.' : 'আসসালামু আলাইকুম, ময়মনসিংহ অফিসে আসতে চাই।'}><WhatsAppIcon size={16} />{en ? 'Book a visit' : 'অফিসে আসার সময় নিন'}</button>
+          <a className="btn btn-ghost btn-sm" href={href(lang, '/locations/mymensingh')}>{en ? 'Office page' : 'অফিসের পেজ'}</a>
+        </div>
+        {areas.length > 0 && (
+          <>
+            <p className="al-sub">{en ? 'Areas we serve' : 'যেসব এলাকায় কাজ করি'}</p>
+            <ul className="al-areas">{areas.map((a) => <li key={a}><Icon name="pin" size={13} />{a}</li>)}</ul>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function BlogPostView({ lang, slug }) {
   const p = posts(lang).find((x) => x.slug === slug);
   const path = `/blog/${slug}`;
   const crumbs = [{ name: ui[lang].nav.blog, path: '/blog' }, { name: p.title, path }];
   const svc = services.find((s) => s.slug === p.service);
-  const more = posts(lang).filter((x) => x.slug !== slug).slice(0, 3);
+  const more = posts(lang).filter((x) => x.slug !== slug && x.cat === p.cat).concat(posts(lang).filter((x) => x.slug !== slug && x.cat !== p.cat)).slice(0, 3);
   const date = new Date(p.date).toLocaleDateString(lang === 'en' ? 'en-GB' : 'bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+  const en = lang === 'en';
+  let hN = 0;
+  const toc = p.body.filter((b) => b.h).map((b, i) => ({ id: `s${i + 1}`, t: b.h }));
+  const firstP = p.body.findIndex((b) => b.p);
   return (
     <Shell lang={lang} path={path} hasAlt={false}>
       <JsonLd data={crumbLd(lang, crumbs)} />
       <JsonLd data={articleSchema({ post: p, url: href(lang, path), lang })} />
       {p.faqs && <JsonLd data={faqSchema(p.faqs)} />}
-      <PageHero lang={lang} crumbs={crumbs} title={p.title} lead={p.excerpt}>
-        <div className="post-meta"><span className="tag">{p.cat}</span><time dateTime={p.date}>{date}</time><span>· {num(p.readMin, lang)} {ui[lang].minRead}</span><span>· MOAS BD</span><ViewCounter lang={lang} slug={slug} /></div>
-      </PageHero>
-      <section className="section" style={{ paddingTop: 16 }}>
-        <article className="container article">
-          {p.body.map((b, i) => {
-            if (b.h) return <h2 key={i}>{b.h}</h2>;
-            if (b.h3) return <h3 key={i}>{b.h3}</h3>;
-            if (b.ul) return <ul key={i}>{b.ul.map((x) => <li key={x}>{x}</li>)}</ul>;
-            if (b.ol) return <ol key={i}>{b.ol.map((x) => <li key={x}>{x}</li>)}</ol>;
-            if (b.tip) return <div className="tip" key={i}>{b.tip}</div>;
-            if (b.cta) return <a key={i} className="art-wa" href={waLink(b.cta)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /><span>{b.t || L(lang, 'এই বিষয়ে কথা বলতে WhatsApp করুন', 'Talk to us about this on WhatsApp')}</span><Icon name="arrow" size={14} /></a>;
-            if (b.links) return <ul className="art-links" key={i}>{b.links.map((x) => <li key={x.href}><a href={href(lang, x.href)}>{x.t}</a></li>)}</ul>;
-            return <p key={i}>{b.p}</p>;
-          })}
-          {p.faqs && (
-            <div className="article-faq">
-              <h2>{L(lang, 'সাধারণ প্রশ্ন', 'FAQs')}</h2>
-              <Faq items={p.faqs} />
-            </div>
-          )}
-          <LeadBox lang={lang} service={p.lead} topic={p.title} />
-          {svc && (
-            <div className="article-cta">
-              <span className="tag" style={{ width: 'max-content', background: 'rgba(255,92,0,.2)', color: '#ffb183' }}>{ui[lang].related}</span>
-              <h3 style={{ fontSize: 22 }}>{svc[lang].name}</h3>
-              <p>{svc[lang].short}</p>
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                <a className="btn btn-brand btn-sm" href={waLink(ui[lang].waText)} target="_blank" rel="noopener"><WhatsAppIcon size={16} /> {ui[lang].cta}</a>
-                <a className="btn btn-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff' }} href={href(lang, `/services/${svc.slug}`)}>{ui[lang].learnMore} <Icon name="arrow" size={14} /></a>
+      <div className="read-progress" aria-hidden="true" />
+      <section className="post-hero">
+        <div className="container ph-grid">
+          <div className="ph-text">
+            <Crumbs lang={lang} items={crumbs} />
+            <div className="post-meta"><span className="tag">{p.cat}</span><time dateTime={p.date}>{date}</time><span>· {num(p.readMin, lang)} {ui[lang].minRead}</span><ViewCounter lang={lang} slug={slug} /></div>
+            <h1>{p.title}</h1>
+            <p className="ph-lead">{p.excerpt}</p>
+            <div className="ph-author"><img src="/logo/moas-icon.webp" alt="MOAS BD" width="40" height="40" /><span><span className="b">MOAS BD {en ? 'Team' : 'টিম'}</span><small>{en ? '9+ years running Facebook ads' : '৯+ বছর ধরে ফেসবুক অ্যাড চালানোর অভিজ্ঞতা'}</small></span></div>
+          </div>
+          <div className="ph-cover"><PostCover p={p} lang={lang} size="hero" /></div>
+        </div>
+      </section>
+      <section className="section post-body-sec">
+        <div className="container post-layout">
+          <article className="article">
+            {toc.length > 2 && (
+              <details className="toc-m">
+                <summary><Icon name="menu" size={16} />{en ? 'In this article' : 'এই লেখায় যা আছে'}</summary>
+                <ol>{toc.map((x) => <li key={x.id}><a href={`#${x.id}`}>{x.t}</a></li>)}</ol>
+              </details>
+            )}
+            {p.body.map((b, i) => {
+              if (b.h) { hN += 1; return <h2 key={i} id={`s${hN}`} className="art-h2 reveal"><span className="h2-n"><Icon name={H2_ICONS[(hN - 1) % H2_ICONS.length]} size={18} /><i>{bnNum(hN, lang)}</i></span><span>{b.h}</span></h2>; }
+              if (b.h3) return <h3 key={i} className="reveal">{b.h3}</h3>;
+              if (b.ul) return <ul key={i} className="art-ul reveal" data-stagger>{b.ul.map((x) => <li key={x}><Icon name="check" size={15} stroke={2.6} /><span>{x}</span></li>)}</ul>;
+              if (b.ol) return <ol key={i} className="art-steps reveal">{b.ol.map((x, k) => <li key={x}><span className="st-n">{num(k + 1, lang)}</span><span>{x}</span></li>)}</ol>;
+              if (b.tip) return <div className="tip reveal" key={i}><span className="tip-ic"><Icon name="sparkle" size={18} /></span><div><span className="tip-k">{en ? 'Key point' : 'মনে রাখুন'}</span><p>{b.tip}</p></div></div>;
+              if (b.stats) return <div className="art-stats reveal" key={i} data-stagger>{b.stats.map((x) => <div className="as-card reveal" key={x.l}><span className="as-v">{x.v}</span><span className="as-l">{x.l}</span></div>)}</div>;
+              if (b.map) return <LocalBlock key={i} lang={lang} />;
+              if (b.cta) return <button type="button" key={i} className="art-wa reveal" data-wa={b.cta}><WhatsAppIcon size={18} /><span>{b.t || L(lang, 'এই বিষয়ে কথা বলতে WhatsApp করুন', 'Talk to us about this on WhatsApp')}</span><Icon name="arrow" size={14} /></button>;
+              if (b.links) return (
+                <div className="art-links-box reveal" key={i}>
+                  <p className="alb-h">{en ? 'Read next' : 'আরও দেখুন'}</p>
+                  <ul className="art-links">{b.links.map((x) => <li key={x.href}><a href={href(lang, x.href)}>{x.t}</a></li>)}</ul>
+                </div>
+              );
+              return <p key={i} className={i === firstP ? 'lead-p' : 'reveal'}>{b.p}</p>;
+            })}
+            {isLocal(p) && !p.body.some((b) => b.map) && <LocalBlock lang={lang} />}
+            {p.faqs && (
+              <div className="article-faq reveal">
+                <h2>{L(lang, 'সাধারণ প্রশ্ন', 'FAQs')}</h2>
+                <Faq items={p.faqs} />
+              </div>
+            )}
+            <LeadBox lang={lang} service={p.lead} topic={p.title} />
+            {svc && (
+              <div className="article-cta reveal">
+                <span className="tag" style={{ width: 'max-content', background: 'rgba(255,92,0,.2)', color: '#ffb183' }}>{ui[lang].related}</span>
+                <p className="ac-h">{svc[lang].name}</p>
+                <p>{svc[lang].short}</p>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <button type="button" className="btn btn-brand btn-sm" data-wa={ui[lang].waText}><WhatsAppIcon size={16} /> {ui[lang].cta}</button>
+                  <a className="btn btn-sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff' }} href={href(lang, `/services/${svc.slug}`)}>{svc[lang].name} <Icon name="arrow" size={14} /></a>
+                </div>
+              </div>
+            )}
+          </article>
+          <aside className="post-side">
+            <div className="ps-sticky">
+              {toc.length > 2 && (
+                <nav className="toc" aria-label={en ? 'Contents' : 'সূচিপত্র'}>
+                  <p className="toc-h">{en ? 'In this article' : 'এই লেখায় যা আছে'}</p>
+                  <ol>{toc.map((x, k) => <li key={x.id}><a href={`#${x.id}`}><i>{bnNum(k + 1, lang)}</i>{x.t}</a></li>)}</ol>
+                </nav>
+              )}
+              <div className="side-cta">
+                <span className="sc-ic"><WhatsAppIcon size={22} /></span>
+                <p className="sc-h">{en ? 'Need help with this?' : 'এই কাজে সাহায্য লাগবে?'}</p>
+                <p>{en ? 'Free advice on WhatsApp. We usually reply within minutes.' : 'WhatsApp-এ ফ্রি পরামর্শ। সাধারণত কয়েক মিনিটেই উত্তর দিই।'}</p>
+                <button type="button" className="btn btn-brand btn-sm" data-wa={`${ui[lang].waText} (${p.title})`}>{en ? 'Message us' : 'মেসেজ দিন'}</button>
               </div>
             </div>
-          )}
-        </article>
+          </aside>
+        </div>
       </section>
       <section className="section section-soft">
         <div className="container">

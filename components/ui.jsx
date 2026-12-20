@@ -1,6 +1,7 @@
 import { waLink, site } from '../data/site';
 import { href, ui } from '../lib/i18n';
 import { Icon, WhatsAppIcon } from './Icons';
+import PostCover from './PostCover';
 
 // 7 -> ৭ on Bangla pages
 export const num = (n, lang) => (lang === 'en' ? String(n) : String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]));
@@ -77,6 +78,7 @@ export function ReviewCard({ r, lang }) {
 export function PostCard({ p, lang, views = null }) {
   return (
     <article className="post-card reveal">
+      <div className="pc-cover"><PostCover p={p} lang={lang} /></div>
       <div className="post-meta"><span className="tag">{p.cat}</span><span>{num(p.readMin, lang)} {ui[lang].minRead}</span>{views > 0 && <span className="pc-views">· {num(Number(views).toLocaleString('en-IN'), lang)} {lang === 'en' ? 'reads' : 'বার পড়া'}</span>}</div>
       <p className="pc-title"><a className="stretch" href={href(lang, `/blog/${p.slug}`)}>{p.title}</a></p>
       <p>{p.excerpt}</p>
