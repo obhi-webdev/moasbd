@@ -9,6 +9,7 @@ import Shell, { JsonLd } from '../components/Shell';
 import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, num, ResultCard, TeamSection, Stats } from '../components/ui';
 import PriceSections, { PriceNav, allGroups } from '../components/PriceSections';
 import { RateGroup, RateNav, CallBanner } from '../components/RateCards';
+import LeadBox from '../components/LeadBox';
 import PriceChart from '../components/PriceChart';
 import { DOLLAR_RATE, priceGroups } from '../data/pricing';
 import { Icon, WhatsAppIcon } from '../components/Icons';
@@ -428,6 +429,7 @@ export function BlogPostView({ lang, slug }) {
             if (b.ul) return <ul key={i}>{b.ul.map((x) => <li key={x}>{x}</li>)}</ul>;
             if (b.ol) return <ol key={i}>{b.ol.map((x) => <li key={x}>{x}</li>)}</ol>;
             if (b.tip) return <div className="tip" key={i}>{b.tip}</div>;
+            if (b.cta) return <a key={i} className="art-wa" href={waLink(b.cta)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /><span>{b.t || L(lang, 'এই বিষয়ে কথা বলতে WhatsApp করুন', 'Talk to us about this on WhatsApp')}</span><Icon name="arrow" size={14} /></a>;
             if (b.links) return <ul className="art-links" key={i}>{b.links.map((x) => <li key={x.href}><a href={href(lang, x.href)}>{x.t}</a></li>)}</ul>;
             return <p key={i}>{b.p}</p>;
           })}
@@ -437,6 +439,7 @@ export function BlogPostView({ lang, slug }) {
               <Faq items={p.faqs} />
             </div>
           )}
+          <LeadBox lang={lang} service={p.lead} topic={p.title} />
           {svc && (
             <div className="article-cta">
               <span className="tag" style={{ width: 'max-content', background: 'rgba(255,92,0,.2)', color: '#ffb183' }}>{ui[lang].related}</span>

@@ -1,5 +1,6 @@
+import { posts2027En } from './blog-en-2027';
 // English blog posts — /en/blog/<slug>
-export const postsEn = [
+const basePostsEn = [
   {
     slug: 'facebook-ads-not-converting',
     title: 'Facebook Ads Not Converting? 8 Reasons and How to Fix Them',
@@ -84,4 +85,5 @@ export const postsEn = [
   },
 ];
 
+export const postsEn = [...posts2027En, ...basePostsEn];
 export const getPostEn = (slug) => postsEn.find((p) => p.slug === slug);

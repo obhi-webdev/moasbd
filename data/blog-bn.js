@@ -6,6 +6,7 @@
 
 import { longPostsBn } from './blog-bn-long';
 import { localPostsBn } from './blog-bn-local';
+import { posts2027Bn } from './blog-bn-2027';
 
 const basePostsBn = [
   {
@@ -385,6 +386,6 @@ const basePostsBn = [
   },
 ];
 
-export const postsBn = [...localPostsBn, ...longPostsBn, ...basePostsBn];
+export const postsBn = [...posts2027Bn, ...localPostsBn, ...longPostsBn, ...basePostsBn];
 
 export const getPostBn = (slug) => postsBn.find((p) => p.slug === slug);

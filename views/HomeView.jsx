@@ -6,8 +6,9 @@ import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { faqSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, ClientChip, Stats, OrbitStats, ResultCard, TeamSection, ResultsBoard, ProcessFlow } from '../components/ui';
+import { SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, ClientChip, Stats, OrbitStats, ResultCard, TeamSection, ResultsBoard, ProcessFlow, LogoWall } from '../components/ui';
 import PriceChart from '../components/PriceChart';
+import { clientLogos } from '../data/clients';
 import { Icon, WhatsAppIcon, FacebookIcon, InstagramIcon, GoogleIcon } from '../components/Icons';
 
 const copy = {
@@ -329,6 +330,7 @@ export default function HomeView({ lang }) {
             <a className="review-badge" href={href(lang, '/testimonials')}><span className="stars">★★★★★</span>{c.revBadge}</a>
           </div>
           <div className="reviews">{testimonials.slice(0, 6).map((r) => <ReviewCard key={r.name} r={r} lang={lang} />)}</div>
+          <LogoWall logos={clientLogos} lang={lang} />
           <div style={{ textAlign: 'center', marginTop: 8 }}><a className="btn btn-ghost" href={href(lang, '/testimonials')}>{c.allReviews} <Icon name="arrow" size={16} /></a></div>
         </div>
       </section>

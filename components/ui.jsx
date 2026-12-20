@@ -375,3 +375,30 @@ export function ProcessFlow({ steps, lang, tags }) {
     </div>
   );
 }
+
+// ---------- Client logo strip (two rows scrolling in opposite directions) ----------
+export function LogoWall({ logos, lang }) {
+  if (!logos || logos.length === 0) return null;
+  const half = Math.ceil(logos.length / 2);
+  const rows = logos.length >= 10 ? [logos.slice(0, half), logos.slice(half)] : [logos];
+  return (
+    <div className="lw reveal">
+      <div className="lw-head">
+        <span className="lw-label">{lang === 'en' ? 'Brands we have worked with' : 'যেসব ব্র্যান্ডের সাথে কাজ করেছি'}</span>
+        <span className="lw-count">{lang === 'en' ? `${logos.length}+ brands shown · 200+ built` : `${num(logos.length, lang)}+ ব্র্যান্ড · মোট ২০০+ ব্র্যান্ড তৈরি`}</span>
+      </div>
+      {rows.map((row, r) => (
+        <div className={`lw-track${r === 1 ? ' rev' : ''}`} key={r}>
+          <div className="lw-move">
+            {[...row, ...row].map((l, i) => (
+              <figure className="lw-logo" key={i} aria-hidden={i >= row.length ? 'true' : undefined}>
+                <img src={l.src} alt={i >= row.length ? '' : `${l.name} logo`} loading="lazy" decoding="async" width="240" height="240" />
+                <figcaption>{l.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
