@@ -39,6 +39,7 @@ function Header({ lang, path, hasAlt }) {
             {navItems(lang).map((n) => (
               <a key={n.path} href={href(lang, n.path)} aria-current={isActive(n.path) ? 'page' : undefined}>{n.label}</a>
             ))}
+            <button type="button" className="btn btn-brand nav-wa" data-wa={t.waText}><WhatsAppIcon size={18} /> {t.cta}</button>
           </nav>
           <div className="header-actions">
             <a className="lang-btn" href={href(other, hasAlt ? path : '/')} hrefLang={other === 'en' ? 'en' : 'bn'} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
@@ -47,11 +48,6 @@ function Header({ lang, path, hasAlt }) {
             </a>
             <details className="mnav">
               <summary aria-label={t.menu}><Icon name="menu" /></summary>
-              <div className="mnav-panel">
-                <a href={href(lang, '/')}>{t.nav.home}</a>
-                {navItems(lang).map((n) => <a key={n.path} href={href(lang, n.path)}>{n.label}</a>)}
-                <a className="btn btn-brand" href={waLink(t.waText)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {t.cta}</a>
-              </div>
             </details>
           </div>
         </div>
@@ -72,7 +68,7 @@ function Footer({ lang }) {
             <span className="b">{en ? 'Have a project in mind?' : 'আপনার ব্যবসা নিয়ে কথা বলবেন?'}</span>
             <span>{en ? 'We usually reply on WhatsApp within minutes.' : 'WhatsApp-এ সাধারণত কয়েক মিনিটেই উত্তর দিই।'}</span>
           </div>
-          <a className="btn btn-brand" href={waLink(t.waText)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {site.phoneOfficeDisplay}</a>
+          <button type="button" className="btn btn-brand" data-wa={t.waText}><WhatsAppIcon size={18} /> {site.phoneOfficeDisplay}</button>
         </div>
         <div className="f-grid">
           <div className="f-brand">
@@ -86,25 +82,25 @@ function Footer({ lang }) {
             </div>
           </div>
           <nav aria-label={t.footerServices}>
-            <h4>{t.footerServices}</h4>
+            <p className="f-h">{t.footerServices}</p>
             <ul>
               {mainServices.map((s) => <li key={s.slug}><a href={href(lang, `/services/${s.slug}`)}>{s[lang].name}</a></li>)}
               <li><a className="f-all" href={href(lang, '/services')}>{en ? 'All services →' : 'সব সার্ভিস →'}</a></li>
             </ul>
           </nav>
           <nav aria-label={t.footerCompany}>
-            <h4>{t.footerCompany}</h4>
+            <p className="f-h">{t.footerCompany}</p>
             <ul>
-              <li><a href={href(lang, '/about')}>{t.nav.about}</a></li>
-              <li><a href={href(lang, '/pricing')}>{t.nav.pricing}</a></li>
-              <li><a href={href(lang, '/portfolio')}>{t.nav.work}</a></li>
-              <li><a href={href(lang, '/testimonials')}>{t.nav.reviews}</a></li>
-              <li><a href={href(lang, '/blog')}>{t.nav.blog}</a></li>
-              <li><a href={href(lang, '/contact')}>{t.nav.contact}</a></li>
+              <li><a href={href(lang, '/about')}>{en ? 'About MOAS BD' : 'MOAS BD সম্পর্কে'}</a></li>
+              <li><a href={href(lang, '/pricing')}>{en ? 'Packages & prices' : 'প্যাকেজ ও দাম'}</a></li>
+              <li><a href={href(lang, '/portfolio')}>{en ? 'Our work' : 'আমাদের কাজ'}</a></li>
+              <li><a href={href(lang, '/testimonials')}>{en ? 'Client reviews' : 'ক্লায়েন্ট রিভিউ'}</a></li>
+              <li><a href={href(lang, '/blog')}>{en ? 'Marketing guides' : 'মার্কেটিং গাইড'}</a></li>
+              <li><a href={href(lang, '/contact')}>{en ? 'Office & contact' : 'অফিস ও যোগাযোগ'}</a></li>
             </ul>
           </nav>
           <div>
-            <h4>{t.footerContact}</h4>
+            <p className="f-h">{t.footerContact}</p>
             <ul className="fcontact">
               <li><span className="fi"><WhatsAppIcon size={15} /></span><span><small>{t.officeWa}</small><a href={waLink(t.waText)}>{site.phoneOfficeDisplay}</a></span></li>
               <li><span className="fi"><WhatsAppIcon size={15} /></span><span><small>{t.ceo}</small><a href={waLink(t.waText, site.phoneCeo)}>{site.phoneCeoDisplay}</a></span></li>
@@ -139,8 +135,8 @@ export default function Shell({ lang, path = '/', hasAlt = true, topbar = false,
       {topbar && (
         <div className="topbar">
           {lang === 'en'
-            ? <><span className="b">126K+</span> people follow MOAS BD · Ready for your next campaign? <a href={waLink(t.waText)} target="_blank" rel="noopener">Let’s talk</a></>
-            : <><span className="b">১২৬K+</span> মানুষ MOAS BD-কে ফলো করেন · আপনার পরের ক্যাম্পেইন শুরু করতে <a href={waLink(t.waText)} target="_blank" rel="noopener">কথা বলুন</a></>}
+            ? <><span className="b">126K+</span> people follow MOAS BD · Ready for your next campaign? <button type="button" className="linklike" data-wa={t.waText}>Let’s talk</button></>
+            : <><span className="b">১২৬K+</span> মানুষ MOAS BD-কে ফলো করেন · আপনার পরের ক্যাম্পেইন শুরু করতে <button type="button" className="linklike" data-wa={t.waText}>কথা বলুন</button></>}
         </div>
       )}
       <Header lang={lang} path={path} hasAlt={hasAlt} />

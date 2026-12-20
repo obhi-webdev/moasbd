@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Builds a fully static site into /out — upload it to any hosting (cPanel, Vercel, Netlify, Cloudflare Pages).
-  output: 'export',
+  // Pages are still pre-rendered as static HTML. Static export was turned off so Vercel can run
+  // the small /api/views endpoint that counts blog reads (needs Upstash Redis env vars, see README-views.md).
   trailingSlash: true,
   images: { unoptimized: true },
   eslint: { ignoreDuringBuilds: true },

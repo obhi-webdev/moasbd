@@ -48,7 +48,7 @@ export default function PriceChart({ lang = 'bn', initial = 'message' }) {
       </div>
       <div className="pc-head">
         <div>
-          <h3>{g.title[lang]}</h3>
+          <p className="pc-h">{g.title[lang]}</p>
           <p>{g.desc[lang]}</p>
         </div>
         <div className="pc-arrows">
@@ -79,7 +79,7 @@ export default function PriceChart({ lang = 'bn', initial = 'message' }) {
                     {g.result && <li><span>{g.result[lang]}</span><span className="b">{res}</span></li>}
                     <li><span>{en ? 'Best for' : 'যাদের জন্য'}</span><span className="b">{en ? bfEn : bfBn}</span></li>
                   </ul>
-                  <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${tier[0]} ($${usd})`, price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+                  <button type="button" className="pc-btn" data-wa={ask(`${g.title[lang]} — ${tier[0]} ($${usd})`, price)}><span className="dot" />Get Started</button>
                 </article>
               );
             })
@@ -91,7 +91,7 @@ export default function PriceChart({ lang = 'bn', initial = 'message' }) {
                 </div>
                 <div className="pc-price">{it.priceLabel ? it.priceLabel[lang] : `৳${money(it.price)}`}</div>
                 <ul className="pc-feats">{it.features[lang].map((f) => <li key={f}><i aria-hidden="true">✓</i>{f}</li>)}</ul>
-                <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${it.name[lang]}`, it.price, it.priceLabel && it.priceLabel[lang]))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+                <button type="button" className="pc-btn" data-wa={ask(`${g.title[lang]} — ${it.name[lang]}`, it.price, it.priceLabel && it.priceLabel[lang])}><span className="dot" />Get Started</button>
               </article>
             ))}
       </div>

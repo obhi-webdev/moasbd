@@ -34,7 +34,7 @@ export function RateGroup({ id, lang, compact = false }) {
                 <h3>{it.name[lang]}</h3>
                 <p className="rate-sub">{it.sub[lang]}</p>
                 <div className="rate-price">{it.priceLabel[lang]}</div>
-                <a className="rate-btn" href={wa(msg)} target="_blank" rel="noopener">{en ? 'Get a quote' : 'কোটেশন নিন'}</a>
+                <button type="button" className="rate-btn" data-wa={msg}>{en ? 'Get a quote' : 'কোটেশন নিন'}</button>
                 <div className="rate-key"><Icon name="check" size={16} stroke={2.4} />{it.key[lang]}</div>
                 <ul className="rate-feats">
                   {it.features[lang].map((x) => <li key={x}><Icon name="check" size={15} stroke={2.2} />{x}</li>)}
@@ -72,10 +72,10 @@ export function CallBanner({ lang }) {
           <span className="cb-card c3">{en ? 'Video content' : 'ভিডিও কনটেন্ট'}</span>
           <span className="cb-card c4">{en ? 'Facebook ads' : 'ফেসবুক অ্যাড'}</span>
           <span className="cb-pin p1" /><span className="cb-pin p2" />
-          <span className="cb-who"><img src="/logo/moas-icon.webp" alt="" width="28" height="28" />MOAS BD</span>
+          <span className="cb-who"><img src="/logo/moas-icon.webp" alt="MOAS BD" width="28" height="28" />MOAS BD</span>
           <h2>{en ? <>Let’s have a<br />30-minute call</> : <>চলুন ৩০ মিনিট<br />কথা বলি</>}</h2>
           <p>{en ? 'Tell us what you want to build. We will suggest the right plan and price.' : 'কী বানাতে চান বলুন। আমরা সঠিক প্ল্যান আর দাম জানিয়ে দেবো।'}</p>
-          <a className="cb-btn" href={wa(msg)} target="_blank" rel="noopener"><WhatsAppIcon size={20} />{en ? 'Book a call on WhatsApp' : 'WhatsApp-এ সময় ঠিক করুন'}</a>
+          <button type="button" className="cb-btn" data-wa={msg}><WhatsAppIcon size={20} />{en ? 'Book a call on WhatsApp' : 'WhatsApp-এ সময় ঠিক করুন'}</button>
         </div>
       </div>
     </section>

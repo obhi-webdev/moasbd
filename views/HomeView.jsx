@@ -307,7 +307,7 @@ export default function HomeView({ lang }) {
             <SecHead left eyebrow={c.whyEyebrow} title={c.whyTitle} />
             <div className="feat-list" data-stagger>
               {c.why.map((w) => (
-                <div className="feat reveal" key={w.t}><span className="ic"><Icon name={w.ic} /></span><div><h3>{w.t}</h3><p>{w.d}</p></div></div>
+                <div className="feat reveal" key={w.t}><span className="ic"><Icon name={w.ic} /></span><div><p className="feat-t">{w.t}</p><p>{w.d}</p></div></div>
               ))}
             </div>
           </div>

@@ -6,10 +6,12 @@ import { postsEn } from '../data/blog-en';
 import { href, ui } from '../lib/i18n';
 import { breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from '../lib/seo';
 import Shell, { JsonLd } from '../components/Shell';
-import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, num, ResultCard, TeamSection, Stats } from '../components/ui';
+import { PageHero, SecHead, ServiceCard, ReviewCard, PostCard, Faq, CtaBand, FaqCta, num, ResultCard, TeamSection, Stats, LogoWall } from '../components/ui';
 import PriceSections, { PriceNav, allGroups } from '../components/PriceSections';
 import { RateGroup, RateNav, CallBanner } from '../components/RateCards';
 import LeadBox from '../components/LeadBox';
+import { ViewCounter, BlogGrid } from '../components/BlogViews';
+import { clientLogos } from '../data/clients';
 import PriceChart from '../components/PriceChart';
 import { DOLLAR_RATE, priceGroups } from '../data/pricing';
 import { Icon, WhatsAppIcon } from '../components/Icons';
@@ -94,7 +96,7 @@ export function ServiceView({ lang, slug }) {
             </div>
           </div>
           <aside className="aside-card">
-            <img src="/logo/moas-bd-bn-white.webp" alt="" width="150" height="35" style={{ height: 32, width: 'auto' }} />
+            <img src="/logo/moas-bd-bn-white.webp" alt="MOAS BD" width="150" height="35" style={{ height: 32, width: 'auto' }} />
             <h3 style={{ fontSize: 22 }}>{L(lang, 'ফ্রি পরামর্শ নিন', 'Get a free consultation')}</h3>
             <p>{L(lang, 'আপনার পেজ আর লক্ষ্য জানালে আমরা সঠিক প্ল্যান ও খরচ জানাবো।', 'Tell us about your page and goals — we will suggest a plan and price.')}</p>
             <a className="btn btn-brand" href={waLink(waText)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {site.phoneOfficeDisplay}</a>
@@ -382,7 +384,10 @@ export function TestimonialsView({ lang }) {
         </div>
       </PageHero>
       <section className="section" style={{ paddingTop: 24 }}>
-        <div className="container"><div className="reviews">{testimonials.map((r) => <ReviewCard key={r.name} r={r} lang={lang} />)}</div></div>
+        <div className="container">
+          <div className="reviews">{testimonials.map((r) => <ReviewCard key={r.name} r={r} lang={lang} />)}</div>
+          <LogoWall logos={clientLogos} lang={lang} />
+        </div>
       </section>
       <CtaBand lang={lang} />
     </Shell>
@@ -399,7 +404,7 @@ export function BlogListView({ lang }) {
         title={L(lang, 'ফেসবুক অ্যাড ও ডিজিটাল মার্কেটিংয়ের সমস্যা ও সমাধান', 'Facebook ads & digital marketing — problems solved')}
         lead={L(lang, 'ফেসবুক অ্যাড, পেজ, ওয়েবসাইট আর SEO নিয়ে ক্লায়েন্টদের রোজকার প্রশ্নের উত্তর — আমাদের অভিজ্ঞতা থেকে, সহজ বাংলায়।', 'Answers to the questions our clients ask us every day.')} />
       <section className="section" style={{ paddingTop: 24 }}>
-        <div className="container"><div className="post-grid">{posts(lang).map((p) => <PostCard key={p.slug} p={p} lang={lang} />)}</div></div>
+        <div className="container"><BlogGrid posts={posts(lang)} lang={lang} /></div>
       </section>
       <CtaBand lang={lang} />
     </Shell>
@@ -419,7 +424,7 @@ export function BlogPostView({ lang, slug }) {
       <JsonLd data={articleSchema({ post: p, url: href(lang, path), lang })} />
       {p.faqs && <JsonLd data={faqSchema(p.faqs)} />}
       <PageHero lang={lang} crumbs={crumbs} title={p.title} lead={p.excerpt}>
-        <div className="post-meta"><span className="tag">{p.cat}</span><time dateTime={p.date}>{date}</time><span>· {num(p.readMin, lang)} {ui[lang].minRead}</span><span>· MOAS BD</span></div>
+        <div className="post-meta"><span className="tag">{p.cat}</span><time dateTime={p.date}>{date}</time><span>· {num(p.readMin, lang)} {ui[lang].minRead}</span><span>· MOAS BD</span><ViewCounter lang={lang} slug={slug} /></div>
       </PageHero>
       <section className="section" style={{ paddingTop: 16 }}>
         <article className="container article">
@@ -601,7 +606,7 @@ export function LocalServiceView({ service, city }) {
             </div>
           </div>
           <aside className="aside-card">
-            <img src="/logo/moas-bd-bn-white.webp" alt="" width="150" height="35" style={{ height: 32, width: 'auto' }} />
+            <img src="/logo/moas-bd-bn-white.webp" alt="MOAS BD" width="150" height="35" style={{ height: 32, width: 'auto' }} />
             <h3 style={{ fontSize: 22 }}>ফ্রি পরামর্শ নিন</h3>
             <p>আপনার পেজ বা ব্যবসার কথা জানালে সঠিক প্ল্যান আর খরচ জানাবো।</p>
             <a className="btn btn-brand" href={waLink(waText)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {site.phoneOfficeDisplay}</a>

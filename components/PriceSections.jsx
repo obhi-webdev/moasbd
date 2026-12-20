@@ -61,7 +61,7 @@ export default function PriceSections({ lang = 'bn' }) {
                       return (
                         <article key={i} className={`pc-card${hot ? ' hot' : ''}`}>
                           <div className="pc-top">
-                            <div><h3>{tier[0]}</h3><small>{tier[1]}</small></div>
+                            <div><span className="b">{tier[0]}</span><small>{tier[1]}</small></div>
                             {hot ? <span className="pc-badge">Main Package</span> : usd >= 200 ? <span className="pc-mon">{en ? '1 month' : '১ মাস'}</span> : null}
                           </div>
                           <div className="pc-dots" aria-hidden="true">{[0, 1, 2, 3, 4].map((d) => <i key={d} className={d <= Math.min(i, 4) ? 'f' : ''} />)}</div>
@@ -72,7 +72,7 @@ export default function PriceSections({ lang = 'bn' }) {
                             {g.result && <li><span>{g.result[lang]}</span><span className="b">{res}</span></li>}
                             <li><span>{en ? 'Best for' : 'যাদের জন্য'}</span><span className="b">{en ? bfEn : bfBn}</span></li>
                           </ul>
-                          <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${tier[0]} ($${usd})`, price))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+                          <button type="button" className="pc-btn" data-wa={ask(`${g.title[lang]} — ${tier[0]} ($${usd})`, price)}><span className="dot" />Get Started</button>
                         </article>
                       );
                     })
@@ -84,7 +84,7 @@ export default function PriceSections({ lang = 'bn' }) {
                         </div>
                         <div className="pc-price">{it.priceLabel ? it.priceLabel[lang] : `৳${money(it.price)}`}</div>
                         <ul className="pc-feats">{it.features[lang].map((f) => <li key={f}><i aria-hidden="true">✓</i>{f}</li>)}</ul>
-                        <a className="pc-btn" href={wa(ask(`${g.title[lang]} — ${it.name[lang]}`, it.price, it.priceLabel && it.priceLabel[lang]))} target="_blank" rel="noopener"><span className="dot" />Get Started</a>
+                        <button type="button" className="pc-btn" data-wa={ask(`${g.title[lang]} — ${it.name[lang]}`, it.price, it.priceLabel && it.priceLabel[lang])}><span className="dot" />Get Started</button>
                       </article>
                     ))}
               </div>

@@ -49,13 +49,13 @@ export function SecHead({ eyebrow, title, lead, left, dark }) {
 export function ServiceCard({ s, lang }) {
   const d = s[lang];
   return (
-    <a href={href(lang, `/services/${s.slug}`)} className={`svc tone-${s.tone} reveal`}>
+    <article className={`svc tone-${s.tone} reveal`}>
       <span className="ico"><Icon name={s.icon} size={26} /></span>
-      <h3>{d.name}</h3>
+      <h3><a className="stretch" href={href(lang, `/services/${s.slug}`)}>{d.name}</a></h3>
       <p>{d.short}</p>
-      <span className="more"><i><Icon name="arrow" size={14} stroke={2.2} /></i>{ui[lang].learnMore}</span>
+      <span className="more" aria-hidden="true"><i><Icon name="arrow" size={14} stroke={2.2} /></i>{ui[lang].learnMore}</span>
       <Icon name={s.icon} className="glyph" stroke={1.2} />
-    </a>
+    </article>
   );
 }
 
@@ -74,14 +74,14 @@ export function ReviewCard({ r, lang }) {
   );
 }
 
-export function PostCard({ p, lang }) {
+export function PostCard({ p, lang, views = null }) {
   return (
-    <a href={href(lang, `/blog/${p.slug}`)} className="post-card reveal">
-      <div className="post-meta"><span className="tag">{p.cat}</span><span>{num(p.readMin, lang)} {ui[lang].minRead}</span></div>
-      <h3>{p.title}</h3>
+    <article className="post-card reveal">
+      <div className="post-meta"><span className="tag">{p.cat}</span><span>{num(p.readMin, lang)} {ui[lang].minRead}</span>{views > 0 && <span className="pc-views">· {num(Number(views).toLocaleString('en-IN'), lang)} {lang === 'en' ? 'reads' : 'বার পড়া'}</span>}</div>
+      <p className="pc-title"><a className="stretch" href={href(lang, `/blog/${p.slug}`)}>{p.title}</a></p>
       <p>{p.excerpt}</p>
-      <span className="link-arrow">{ui[lang].readMore} <Icon name="arrow" size={16} /></span>
-    </a>
+      <span className="link-arrow" aria-hidden="true">{ui[lang].readMore} <Icon name="arrow" size={16} /></span>
+    </article>
   );
 }
 
@@ -106,7 +106,7 @@ export function CtaBand({ lang }) {
         <div className="cta-band reveal">
           <h2>{t.title}</h2>
           <p>{t.sub}</p>
-          <a className="btn btn-white" href={waLink(ui[lang].waText)} target="_blank" rel="noopener"><WhatsAppIcon size={20} /> {t.btn}</a>
+          <button type="button" className="btn btn-white" data-wa={ui[lang].waText}><WhatsAppIcon size={20} /> {t.btn}</button>
           <span className="call">{t.call} <a href={`tel:${site.phoneOffice}`}>{site.phoneOfficeDisplay}</a></span>
         </div>
       </div>
@@ -242,7 +242,7 @@ export function FaqCta({ lang, items, title, eyebrow = 'FAQ' }) {
           <h2>{t.title}</h2>
           <p>{t.sub}</p>
           <ul>{points.map((x) => <li key={x}><Icon name="check" size={16} stroke={2.6} />{x}</li>)}</ul>
-          <a className="btn btn-white" href={waLink(ui[lang].waText)} target="_blank" rel="noopener"><WhatsAppIcon size={20} /> {t.btn}</a>
+          <button type="button" className="btn btn-white" data-wa={ui[lang].waText}><WhatsAppIcon size={20} /> {t.btn}</button>
           <span className="call">{t.call} <a href={`tel:${site.phoneOffice}`}>{site.phoneOfficeDisplay}</a></span>
         </aside>
         </div>
@@ -288,7 +288,7 @@ export function TeamSection({ team, members, lang }) {
       </div>
       <div className="crew reveal" id="team">
         <div className="crew-head">
-          <h3>{en ? 'The rest of the team' : 'আমাদের বাকি টিম'}</h3>
+          <p className="crew-t">{en ? 'The rest of the team' : 'আমাদের বাকি টিম'}</p>
           <span>{en ? '17 full-time people across ads, design, video, web and support' : 'অ্যাড, ডিজাইন, ভিডিও, ওয়েব আর সাপোর্টে ১৭ জনের ফুল-টাইম টিম'}</span>
         </div>
         {members.length === 0 ? (
@@ -362,7 +362,7 @@ export function ProcessFlow({ steps, lang, tags }) {
           <li className="pf-step reveal" key={s.t}>
             <span className="pf-node"><Icon name={procIcons[i % 4]} size={20} /></span>
             <span className="pf-no">{en ? `Step 0${i + 1}` : `ধাপ ০${'১২৩৪'[i]}`}</span>
-            <h3>{s.t}</h3>
+            <p className="pf-t">{s.t}</p>
             <p>{s.d}</p>
             {tags && tags[i] && <span className="pf-tag">{tags[i]}</span>}
           </li>
@@ -370,7 +370,7 @@ export function ProcessFlow({ steps, lang, tags }) {
       </ol>
       <div className="pf-cta reveal">
         <p>{en ? 'The first step is free. Tell us about your business on WhatsApp.' : 'প্রথম ধাপটা ফ্রি। WhatsApp-এ আপনার ব্যবসার কথা জানান।'}</p>
-        <a className="btn pf-btn" href={waLink(en ? 'Hi MOAS BD, I would like a free consultation.' : 'আসসালামু আলাইকুম, আমি ফ্রি আলোচনা করতে চাই।')} target="_blank" rel="noopener"><WhatsAppIcon size={18} />{en ? 'Start on WhatsApp' : 'WhatsApp-এ শুরু করুন'}</a>
+        <button type="button" className="btn pf-btn" data-wa={en ? 'Hi MOAS BD, I would like a free consultation.' : 'আসসালামু আলাইকুম, আমি ফ্রি আলোচনা করতে চাই।'}><WhatsAppIcon size={18} />{en ? 'Start on WhatsApp' : 'WhatsApp-এ শুরু করুন'}</button>
       </div>
     </div>
   );
@@ -385,14 +385,14 @@ export function LogoWall({ logos, lang }) {
     <div className="lw reveal">
       <div className="lw-head">
         <span className="lw-label">{lang === 'en' ? 'Brands we have worked with' : 'যেসব ব্র্যান্ডের সাথে কাজ করেছি'}</span>
-        <span className="lw-count">{lang === 'en' ? `${logos.length}+ brands shown · 200+ built` : `${num(logos.length, lang)}+ ব্র্যান্ড · মোট ২০০+ ব্র্যান্ড তৈরি`}</span>
+        <span className="lw-count">{lang === 'en' ? '200+ brands built' : '২০০+ ব্র্যান্ড তৈরি'}</span>
       </div>
       {rows.map((row, r) => (
         <div className={`lw-track${r === 1 ? ' rev' : ''}`} key={r}>
           <div className="lw-move">
             {[...row, ...row].map((l, i) => (
               <figure className="lw-logo" key={i} aria-hidden={i >= row.length ? 'true' : undefined}>
-                <img src={l.src} alt={i >= row.length ? '' : `${l.name} logo`} loading="lazy" decoding="async" width="240" height="240" />
+                <img src={l.src} alt={`${l.name} logo`} loading="lazy" decoding="async" width="240" height="240" />
                 <figcaption>{l.name}</figcaption>
               </figure>
             ))}
