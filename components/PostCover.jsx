@@ -27,6 +27,7 @@ const CAT = {
   'কনটেন্ট': 'content',
   'ট্র্যাকিং': 'tracking',
   'সেলস': 'sales',
+  'নতুন উদ্যোক্তা': 'guide',
 };
 
 export const coverKind = (cat) => CAT[cat] || 'ads';

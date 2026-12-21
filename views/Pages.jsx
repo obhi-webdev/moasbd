@@ -13,6 +13,7 @@ import LeadBox from '../components/LeadBox';
 import PostCover from '../components/PostCover';
 import { ViewCounter, BlogGrid } from '../components/BlogViews';
 import { clientLogos } from '../data/clients';
+import { series, seriesOf } from '../data/series';
 import PriceChart from '../components/PriceChart';
 import { DOLLAR_RATE, priceGroups } from '../data/pricing';
 import { Icon, WhatsAppIcon } from '../components/Icons';
@@ -396,6 +397,71 @@ export function TestimonialsView({ lang }) {
 }
 
 /* =========================== BLOG =========================== */
+
+const toBn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+
+function SeriesShelf({ lang }) {
+  if (lang !== 'bn') return null;
+  return (
+    <div className="series-shelf">
+      {series.map((s) => (
+        <div key={s.id} className={`ss-card tone-${s.tone} reveal`}>
+          <div className="ss-head">
+            <span className="ss-ic"><Icon name={s.icon} size={22} /></span>
+            <div>
+              <span className="ss-kicker">{toBn(s.slugs.length)} পর্বের সিরিজ</span>
+              <h2>{s.title.bn}</h2>
+              <p>{s.desc.bn}</p>
+            </div>
+          </div>
+          <ol className="ss-list">
+            {s.slugs.map((slug, i) => (
+              <li key={slug}><a href={href(lang, `/blog/${slug}`)}><i>{toBn(i + 1)}</i><span>{s.labels[i]}</span><Icon name="arrow" size={13} /></a></li>
+            ))}
+          </ol>
+          <a className="btn btn-sm ss-start" href={href(lang, `/blog/${s.slugs[0]}`)}>শুরু থেকে পড়ুন <Icon name="arrow" size={14} /></a>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SeriesBox({ lang, slug }) {
+  const hit = seriesOf(slug);
+  if (!hit || lang !== 'bn') return null;
+  const { s, i } = hit;
+  return (
+    <div className={`series-box tone-${s.tone}`}>
+      <div className="sb-top">
+        <span className="sb-ic"><Icon name={s.icon} size={18} /></span>
+        <span><span className="b">{s.title.bn}</span><small>{s.short(toBn(i + 1))} / {toBn(s.slugs.length)}</small></span>
+      </div>
+      <div className="sb-bar"><i style={{ width: `${((i + 1) / s.slugs.length) * 100}%` }} /></div>
+      <ol className="sb-list">
+        {s.slugs.map((x, k) => (
+          <li key={x} className={k === i ? 'on' : k < i ? 'done' : ''}>
+            {k === i ? <span className="sb-cur"><i>{toBn(k + 1)}</i>{s.labels[k]}</span> : <a href={href(lang, `/blog/${x}`)}><i>{k < i ? '✓' : toBn(k + 1)}</i>{s.labels[k]}</a>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function SeriesNav({ lang, slug }) {
+  const hit = seriesOf(slug);
+  if (!hit || lang !== 'bn') return null;
+  const { s, i } = hit;
+  const prev = s.slugs[i - 1];
+  const next = s.slugs[i + 1];
+  return (
+    <div className="series-nav">
+      {prev ? <a className="sn-card" href={href(lang, `/blog/${prev}`)}><small>← আগের {s.short('')}</small><span>{s.labels[i - 1]}</span></a> : <span />}
+      {next ? <a className="sn-card next" href={href(lang, `/blog/${next}`)}><small>পরের {s.short('')} →</small><span>{s.labels[i + 1]}</span></a> : <a className="sn-card next" href={href(lang, '/blog')}><small>সিরিজ শেষ 🎉</small><span>সব ব্লগ দেখুন</span></a>}
+    </div>
+  );
+}
+
 export function BlogListView({ lang }) {
   const crumbs = [{ name: ui[lang].nav.blog, path: '/blog' }];
   return (
@@ -405,7 +471,7 @@ export function BlogListView({ lang }) {
         title={L(lang, 'ফেসবুক অ্যাড ও ডিজিটাল মার্কেটিংয়ের সমস্যা ও সমাধান', 'Facebook ads & digital marketing — problems solved')}
         lead={L(lang, 'ফেসবুক অ্যাড, পেজ, ওয়েবসাইট আর SEO নিয়ে ক্লায়েন্টদের রোজকার প্রশ্নের উত্তর — আমাদের অভিজ্ঞতা থেকে, সহজ বাংলায়।', 'Answers to the questions our clients ask us every day.')} />
       <section className="section" style={{ paddingTop: 24 }}>
-        <div className="container"><BlogGrid posts={posts(lang)} lang={lang} /></div>
+        <div className="container"><SeriesShelf lang={lang} /><BlogGrid posts={posts(lang)} lang={lang} /></div>
       </section>
       <CtaBand lang={lang} />
     </Shell>
@@ -482,6 +548,7 @@ export function BlogPostView({ lang, slug }) {
                 <ol>{toc.map((x) => <li key={x.id}><a href={`#${x.id}`}>{x.t}</a></li>)}</ol>
               </details>
             )}
+            <SeriesBox lang={lang} slug={slug} />
             {p.body.map((b, i) => {
               if (b.h) { hN += 1; return <h2 key={i} id={`s${hN}`} className="art-h2 reveal"><span className="h2-n"><Icon name={H2_ICONS[(hN - 1) % H2_ICONS.length]} size={18} /><i>{bnNum(hN, lang)}</i></span><span>{b.h}</span></h2>; }
               if (b.h3) return <h3 key={i} className="reveal">{b.h3}</h3>;
@@ -500,6 +567,7 @@ export function BlogPostView({ lang, slug }) {
               return <p key={i} className={i === firstP ? 'lead-p' : 'reveal'}>{b.p}</p>;
             })}
             {isLocal(p) && !p.body.some((b) => b.map) && <LocalBlock lang={lang} />}
+            <SeriesNav lang={lang} slug={slug} />
             {p.faqs && (
               <div className="article-faq reveal">
                 <h2>{L(lang, 'সাধারণ প্রশ্ন', 'FAQs')}</h2>
