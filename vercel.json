@@ -13,6 +13,16 @@
       "permanent": true
     },
     {
+      "source": "/skill",
+      "destination": "/tools/claude-video-editing-skill/",
+      "permanent": false
+    },
+    {
+      "source": "/skill/",
+      "destination": "/tools/claude-video-editing-skill/",
+      "permanent": false
+    },
+    {
       "source": "/package",
       "destination": "/price-package/",
       "permanent": true
