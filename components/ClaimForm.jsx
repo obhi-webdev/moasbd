@@ -93,7 +93,7 @@ export default function ClaimForm({ slug, title, followUrl, questions = [], waPh
 
       {step === 1 && (
         <div className="cl-pane" key="s1">
-          <p className="cl-q">আপনি কি আমাকে (Utsho De, MOAS BD) ফেসবুকে ফলো করেছেন?</p>
+          <p className="cl-q">আপনি কি আমার ফেসবুক আইডি (Utsho) ফলো করেছেন?</p>
           <div className="cl-choice">
             <button type="button" className={followed === 'yes' ? 'on' : ''} onClick={() => { setFollowed('yes'); setStep(2); }}>হ্যাঁ, ফলো করেছি</button>
             <button type="button" className={followed === 'no' ? 'on' : ''} onClick={() => setFollowed('no')}>না, এখনো করিনি</button>
@@ -111,7 +111,12 @@ export default function ClaimForm({ slug, title, followUrl, questions = [], waPh
       {step === 2 && (
         <div className="cl-pane" key="s2">
           <p className="cl-q">ফলো করার স্ক্রিনশট দিন</p>
-          <p className="cl-help">আমার প্রোফাইলে গিয়ে যেখানে "Following" লেখা দেখা যায়, সেই অংশের স্ক্রিনশট নিন।</p>
+          <a className="cl-profile" href={followUrl} target="_blank" rel="noopener">
+            <span className="cp-av" aria-hidden="true">U</span>
+            <span className="cp-t"><span className="b">Utsho</span><small>ফেসবুক আইডি · MOAS BD</small></span>
+            <span className="cp-go">আইডি খুলুন ↗</span>
+          </a>
+          <p className="cl-help">আইডিটা খুলে ফলো করুন। তারপর যেখানে "Following" লেখা দেখা যায়, সেই অংশের স্ক্রিনশট নিয়ে এখানে দিন। আগে থেকে ফলো করা থাকলে সরাসরি স্ক্রিনশট দিন।</p>
           <div
             className={`cl-drop${drag ? ' drag' : ''}${shot ? ' has' : ''}`}
             onClick={() => fileRef.current && fileRef.current.click()}

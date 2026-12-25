@@ -1746,6 +1746,13 @@ button.art-wa { width: 100%; font: inherit; font-weight: 600; text-align: left; 
 .sticky-claim.on { transform: none; }
 .sc-arrow { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .22); font-size: 14px; }
 
+/* Profile link inside the screenshot step */
+.cl-profile { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #f5f8ff; border: 1px solid #dbe5ff; color: var(--ink); transition: border-color .2s, transform .2s var(--ease); }
+.cl-profile:hover { border-color: #1877f2; transform: translateY(-1px); }
+.cp-av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #1877f2; color: #fff; font-weight: 700; font-size: 18px; }
+.cp-t { display: grid; min-width: 0; } .cp-t .b { font-size: 16px; } .cp-t small { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-go { padding: 8px 12px; border-radius: 10px; background: #1877f2; color: #fff; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+
 /* Live visit / download counts */
 .tool-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 14px; font-size: 14.5px; color: var(--ink-2); animation: riseIn .5s var(--ease) both; }
 .tool-stats b { color: var(--ink); font-weight: 700; }
