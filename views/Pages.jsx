@@ -472,13 +472,6 @@ export function BlogListView({ lang }) {
         lead={L(lang, 'ফেসবুক অ্যাড, পেজ, ওয়েবসাইট আর SEO নিয়ে ক্লায়েন্টদের রোজকার প্রশ্নের উত্তর — আমাদের অভিজ্ঞতা থেকে, সহজ বাংলায়।', 'Answers to the questions our clients ask us every day.')} />
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container">
-          {lang === 'bn' && (
-            <a className="free-banner reveal" href="/free/">
-              <span className="fb-ic"><Icon name="sparkle" size={20} /></span>
-              <span className="fb-t"><span className="b">ফ্রি রিসোর্স: Claude দিয়ে ভিডিও এডিট করার স্কিল</span><small>আমাদের ব্যবহার করা স্কিল আর টুল, ফ্রি ডাউনলোড</small></span>
-              <span className="fb-go">ফ্রি নিন <Icon name="arrow" size={14} /></span>
-            </a>
-          )}
           <SeriesShelf lang={lang} /><BlogGrid posts={posts(lang)} lang={lang} /></div>
       </section>
       <CtaBand lang={lang} />

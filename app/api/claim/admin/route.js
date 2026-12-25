@@ -1,4 +1,4 @@
-// Admin for free-resource claims. Password is chosen on first visit to /free/admin and stored only as a SHA-256 hash in Redis.
+// Admin for free-resource claims. Password is chosen on first visit to /tools/admin and stored only as a SHA-256 hash in Redis.
 export const dynamic = 'force-dynamic';
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;

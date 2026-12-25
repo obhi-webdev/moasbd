@@ -4,7 +4,7 @@ export const dynamic = 'force-static';
 
 export default function robots() {
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/free/admin/', '/api/'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/tools/admin/', '/api/'] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

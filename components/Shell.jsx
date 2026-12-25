@@ -18,6 +18,7 @@ const navItems = (lang) => {
     { path: '/portfolio', label: t.work },
     { path: '/testimonials', label: t.reviews },
     { path: '/blog', label: t.blog },
+    { path: '/tools', label: lang === 'en' ? 'Tools' : 'টুলস', abs: true },
     { path: '/about', label: t.about },
     { path: '/contact', label: t.contact },
   ];
@@ -37,7 +38,7 @@ function Header({ lang, path, hasAlt }) {
           </a>
           <nav className="nav" aria-label="Main">
             {navItems(lang).map((n) => (
-              <a key={n.path} href={href(lang, n.path)} aria-current={isActive(n.path) ? 'page' : undefined}>{n.label}</a>
+              <a key={n.path} href={n.abs ? `${n.path}/` : href(lang, n.path)} aria-current={isActive(n.path) ? 'page' : undefined}>{n.label}{n.abs && <span className="nav-new">নতুন</span>}</a>
             ))}
             <button type="button" className="btn btn-brand nav-wa" data-wa={t.waText}><WhatsAppIcon size={18} /> {t.cta}</button>
           </nav>
@@ -96,7 +97,7 @@ function Footer({ lang }) {
               <li><a href={href(lang, '/portfolio')}>{en ? 'Our work' : 'আমাদের কাজ'}</a></li>
               <li><a href={href(lang, '/testimonials')}>{en ? 'Client reviews' : 'ক্লায়েন্ট রিভিউ'}</a></li>
               <li><a href={href(lang, '/blog')}>{en ? 'Marketing guides' : 'মার্কেটিং গাইড'}</a></li>
-              {!en && <li><a href="/free/">ফ্রি রিসোর্স</a></li>}
+              <li><a href="/tools/">{en ? 'Tools & skills' : 'টুলস ও স্কিল'}</a></li>
               <li><a href={href(lang, '/contact')}>{en ? 'Office & contact' : 'অফিস ও যোগাযোগ'}</a></li>
             </ul>
           </nav>

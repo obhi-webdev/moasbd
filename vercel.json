@@ -71,6 +71,16 @@
       "source": "/pricing-package/",
       "destination": "/price-package/",
       "permanent": true
+    },
+    {
+      "source": "/free",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/free/:path*",
+      "destination": "/tools/:path*",
+      "permanent": true
     }
   ]
 }

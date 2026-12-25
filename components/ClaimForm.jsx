@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { readNameFromImage } from '../lib/readName';
 
 const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
@@ -37,6 +38,8 @@ export default function ClaimForm({ slug, title, followUrl, questions = [], waPh
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
   const [drag, setDrag] = useState(false);
+  const [ocr, setOcr] = useState(''); // '', 'reading', 'found', 'none'
+  const touched = useRef(false);
   const fileRef = useRef(null);
   const storeKey = `moas-claim:${slug}`;
 
@@ -48,7 +51,15 @@ export default function ClaimForm({ slug, title, followUrl, questions = [], waPh
     setErr('');
     if (!file || !/^image\//.test(file.type)) { setErr('শুধু ছবি (স্ক্রিনশট) আপলোড করুন।'); return; }
     if (file.size > 15 * 1024 * 1024) { setErr('ছবিটা অনেক বড়, ১৫ MB-এর কম দিন।'); return; }
-    try { setShot(await compress(file)); } catch { setErr('ছবিটা খোলা যাচ্ছে না, অন্য স্ক্রিনশট দিন।'); }
+    let img;
+    try { img = await compress(file); setShot(img); } catch { setErr('ছবিটা খোলা যাচ্ছে না, অন্য স্ক্রিনশট দিন।'); return; }
+    touched.current = false;
+    setOcr('reading');
+    try {
+      const found = await readNameFromImage(img);
+      if (found && !touched.current) { setFbName(found); setName((n) => n || found); setOcr('found'); }
+      else setOcr(found ? 'found' : 'none');
+    } catch { setOcr('none'); }
   };
 
   const submit = async () => {
@@ -114,10 +125,18 @@ export default function ClaimForm({ slug, title, followUrl, questions = [], waPh
             )}
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files[0])} />
           </div>
-          <label className="cl-field"><span>আপনার ফেসবুক আইডির নাম</span><input value={fbName} onChange={(e) => setFbName(e.target.value)} placeholder="যে নামে ফলো করেছেন" /></label>
+          <label className="cl-field">
+            <span>আপনার ফেসবুক আইডির নাম</span>
+            <span className={`cl-ocr-wrap${ocr === 'reading' ? ' busy' : ''}`}>
+              <input value={fbName} onChange={(e) => { touched.current = true; setFbName(e.target.value); }} placeholder={ocr === 'reading' ? 'স্ক্রিনশট থেকে নাম পড়া হচ্ছে…' : 'যে নামে ফলো করেছেন'} />
+              {ocr === 'reading' && <i className="cl-spin" aria-hidden="true" />}
+            </span>
+            {ocr === 'found' && <small className="cl-ocr ok">✓ স্ক্রিনশট থেকে নাম বসানো হয়েছে, ভুল হলে ঠিক করে দিন</small>}
+            {ocr === 'none' && <small className="cl-ocr">স্ক্রিনশটে নাম পাওয়া যায়নি, নিজে লিখে দিন</small>}
+          </label>
           <div className="cl-nav">
             <button type="button" className="cl-back" onClick={() => setStep(1)}>← পেছনে</button>
-            <button type="button" className="btn cl-next" disabled={!shot} onClick={() => { if (!shot) { setErr('স্ক্রিনশট দিন।'); return; } setErr(''); setStep(3); }}>পরের ধাপ →</button>
+            <button type="button" className="btn cl-next" disabled={!shot} onClick={() => { if (!shot) { setErr('স্ক্রিনশট দিন।'); return; } setErr(''); if (!name && fbName) setName(fbName); setStep(3); }}>পরের ধাপ →</button>
           </div>
         </div>
       )}
@@ -135,13 +154,13 @@ export default function ClaimForm({ slug, title, followUrl, questions = [], waPh
               {q.type === 'choice' ? (
                 <div className="cl-chips">{q.options.map((o) => <button type="button" key={o} className={answers[q.id] === o ? 'on' : ''} onClick={() => setAnswers({ ...answers, [q.id]: o })}>{o}</button>)}</div>
               ) : (
-                <textarea rows="2" value={answers[q.id] || ''} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })} />
+                <textarea rows="2" placeholder="যেমন: নিজের পেজের রিল এডিট, ক্লায়েন্টের ভিডিও…" value={answers[q.id] || ''} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })} />
               )}
             </div>
           ))}
           <div className="cl-nav">
             <button type="button" className="cl-back" onClick={() => setStep(2)}>← পেছনে</button>
-            <button type="button" className="btn cl-next" disabled={busy} onClick={submit}>{busy ? 'জমা হচ্ছে…' : 'জমা দিন ও ফাইল নিন →'}</button>
+            <button type="button" className="btn cl-next" disabled={busy} onClick={submit}>{busy ? 'জমা হচ্ছে…' : 'জমা দিন ও ডাউনলোড করুন →'}</button>
           </div>
         </div>
       )}

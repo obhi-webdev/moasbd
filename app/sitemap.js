@@ -32,8 +32,8 @@ export default function sitemap() {
     ...pair('/about', 0.7),
     ...pair('/contact', 0.8),
     ...pair('/blog', 0.7, 'weekly'),
-    { url: SITE_URL + href('bn', '/free'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    ...resources.filter((r) => r.status === 'live').map((r) => ({ url: SITE_URL + href('bn', `/free/${r.slug}`), lastModified: now, changeFrequency: 'monthly', priority: 0.7 })),
+    { url: SITE_URL + href('bn', '/tools'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    ...resources.filter((r) => r.status === 'live').map((r) => ({ url: SITE_URL + href('bn', `/tools/${r.slug}`), lastModified: now, changeFrequency: 'monthly', priority: 0.7 })),
     ...postsBn.map((p) => ({ url: SITE_URL + href('bn', `/blog/${p.slug}`), lastModified: p.date, changeFrequency: 'yearly', priority: 0.6 })),
     ...postsEn.map((p) => ({ url: SITE_URL + href('en', `/blog/${p.slug}`), lastModified: p.date, changeFrequency: 'yearly', priority: 0.5 })),
   ];
