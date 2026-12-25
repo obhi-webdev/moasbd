@@ -96,6 +96,7 @@ function Footer({ lang }) {
               <li><a href={href(lang, '/portfolio')}>{en ? 'Our work' : 'আমাদের কাজ'}</a></li>
               <li><a href={href(lang, '/testimonials')}>{en ? 'Client reviews' : 'ক্লায়েন্ট রিভিউ'}</a></li>
               <li><a href={href(lang, '/blog')}>{en ? 'Marketing guides' : 'মার্কেটিং গাইড'}</a></li>
+              {!en && <li><a href="/free/">ফ্রি রিসোর্স</a></li>}
               <li><a href={href(lang, '/contact')}>{en ? 'Office & contact' : 'অফিস ও যোগাযোগ'}</a></li>
             </ul>
           </nav>
